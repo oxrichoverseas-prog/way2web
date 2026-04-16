@@ -1,0 +1,19 @@
+=== Files with way2vidyalaya.in/api ===
+./0495535b8ed706d5.js
+./5f8db81ef9e5ddd7.js
+./3b0e577fd03771b3.js
+./1572f8855cb9b66a.js
+./4aef77bfc2ca4cba.js
+./4e7656cd1b41476e.js
+./a1a2049f7afefdf6.js
+./5c3cd4cfef390c01.js
+./8191070d52a65e05.js
+./f9eed770a078e213.js
+./8e800c36a20638ee.js
+./ab74368a73e061b2.js
+./7c59c10a7ad9713c.js
+./519937640202504d.js
+./d5f6f33129b14f5a.js
+./1e98738c5afe0f17.js
+./4deb86ceb366175d.js
+=== Files with localhost:5000 ===

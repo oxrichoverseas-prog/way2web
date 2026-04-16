@@ -1,0 +1,8 @@
+playwright>=1.40.0
+selenium>=4.15.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+Pillow>=10.1.0
+psycopg2-binary>=2.9.9
+celery>=5.3.6
+redis>=5.0.1

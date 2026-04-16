@@ -1,0 +1,66 @@
+┌────┬─────────────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐
+│ id │ name            │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │
+├────┼─────────────────┼─────────────┼─────────┼─────────┼──────────┼────────┼──────┼───────────┼──────────┼──────────┼──────────┼──────────┤
+│ 0  │ w2v-backend     │ default     │ N/A     │ fork    │ 131901   │ 26h    │ 1    │ online    │ 0%       │ 75.5mb   │ root     │ disabled │
+│ 2  │ w2v-frontend    │ default     │ 0.1.0   │ fork    │ 187878   │ 22m    │ 3    │ online    │ 0%       │ 93.3mb   │ root     │ disabled │
+└────┴─────────────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
+ Describing process with id 2 - name w2v-frontend 
+┌───────────────────┬───────────────────────────────────────────────────────────────────┐
+│ status            │ online                                                            │
+│ name              │ w2v-frontend                                                      │
+│ namespace         │ default                                                           │
+│ version           │ 0.1.0                                                             │
+│ restarts          │ 3                                                                 │
+│ uptime            │ 22m                                                               │
+│ script path       │ /www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/server.js │
+│ script args       │ N/A                                                               │
+│ error log path    │ /root/.pm2/logs/w2v-frontend-error.log                            │
+│ out log path      │ /root/.pm2/logs/w2v-frontend-out.log                              │
+│ pid path          │ /root/.pm2/pids/w2v-frontend-2.pid                                │
+│ interpreter       │ node                                                              │
+│ interpreter args  │ N/A                                                               │
+│ script id         │ 2                                                                 │
+│ exec cwd          │ /www/wwwroot/way2vidyalaya.in/frontend/.next/standalone           │
+│ exec mode         │ fork_mode                                                         │
+│ node.js version   │ 22.19.0                                                           │
+│ node env          │ production                                                        │
+│ watch & reload    │ ✘                                                                 │
+│ unstable restarts │ 0                                                                 │
+│ created at        │ 2026-03-30T11:22:44.177Z                                          │
+└───────────────────┴───────────────────────────────────────────────────────────────────┘
+ Actions available 
+┌────────────────────────┐
+│ km:heapdump            │
+│ km:cpu:profiling:start │
+│ km:cpu:profiling:stop  │
+│ km:heap:sampling:start │
+│ km:heap:sampling:stop  │
+└────────────────────────┘
+ Trigger via: pm2 trigger w2v-frontend <action_name>
+
+ Code metrics value 
+┌────────────────────────┬───────────┐
+│ Used Heap Size         │ 29.02 MiB │
+│ Heap Usage             │ 88.68 %   │
+│ Heap Size              │ 32.73 MiB │
+│ Event Loop Latency p95 │ 1.25 ms   │
+│ Event Loop Latency     │ 0.35 ms   │
+│ Active handles         │ 4         │
+│ Active requests        │ 0         │
+│ HTTP                   │ 0 req/min │
+│ HTTP P95 Latency       │ 7.75 ms   │
+│ HTTP Mean Latency      │ 3 ms      │
+└────────────────────────┴───────────┘
+ Divergent env variables from local env 
+┌────────────────┬─────────────────────────────────────────────────────────┐
+│ PWD            │ /www/wwwroot/way2vidyalaya.in/frontend/.next/standalone │
+│ SSH_CONNECTION │ 49.37.144.236 57400 103.109.181.40 22                   │
+│ SHLVL          │ 1                                                       │
+│ XDG_SESSION_ID │ 441                                                     │
+│ SSH_CLIENT     │ 49.37.144.236 57400 22                                  │
+└────────────────┴─────────────────────────────────────────────────────────┘
+
+ Add your own code metrics: http://bit.ly/code-metrics
+ Use `pm2 logs w2v-frontend [--lines 1000]` to display logs
+ Use `pm2 env 2` to display environment variables
+ Use `pm2 monit` to monitor CPU and Memory usage w2v-frontend

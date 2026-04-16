@@ -1,0 +1,123 @@
+
+>>> rm -rf /root/deploy_temp
+
+
+>>> mkdir -p /root/deploy_temp
+
+
+>>> tar -xzf /root/deploy.tar.gz -C /root/deploy_temp
+
+
+>>> cp -r /root/deploy_temp/backend/* /www/wwwroot/way2vidyalaya.in/backend/
+
+
+>>> cp -r /root/deploy_temp/frontend/* /www/wwwroot/way2vidyalaya.in/frontend/
+
+
+>>> rm -rf /root/deploy_temp
+
+
+>>> cd /www/wwwroot/way2vidyalaya.in/backend && npm install 2>&1
+up to date in 524ms
+
+45 packages are looking for funding
+  run `npm fund` for details
+
+>>> cd /www/wwwroot/way2vidyalaya.in/frontend && npm install 2>&1
+up to date in 582ms
+
+147 packages are looking for funding
+  run `npm fund` for details
+
+>>> cd /www/wwwroot/way2vidyalaya.in/frontend && npm run build 2>&1
+> frontend@0.1.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.production
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.1s
+  Skipping validation of types
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/18) ...
+⚠ Unsupported metadata viewport is configured in metadata export in /about. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /_not-found. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /admin/login. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /admin. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /apply. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /compare. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /cart. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+  Generating static pages using 7 workers (4/18) 
+  Generating static pages using 7 workers (8/18) 
+⚠ Unsupported metadata viewport is configured in metadata export in /dashboard. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /login. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /refund. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /privacy. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /terms. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /register. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+  Generating static pages using 7 workers (13/18) 
+⚠ Unsupported metadata viewport is configured in metadata export in /track. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+✓ Generating static pages using 7 workers (18/18) in 243.6ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /admin
+├ ○ /admin/login
+├ ○ /apply
+├ ○ /cart
+├ ○ /compare
+├ ○ /dashboard
+├ ○ /login
+├ ○ /privacy
+├ ○ /refund
+├ ○ /register
+├ ○ /terms
+├ ○ /track
+├ ○ /universities
+└ ƒ /universities/[slug]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+>>> cp -r /www/wwwroot/way2vidyalaya.in/frontend/.next/static /www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/
+
+
+>>> cp -r /www/wwwroot/way2vidyalaya.in/frontend/public /www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/
+
+
+>>> pm2 restart all 2>&1
+Use --update-env to update environment variables
+[PM2] Applying action restartProcessId on app [all](ids: [ 0, 1, 2 ])
+[PM2] [whatsapp-bridge](0) ✓
+[PM2] [w2v-backend](1) ✓
+[PM2] [w2v-frontend](2) ✓
+┌────┬────────────────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐
+│ id │ name               │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │
+├────┼────────────────────┼─────────────┼─────────┼─────────┼──────────┼────────┼──────┼───────────┼──────────┼──────────┼──────────┼──────────┤
+│ 1  │ w2v-backend        │ default     │ N/A     │ fork    │ 9398     │ 0s     │ 4    │ online    │ 0%       │ 67.9mb   │ root     │ disabled │
+│ 2  │ w2v-frontend       │ default     │ 0.1.0   │ fork    │ 9420     │ 0s     │ 3    │ online    │ 0%       │ 12.9mb   │ root     │ disabled │
+│ 0  │ whatsapp-bridge    │ default     │ 1.0.0   │ fork    │ 9391     │ 0s     │ 3    │ online    │ 0%       │ 83.4mb   │ root     │ disabled │
+└────┴────────────────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘

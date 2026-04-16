@@ -1,0 +1,17 @@
+total 296
+drwxr-xr-x   7 www  www    4096 Mar 30 12:45 .
+drwxr-xr-x   5 www  www    4096 Mar 29 11:37 ..
+-rw-r--r--   1 root root   6159 Mar 30 10:38 build_output.log
+-rw-rw-rw-   1 root root     49 Mar 29 10:14 .env
+-rw-r--r--   1 www  www      49 Mar 29 08:21 .env.production
+drwxr-xr-x   4 root root   4096 Mar 29 11:37 frontend
+drwxr-xr-x   9 root root   4096 Mar 30 12:46 .next
+-rw-rw-rw-   1 root root    207 Mar 30 12:42 next.config.ts
+-rw-r--r--   1 root root    247 Mar 30 12:22 next-env.d.ts
+drwxr-xr-x 292 root root  12288 Mar 30 10:33 node_modules
+-rw-rw-rw-   1 www  www     531 Mar 30 12:42 package.json
+-rw-r--r--   1 www  www  228784 Mar 30 10:33 package-lock.json
+-rw-rw-rw-   1 root root     94 Mar 30 12:42 postcss.config.mjs
+drwxr-xr-x   3 root root   4096 Mar 29 11:37 public
+drwxr-xr-x   6 root root   4096 Mar 30 12:22 src
+-rw-rw-rw-   1 root root    670 Mar 30 12:42 tsconfig.json

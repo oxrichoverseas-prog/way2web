@@ -1,0 +1,50 @@
+=== STEP 1: Upload updated [slug]/page.tsx ===
+Verified cache fix: fetch(`/api/universities/${slug}`, { cache: 'no-store' })
+
+=== STEP 2: Upload updated universities/page.tsx ===
+Universities listing page updated
+
+=== STEP 3: Verify logo files ===
+Logo file check: -rw-r--r-- 1 root root 570 Apr  3 22:06 /www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/7f87ed69-2d41-47d0-9abf-101b64a90af8.svg
+
+=== STEP 4: Reload nginx ===
+Nginx reload: OK
+
+=== STEP 5: Rebuild frontend ===
+Build:
+Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /admin
+├ ○ /admin/login
+├ ○ /apply
+├ ○ /cart
+├ ○ /compare
+├ ○ /dashboard
+├ ○ /login
+├ ○ /privacy
+├ ○ /refund
+├ ○ /register
+├ ○ /terms
+├ ○ /track
+├ ○ /universities
+└ ƒ /universities/[slug]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+=== STEP 6: Copy static files ===
+Static files copied
+
+=== STEP 7: Restart frontend ===
+Frontend restarted
+
+=== STEP 8: Verification ===
+Logo HTTP status: 200
+API HTTP status: 200
+SSR shows Loading state: 1
+SSR shows Not Found (should be 0): 0

@@ -1,0 +1,6 @@
+total 20
+drwxr-xr-x 5 root root 4096 Mar 30 16:37 .
+drwxr-xr-x 8 root root 4096 Mar 28 14:07 ..
+drwxr-xr-x 2 root root 4096 Mar 28 15:27 default
+drwxr-xr-x 2 www  www  4096 Apr  3 18:29 way2vidyalaya.in
+drwxr-xr-x 5 root root 4096 Mar 30 17:13 whatsapp-bridge

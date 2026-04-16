@@ -1,0 +1,6 @@
+=== ENV FILES ===
+-rw-r--r-- 1 root root 49 Apr  3 19:33 /www/wwwroot/way2vidyalaya.in/frontend/.env.production
+=== .env.production ===
+NEXT_PUBLIC_API_URL=https://way2vidyalaya.in/api
+=== .env.local ===
+cat: /www/wwwroot/way2vidyalaya.in/frontend/.env.local: No such file or directory

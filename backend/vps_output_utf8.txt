@@ -1,0 +1,148 @@
+--- BACKEND ERROR LOGS ---
+2026-03-30 03:06 +01:00:     "director.aecap2@gmail.com",
+2026-03-30 03:06 +01:00:     "637384639393",
+2026-03-30 03:06 +01:00:     "637384639384",
+2026-03-30 03:06 +01:00:     "Gkfgjjh",
+2026-03-30 03:06 +01:00:     "Dhitvxjn",
+2026-03-30 03:06 +01:00:     "Ghhgjj",
+2026-03-30 03:06 +01:00:     "Fdhdidj",
+2026-03-30 03:06 +01:00:     "Dhdjdjd",
+2026-03-30 03:06 +01:00:     "dgdhsjs",
+2026-03-30 03:06 +01:00:     "Gshshdj",
+2026-03-30 03:06 +01:00:     "Dhdjdjd",
+2026-03-30 03:06 +01:00:     "Gdjdif f",
+2026-03-30 03:06 +01:00:     "Dhdhdbd",
+2026-03-30 03:06 +01:00:     "Dbdnfnc",
+2026-03-30 03:06 +01:00:     "Dhdbffn",
+2026-03-30 03:06 +01:00:     "Dhdjfnf",
+2026-03-30 03:06 +01:00:     "Dhddb",
+2026-03-30 03:06 +01:00:     "Dhfjfnf",
+2026-03-30 03:06 +01:00:     "MPC",
+2026-03-30 03:06 +01:00:     "Dhdjfj",
+2026-03-30 03:06 +01:00:     "Hdjdirkf",
+2026-03-30 03:06 +01:00:     "10",
+2026-03-30 03:06 +01:00:     "Acharya Institutes",
+2026-03-30 03:06 +01:00:     "Akash Group of Institutions",
+2026-03-30 03:06 +01:00:     "Amity University - Mumbai",
+2026-03-30 03:06 +01:00:     "Amity University - Ramgarh",
+2026-03-30 03:06 +01:00:     "Amity University - Bengaluru",
+2026-03-30 03:06 +01:00:     "Alliance University",
+2026-03-30 03:06 +01:00:     "Amrita Vishwa Vidyapeetham - Chennai",
+2026-03-30 03:06 +01:00:     "Chaitanya Bharathi Institute of Technology (CBIT)",
+2026-03-30 03:06 +01:00:     "Amrita Vishwa Vidyapeetham - Coimbatore",
+2026-03-30 03:06 +01:00:     "Amrita Vishwa Vidyapeetham - Faridabad",
+2026-03-30 03:06 +01:00:     "B.Tech",
+2026-03-30 03:06 +01:00:     "CSE – Artificial Intelligence & Machine Learning (AI & ML)",
+2026-03-30 03:06 +01:00:     "Direct Admission / Management",
+2026-03-30 03:06 +01:00:     null,
+2026-03-30 03:06 +01:00:     null,
+2026-03-30 03:06 +01:00:     null,
+2026-03-30 03:06 +01:00:     null,
+2026-03-30 03:06 +01:00:     null,
+2026-03-30 03:06 +01:00:     null,
+2026-03-30 03:06 +01:00:     null,
+2026-03-30 03:06 +01:00:     "Yes",
+2026-03-30 03:06 +01:00:     true,
+2026-03-30 03:06 +01:00:     "BdndndGdjd",
+2026-03-30 03:06 +01:00:     "Hdjdndkfkbr",
+2026-03-30 03:06 +01:00:     "2026-03-30 02:06:48",
+2026-03-30 03:06 +01:00:     "2026-03-30 02:06:48"
+2026-03-30 03:06 +01:00:   ]
+2026-03-30 03:06 +01:00: }
+--- BACKEND OUT LOGS ---
+2026-03-29 09:13 +01:00: 
+2026-03-29 09:13 +01:00: > way2vidyalaya-backend@1.0.0 start
+2026-03-29 09:13 +01:00: > node src/server.js
+2026-03-29 09:13 +01:00: 
+2026-03-29 09:13 +01:00: ✅ Database connected (sqlite)
+2026-03-29 09:13 +01:00: ✅ Database synced
+2026-03-29 09:13 +01:00: 🚀 Way2Vidyalaya API running on port 5000
+2026-03-29 09:13 +01:00: 📡 Environment: production
+2026-03-29 09:22 +01:00: 
+2026-03-29 09:22 +01:00: > way2vidyalaya-backend@1.0.0 start
+2026-03-29 09:22 +01:00: > node src/server.js
+2026-03-29 09:22 +01:00: 
+2026-03-29 09:22 +01:00: ✅ Database connected (sqlite)
+2026-03-29 09:22 +01:00: ✅ Database synced
+2026-03-29 09:22 +01:00: 🚀 Way2Vidyalaya API running on port 5000
+2026-03-29 09:22 +01:00: 📡 Environment: production
+2026-03-29 10:15 +01:00: 
+2026-03-29 10:15 +01:00: > way2vidyalaya-backend@1.0.0 start
+2026-03-29 10:15 +01:00: > node src/server.js
+2026-03-29 10:15 +01:00: 
+2026-03-29 10:15 +01:00: ✅ Database connected (mysql)
+2026-03-29 10:15 +01:00: ✅ Database synced
+2026-03-29 10:15 +01:00: 🚀 Way2Vidyalaya API running on port 5000
+2026-03-29 10:15 +01:00: 📡 Environment: production
+--- NGINX CONF ---
+server
+{
+    listen 80;
+    listen 443 ssl http2 ;
+    server_name way2vidyalaya.in;
+    index index.php index.html index.htm default.php default.htm default.html;
+    root /www/wwwroot/way2vidyalaya.in;
+    include /www/server/panel/vhost/nginx/extension/way2vidyalaya.in/*.conf;
+
+    #CERT-APPLY-CHECK--START
+    # Configuration related to file verification for SSL certificate application - Do not delete
+    include /www/server/panel/vhost/nginx/well-known/way2vidyalaya.in.conf;
+    #CERT-APPLY-CHECK--END
+    #SSL-START SSL related configuration, do NOT delete or modify the next line of commented-out 404 rules
+    #error_page 404/404.html;
+    #HTTP_TO_HTTPS_START
+    if ($server_port !~ 443){
+        rewrite ^(/.*)$ https://$host$1 permanent;
+    }
+    #HTTP_TO_HTTPS_END
+    ssl_certificate    /www/server/panel/vhost/cert/way2vidyalaya.in/fullchain.pem;
+    ssl_certificate_key    /www/server/panel/vhost/cert/way2vidyalaya.in/privkey.pem;
+    ssl_protocols TLSv1.1 TLSv1.2 TLSv1.3;
+    ssl_ciphers EECDH+CHACHA20:EECDH+CHACHA20-draft:EECDH+AES128:RSA+AES128:EECDH+AES256:RSA+AES256:EECDH+3DES:RSA+3DES:!MD5;
+    ssl_prefer_server_ciphers on;
+    ssl_session_tickets on;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 10m;
+    add_header Strict-Transport-Security "max-age=31536000";
+    error_page 497  https://$host$request_uri;
+    #SSL-END
+
+    #ERROR-PAGE-START  Error page configuration, allowed to be commented, deleted or modified
+    error_page 404 /404.html;
+    error_page 502 /502.html;
+    #ERROR-PAGE-END
+
+    # Backend API proxy
+    location /api/ {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_connect_timeout 60s;
+        proxy_read_timeout 60s;
+        proxy_send_timeout 60s;
+    }
+
+    # Uploaded files
+    location /uploads/ {
+        alias /www/wwwroot/way2vidyalaya.in/backend/uploads/;
+        add_header Access-Control-Allow-Origin *;
+        add_header Cross-Origin-Resource-Policy cross-origin;
+        expires 30d;
+    }
+
+    # Frontend (Next.js)
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+    access_log  /www/wwwlogs/way2vidyalaya.in.log;
+    error_log  /www/wwwlogs/way2vidyalaya.in.error.log;
+}

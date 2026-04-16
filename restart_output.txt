@@ -1,0 +1,12 @@
+Use --update-env to update environment variables
+[PM2] Applying action restartProcessId on app [w2v-frontend](ids: [ 7 ])
+[PM2] [w2v-frontend](7) ✓
+┌────┬────────────────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐
+│ id │ name               │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │
+├────┼────────────────────┼─────────────┼─────────┼─────────┼──────────┼────────┼──────┼───────────┼──────────┼──────────┼──────────┼──────────┤
+│ 6  │ w2v-backend        │ default     │ N/A     │ fork    │ 357083   │ 26m    │ 3    │ online    │ 0%       │ 68.3mb   │ root     │ disabled │
+│ 7  │ w2v-frontend       │ default     │ 0.1.0   │ fork    │ 359283   │ 0s     │ 3    │ online    │ 0%       │ 13.4mb   │ root     │ disabled │
+│ 3  │ whatsapp-bridge    │ default     │ 1.0.0   │ fork    │ 214747   │ 4D     │ 48   │ online    │ 0%       │ 387.8mb  │ root     │ disabled │
+└────┴────────────────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
+<!DOCTYPE html><!--tafncAoQTOyR2m0n_8dQ_--><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" href="/_next/static/media/83afe278b6a6bb3c-s.p.3a6ba036.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="stylesheet" href="/_next/static/chunks/dc6a4e2444b5e17f.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/72e142f30eb8f380.js"/><script src="/_next
+=== DONE ===

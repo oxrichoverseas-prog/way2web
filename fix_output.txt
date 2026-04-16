@@ -1,0 +1,73 @@
+
+=== STEP 1: Creating missing university logo SVGs ===
+Created: ETH Zurich -> 5863f503-e037-4bd3-ab5e-9c77aacdd293.svg
+Created: Harvard University -> 7bf26dc2-81cb-4c63-ac84-8b1bd4727cab.svg
+Created: IIT Bombay -> bf39d7e8-ec4b-42f7-9653-74429f8f673e.svg
+Created: NUS Singapore -> 18f39e73-2baa-4952-a09a-22e93612a6d7.svg
+Created: TU Munich -> 2dca6d45-8f40-4d89-a44e-a82586d583fa.svg
+Created: U Melbourne -> da71010c-fea9-4152-8c13-eedde97b82ce.svg
+Created: U Oxford -> 7f87ed69-2d41-47d0-9abf-101b64a90af8.svg
+Created: U Toronto -> db8f8aa4-88b7-4da9-9139-21e69065e0bb.svg
+
+--- Verifying logo files ---
+-rw-r--r-- 1 root root 571 Apr  3 22:06 /www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/5863f503-e037-4bd3-ab5e-9c77aacdd293.svg
+-rw-r--r-- 1 root root 570 Apr  3 22:06 /www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/7bf26dc2-81cb-4c63-ac84-8b1bd4727cab.svg
+-rw-r--r-- 1 root root 571 Apr  3 22:06 /www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/bf39d7e8-ec4b-42f7-9653-74429f8f673e.svg
+-rw-r--r-- 1 root root 571 Apr  3 22:06 /www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/18f39e73-2baa-4952-a09a-22e93612a6d7.svg
+-rw-r--r-- 1 root root 571 Apr  3 22:06 /www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/2dca6d45-8f40-4d89-a44e-a82586d583fa.svg
+-rw-r--r-- 1 root root 570 Apr  3 22:06 /www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/da71010c-fea9-4152-8c13-eedde97b82ce.svg
+-rw-r--r-- 1 root root 570 Apr  3 22:06 /www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/7f87ed69-2d41-47d0-9abf-101b64a90af8.svg
+-rw-r--r-- 1 root root 570 Apr  3 22:06 /www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/db8f8aa4-88b7-4da9-9139-21e69065e0bb.svg
+
+=== STEP 2: Updating frontend [slug] page ===
+Updated [slug]/page.tsx: 
+Updated universities/page.tsx: 
+
+=== STEP 3: Rebuilding Next.js frontend ===
+Building... this may take a minute...
+Build output:
+├ ○ /about
+├ ○ /admin
+├ ○ /admin/login
+├ ○ /apply
+├ ○ /cart
+├ ○ /compare
+├ ○ /dashboard
+├ ○ /login
+├ ○ /privacy
+├ ○ /refund
+├ ○ /register
+├ ○ /terms
+├ ○ /track
+├ ○ /universities
+└ ƒ /universities/[slug]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+=== STEP 4: Copying static files for standalone ===
+Copied static files: 
+
+=== STEP 5: Restarting frontend ===
+Frontend restart: Use --update-env to update environment variables
+[PM2] Applying action restartProcessId on app [w2v-frontend](ids: [ 10 ])
+[PM2] [w2v-frontend](10) ✓
+┌────┬────────────────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐
+│ id │ name               │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │
+├────┼────────────────────┼─────────────┼─────────┼─────────┼──────────┼────────┼──────┼───────────┼──────────┼──────────┼──────────┼──────────┤
+│ 6  │ w2v-backend        │ default     │ N/A     │ fork    │ 357083   │ 2h     │ 3    │ online    │ 0%       │ 69.0mb   │ root     │ disabled │
+│ 10 │ w2v-frontend       │ default     │ 0.1.0   │ fork    │ 371321   │ 0s     │ 1    │ online    │ 0%       │ 21.5mb   │ root     │ disabled │
+│ 3  │ whatsapp-bridge    │ default     │ 1.0.0   │ fork    │ 214747   │ 4D     │ 48   │ online    │ 0%       │ 390.6mb  │ root     │ disabled │
+└────┴────────────────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
+
+Waiting for frontend to start...
+
+=== STEP 6: Verification ===
+Logo check:
+HTTP/2 200 
+server: nginx
+date: Fri, 03 Apr 2026 21:07:08 GMT
+content-type: image/svg+xml
+content-length: 570
+API check (first 100 chars): {"success":true,"data":{"id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"University of Oxford","slug":"university-of-oxford","country":"United Kingdom","city":"Oxford","state":null,"naac_rating":nu

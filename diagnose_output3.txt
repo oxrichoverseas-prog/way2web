@@ -1,0 +1,99 @@
+
+>>> curl -s https://way2vidyalaya.in/api/universities/university-of-oxford 2>&1 | head -100
+{"success":true,"data":{"id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"University of Oxford","slug":"university-of-oxford","country":"United Kingdom","city":"Oxford","state":null,"naac_rating":null,"description":"Oxford is the oldest university in the English-speaking world.","overview":"The University of Oxford is a collegiate research university in Oxford, England.","logo":"https://way2vidyalaya.in/uploads/university-logos/7f87ed69-2d41-47d0-9abf-101b64a90af8.svg","banner_image":null,"website":null,"application_url":null,"ranking":2,"ranking_source":"QS","type":"public","accreditation":null,"established_year":1096,"application_fee":"60.00","application_fee_currency":"GBP","tuition_fee_min":"26770.00","tuition_fee_max":"39010.00","tuition_fee_currency":"USD","scholarships_available":true,"scholarship_details":null,"required_documents":"[\"passport\",\"transcripts\",\"certificates\",\"sop\"]","admission_requirements":"{}","intake_months":"[\"October\"]","accommodation_available":false,"campus_facilities":"[]","highlights":"[]","scholarships_data":"[]","documents_data":"[]","fees_data":"{}","contact_email":null,"contact_phone":null,"is_featured":true,"is_active":true,"total_students":null,"acceptance_rate":"17.50","facilities":null,"highest_package":null,"average_package":null,"placement_highlight":null,"meta_title":null,"meta_description":null,"video_url":null,"createdAt":"2026-04-03T18:21:47.000Z","updatedAt":"2026-04-03T18:21:47.000Z","courses":[{"id":"011ee3a8-f5f5-41c7-a32b-2a101dd55b5a","university_id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"Computer Science","slug":"cs-university-of-oxford","level":"bachelors","department":"Engineering","duration":"4 years","duration_years":"4.0","description":null,"curriculum":"[]","tuition_fee":"26770.00","tuition_fee_currency":"GBP","fee_per":"year","intake_months":"[]","eligibility":null,"language":"English","mode":"full_time","seats_available":null,"is_active":true,"createdAt":"2026-04-03T18:21:47.000Z","updatedAt":"2026-04-03T18:21:47.000Z"},{"id":"4aedb025-3af4-4493-af30-4025fe49c73d","university_id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"MBA","slug":"mba-university-of-oxford","level":"masters","department":"Business","duration":"2 years","duration_years":"2.0","description":null,"curriculum":"[]","tuition_fee":"39010.00","tuition_fee_currency":"GBP","fee_per":"year","intake_months":"[]","eligibility":null,"language":"English","mode":"full_time","seats_available":null,"is_active":true,"createdAt":"2026-04-03T18:21:47.000Z","updatedAt":"2026-04-03T18:21:47.000Z"},{"id":"61f11d46-dc44-4a20-bd67-695419f88987","university_id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"Mechanical Engineering","slug":"me-university-of-oxford","level":"bachelors","department":"Engineering","duration":"4 years","duration_years":"4.0","description":null,"curriculum":"[]","tuition_fee":"28770.00","tuition_fee_currency":"GBP","fee_per":"year","intake_months":"[]","eligibility":null,"language":"English","mode":"full_time","seats_available":null,"is_active":true,"createdAt":"2026-04-03T18:21:47.000Z","updatedAt":"2026-04-03T18:21:47.000Z"},{"id":"cee290e3-95df-4fa6-9baf-6e174eac146c","university_id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"Data Science","slug":"ds-university-of-oxford","level":"masters","department":"Engineering","duration":"2 years","duration_years":"2.0","description":null,"curriculum":"[]","tuition_fee":"32890.00","tuition_fee_currency":"GBP","fee_per":"year","intake_months":"[]","eligibility":null,"language":"English","mode":"full_time","seats_available":null,"is_active":true,"createdAt":"2026-04-03T18:21:47.000Z","updatedAt":"2026-04-03T18:21:47.000Z"}],"gallery":[]}}
+
+>>> curl -s http://127.0.0.1:5000/api/universities/university-of-oxford 2>&1 | head -100
+{"success":true,"data":{"id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"University of Oxford","slug":"university-of-oxford","country":"United Kingdom","city":"Oxford","state":null,"naac_rating":null,"description":"Oxford is the oldest university in the English-speaking world.","overview":"The University of Oxford is a collegiate research university in Oxford, England.","logo":"http://127.0.0.1:5000/uploads/university-logos/7f87ed69-2d41-47d0-9abf-101b64a90af8.svg","banner_image":null,"website":null,"application_url":null,"ranking":2,"ranking_source":"QS","type":"public","accreditation":null,"established_year":1096,"application_fee":"60.00","application_fee_currency":"GBP","tuition_fee_min":"26770.00","tuition_fee_max":"39010.00","tuition_fee_currency":"USD","scholarships_available":true,"scholarship_details":null,"required_documents":"[\"passport\",\"transcripts\",\"certificates\",\"sop\"]","admission_requirements":"{}","intake_months":"[\"October\"]","accommodation_available":false,"campus_facilities":"[]","highlights":"[]","scholarships_data":"[]","documents_data":"[]","fees_data":"{}","contact_email":null,"contact_phone":null,"is_featured":true,"is_active":true,"total_students":null,"acceptance_rate":"17.50","facilities":null,"highest_package":null,"average_package":null,"placement_highlight":null,"meta_title":null,"meta_description":null,"video_url":null,"createdAt":"2026-04-03T18:21:47.000Z","updatedAt":"2026-04-03T18:21:47.000Z","courses":[{"id":"011ee3a8-f5f5-41c7-a32b-2a101dd55b5a","university_id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"Computer Science","slug":"cs-university-of-oxford","level":"bachelors","department":"Engineering","duration":"4 years","duration_years":"4.0","description":null,"curriculum":"[]","tuition_fee":"26770.00","tuition_fee_currency":"GBP","fee_per":"year","intake_months":"[]","eligibility":null,"language":"English","mode":"full_time","seats_available":null,"is_active":true,"createdAt":"2026-04-03T18:21:47.000Z","updatedAt":"2026-04-03T18:21:47.000Z"},{"id":"4aedb025-3af4-4493-af30-4025fe49c73d","university_id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"MBA","slug":"mba-university-of-oxford","level":"masters","department":"Business","duration":"2 years","duration_years":"2.0","description":null,"curriculum":"[]","tuition_fee":"39010.00","tuition_fee_currency":"GBP","fee_per":"year","intake_months":"[]","eligibility":null,"language":"English","mode":"full_time","seats_available":null,"is_active":true,"createdAt":"2026-04-03T18:21:47.000Z","updatedAt":"2026-04-03T18:21:47.000Z"},{"id":"61f11d46-dc44-4a20-bd67-695419f88987","university_id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"Mechanical Engineering","slug":"me-university-of-oxford","level":"bachelors","department":"Engineering","duration":"4 years","duration_years":"4.0","description":null,"curriculum":"[]","tuition_fee":"28770.00","tuition_fee_currency":"GBP","fee_per":"year","intake_months":"[]","eligibility":null,"language":"English","mode":"full_time","seats_available":null,"is_active":true,"createdAt":"2026-04-03T18:21:47.000Z","updatedAt":"2026-04-03T18:21:47.000Z"},{"id":"cee290e3-95df-4fa6-9baf-6e174eac146c","university_id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"Data Science","slug":"ds-university-of-oxford","level":"masters","department":"Engineering","duration":"2 years","duration_years":"2.0","description":null,"curriculum":"[]","tuition_fee":"32890.00","tuition_fee_currency":"GBP","fee_per":"year","intake_months":"[]","eligibility":null,"language":"English","mode":"full_time","seats_available":null,"is_active":true,"createdAt":"2026-04-03T18:21:47.000Z","updatedAt":"2026-04-03T18:21:47.000Z"}],"gallery":[]}}
+
+>>> grep -r "NEXT_PUBLIC_API_URL" /www/wwwroot/way2vidyalaya.in/frontend/.next/static/chunks/ 2>&1 | head -5
+
+
+>>> ls /www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/ 2>&1 | head -20
+node_modules
+package.json
+public
+server.js
+
+>>> pm2 show w2v-frontend 2>&1 | head -40
+Describing process with id 10 - name w2v-frontend 
+┌───────────────────┬───────────────────────────────────────────────────────────────────┐
+│ status            │ online                                                            │
+│ name              │ w2v-frontend                                                      │
+│ namespace         │ default                                                           │
+│ version           │ 0.1.0                                                             │
+│ restarts          │ 0                                                                 │
+│ uptime            │ 74m                                                               │
+│ script path       │ /www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/server.js │
+│ script args       │ N/A                                                               │
+│ error log path    │ /root/.pm2/logs/w2v-frontend-error.log                            │
+│ out log path      │ /root/.pm2/logs/w2v-frontend-out.log                              │
+│ pid path          │ /root/.pm2/pids/w2v-frontend-10.pid                               │
+│ interpreter       │ node                                                              │
+│ interpreter args  │ N/A                                                               │
+│ script id         │ 10                                                                │
+│ exec cwd          │ /www/wwwroot/way2vidyalaya.in/frontend/.next/standalone           │
+│ exec mode         │ fork_mode                                                         │
+│ node.js version   │ 22.19.0                                                           │
+│ node env          │ N/A                                                               │
+│ watch & reload    │ ✘                                                                 │
+│ unstable restarts │ 0                                                                 │
+│ created at        │ 2026-04-03T19:31:41.705Z                                          │
+└───────────────────┴───────────────────────────────────────────────────────────────────┘
+ Actions available 
+┌────────────────────────┐
+│ km:heapdump            │
+│ km:cpu:profiling:start │
+│ km:cpu:profiling:stop  │
+│ km:heap:sampling:start │
+│ km:heap:sampling:stop  │
+└────────────────────────┘
+ Trigger via: pm2 trigger w2v-frontend <action_name>
+
+ Code metrics value 
+┌────────────────────────┬───────────┐
+│ Used Heap Size         │ 32.97 MiB │
+│ Heap Usage             │ 83.27 %   │
+│ Heap Size              │ 39.60 MiB │
+│ Event Loop Latency p95 │ 1.46 ms   │
+
+>>> cat /www/wwwroot/way2vidyalaya.in/ecosystem.config.js 2>&1
+module.exports = {
+  apps: [
+    {
+      name: "w2v-backend",
+      cwd: "/www/wwwroot/way2vidyalaya.in/backend",
+      script: "npm",
+      args: "start",
+      env: {
+        NODE_ENV: "production",
+        PORT: 5000,
+      },
+      log_date_format: "YYYY-MM-DD HH:mm Z"
+    },
+    {
+      name: "w2v-frontend",
+      cwd: "/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone",
+      script: "server.js",
+      env: {
+        NODE_ENV: "production",
+        PORT: 3000,
+        HOSTNAME: "0.0.0.0"
+      },
+      log_date_format: "YYYY-MM-DD HH:mm Z"
+    }
+  ]
+}
+
+>>> pm2 env 10 2>&1 | grep -i "API|NEXT_PUBLIC|NODE_ENV|PORT" | head -20
+
+
+>>> ls -la /www/wwwroot/way2vidyalaya.in/frontend/.next/server/app/universities/ 2>&1
+total 40
+drwxr-xr-x  4 root root 4096 Apr  3 20:31 .
+drwxr-xr-x 35 root root 4096 Apr  3 20:31 ..
+drwxr-xr-x  2 root root 4096 Apr  3 20:31 page
+-rw-rw-r--  1 root root 8058 Apr  3 20:31 page_client-reference-manifest.js
+-rw-rw-r--  1 root root 1033 Apr  3 20:31 page.js
+-rw-rw-r--  1 root root   53 Apr  3 20:31 page.js.map
+-rw-rw-r--  1 root root 5007 Apr  3 20:31 page.js.nft.json
+drwxr-xr-x  3 root root 4096 Apr  3 20:31 [slug]

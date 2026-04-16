@@ -1,0 +1,127 @@
+
+>>> grep -rn "Not Found" /www/wwwroot/way2vidyalaya.in/frontend/src/app/universities/\[slug\]/page.tsx 2>&1 | head -10
+174:            <h2 style={{ color: 'var(--text-primary)', fontSize: 24, marginBottom: 8 }}>University Not Found</h2>
+
+>>> grep -rn "database" /www/wwwroot/way2vidyalaya.in/frontend/src/app/universities/\[slug\]/page.tsx 2>&1 | head -10
+176:              We couldn&apos;t find details for this university. It may not be in our database yet.
+
+>>> ls -la /www/wwwroot/way2vidyalaya.in/frontend/src/app/universities/\[slug\]/ 2>&1
+total 52
+drwxr-xr-x 2 root root  4096 Mar 14 06:25 .
+drwxr-xr-x 3 root root  4096 Mar 14 06:25 ..
+-rw-rw-rw- 1 root root 43860 Mar 29 10:03 page.tsx
+
+>>> ls -la /www/wwwroot/way2vidyalaya.in/frontend/src/app/universities/ 2>&1
+total 40
+drwxr-xr-x  3 root root  4096 Mar 14 06:25 .
+drwxr-xr-x 15 root root  4096 Mar 27 20:51 ..
+-rw-rw-rw-  1 root root 27450 Apr  3 20:31 page.tsx
+drwxr-xr-x  2 root root  4096 Mar 14 06:25 [slug]
+
+>>> grep -r "Not Found" /www/wwwroot/way2vidyalaya.in/frontend/.next/server/app/universities/\[slug\]/ 2>&1 | head -5
+
+
+>>> find /www/wwwroot/way2vidyalaya.in/frontend/src -name "not-found*" 2>&1
+
+
+>>> head -100 /www/wwwroot/way2vidyalaya.in/frontend/src/app/universities/\[slug\]/page.tsx 2>&1
+'use client';
+import Navbar from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
+import Link from 'next/link';
+import { useState, useEffect } from 'react';
+import { useParams } from 'next/navigation';
+
+const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+const API_BASE = API.replace('/api', '');
+
+// Map API university response to the shape used by the UI
+function mapUniData(data: any) {
+  return {
+    id: data.id,
+    name: data.name,
+    country: data.country,
+    city: data.state ? `${data.city}, ${data.state}` : data.city,
+    type: (data.type || '').charAt(0).toUpperCase() + (data.type || '').slice(1),
+    ranking: data.ranking,
+    rankingSource: data.ranking_source || 'NIRF',
+    established: data.established_year,
+    acceptanceRate: data.acceptance_rate,
+    studentCount: data.total_students ? `${Number(data.total_students).toLocaleString('en-IN')}+` : 'N/A',
+    applicationFee: Number(data.application_fee) || 0,
+    applicationFeeCurrency: data.application_fee_currency || 'INR',
+    logo: data.logo || data.name?.charAt(0) || 'U',
+    overview: data.overview || '',
+    highlights: data.highlights || [],
+    courses: (data.courses || []).map((c: any) => ({
+      name: c.name, level: c.level?.charAt(0).toUpperCase() + c.level?.slice(1) || 'Bachelors',
+      duration: c.duration || '4 years', tuition: Number(c.tuition_fee) || 0,
+      currency: c.tuition_fee_currency || data.tuition_fee_currency || 'INR',
+      mode: (c.mode || 'full_time').replace('_', '-').replace(/\b\w/g, (l: string) => l.toUpperCase()),
+      department: c.department || 'General', intake: c.intake_months || data.intake_months || ['July'],
+    })),
+    fees: data.fees_data && Object.keys(data.fees_data).length > 0
+      ? data.fees_data
+      : {
+          application: Number(data.application_fee) || 0,
+          tuitionMin: Number(data.tuition_fee_min) || 0,
+          tuitionMax: Number(data.tuition_fee_max) || 0,
+          currency: data.tuition_fee_currency || 'INR',
+          housing: 0, meals: 0, books: 0, insurance: 0,
+          total: `₹${Number(data.tuition_fee_min || 0).toLocaleString('en-IN')} - ₹${Number(data.tuition_fee_max || 0).toLocaleString('en-IN')}/year`,
+        },
+    scholarships: data.scholarships_data || [],
+    documents: data.documents_data || [],
+    intakes: (data.intake_months || []).map((m: string) => `${m} (Primary)`),
+    website: data.website || '#',
+    highestPackage: data.highest_package,
+    averagePackage: data.average_package,
+    placementHighlight: data.placement_highlight,
+    naacRating: data.naac_rating,
+    videoUrl: data.video_url || '',
+    gallery: (data.gallery || []).map((g: any) => ({
+      id: g.id,
+      imageUrl: g.image_url,
+      caption: g.caption || '',
+    })),
+  };
+}
+
+export default function UniversityDetailPage() {
+  const params = useParams();
+  const slug = params?.slug as string;
+
+  const [uni, setUni] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [activeTab, setActiveTab] = useState('overview');
+  const [addedToCart, setAddedToCart] = useState(false);
+  const [lightboxIdx, setLightboxIdx] = useState<number>(-1);
+
+  useEffect(() => {
+    if (!slug) return;
+    setLoading(true);
+    fetch(`${API}/universities/${slug}`)
+      .then(r => r.json())
+      .then(res => {
+        if (res.success && res.data) {
+          const mapped = mapUniData(res.data);
+          setUni(mapped);
+          // Check cart
+          try {
+            const saved = localStorage.getItem('w2v_cart');
+            if (saved) {
+              const ids = JSON.parse(saved);
+              if (Array.isArray(ids) && ids.includes(mapped.id)) setAddedToCart(true);
+            }
+          } catch {}
+        } else {
+          setError('University not found');
+        }
+      })
+      .catch(() => setError('Failed to load university data'))
+      .finally(() => setLoading(false));
+  }, [slug]);
+
+  const handleCartToggle = () => {
+    if (!uni) return;

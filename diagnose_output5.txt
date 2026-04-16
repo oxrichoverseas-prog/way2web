@@ -1,0 +1,206 @@
+
+>>> tail -100 /root/.pm2/logs/w2v-frontend-error.log 2>&1
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+⚠ Unsupported metadata viewport is configured in metadata export in /universities/[slug]. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+
+>>> tail -50 /root/.pm2/logs/w2v-frontend-out.log 2>&1
+2026-04-03 19:49 +01:00: ✓ Starting...
+2026-04-03 19:49 +01:00: ✓ Ready in 50ms
+2026-04-03 19:52 +01:00: ▲ Next.js 16.1.6
+2026-04-03 19:52 +01:00: - Local:         http://localhost:3000
+2026-04-03 19:52 +01:00: - Network:       http://0.0.0.0:3000
+2026-04-03 19:52 +01:00: 
+2026-04-03 19:52 +01:00: ✓ Starting...
+2026-04-03 19:52 +01:00: ✓ Ready in 47ms
+2026-04-03 20:02 +01:00: ▲ Next.js 16.1.6
+2026-04-03 20:02 +01:00: - Local:         http://localhost:3000
+2026-04-03 20:02 +01:00: - Network:       http://0.0.0.0:3000
+2026-04-03 20:02 +01:00: 
+2026-04-03 20:02 +01:00: ✓ Starting...
+2026-04-03 20:02 +01:00: ✓ Ready in 45ms
+2026-04-03 20:03 +01:00: ▲ Next.js 16.1.6
+2026-04-03 20:03 +01:00: - Local:         http://localhost:3000
+2026-04-03 20:03 +01:00: - Network:       http://0.0.0.0:3000
+2026-04-03 20:03 +01:00: 
+2026-04-03 20:03 +01:00: ✓ Starting...
+2026-04-03 20:03 +01:00: ✓ Ready in 45ms
+2026-04-03 20:04 +01:00: ▲ Next.js 16.1.6
+2026-04-03 20:04 +01:00: - Local:         http://localhost:3000
+2026-04-03 20:04 +01:00: - Network:       http://0.0.0.0:3000
+2026-04-03 20:04 +01:00: 
+2026-04-03 20:04 +01:00: ✓ Starting...
+2026-04-03 20:04 +01:00: ✓ Ready in 43ms
+2026-04-03 20:05 +01:00: ▲ Next.js 16.1.6
+2026-04-03 20:05 +01:00: - Local:         http://localhost:3000
+2026-04-03 20:05 +01:00: - Network:       http://0.0.0.0:3000
+2026-04-03 20:05 +01:00: 
+2026-04-03 20:05 +01:00: ✓ Starting...
+2026-04-03 20:05 +01:00: ✓ Ready in 45ms
+▲ Next.js 16.1.6
+- Local:         http://localhost:3000
+- Network:       http://0.0.0.0:3000
+
+✓ Starting...
+✓ Ready in 47ms
+▲ Next.js 16.1.6
+- Local:         http://localhost:3000
+- Network:       http://0.0.0.0:3000
+
+✓ Starting...
+✓ Ready in 54ms
+▲ Next.js 16.1.6
+- Local:         http://localhost:3000
+- Network:       http://0.0.0.0:3000
+
+✓ Starting...
+✓ Ready in 46ms
+
+>>> tail -30 /root/.pm2/logs/w2v-backend-error.log 2>&1
+2026-03-30 14:03 +01:00:     null,
+2026-03-30 14:03 +01:00:     null,
+2026-03-30 14:03 +01:00:     "Yes",
+2026-03-30 14:03 +01:00:     true,
+2026-03-30 14:03 +01:00:     "gegfrtgvtr",
+2026-03-30 14:03 +01:00:     "gerfvrfgvrt",
+2026-03-30 14:03 +01:00:     "2026-03-30 13:03:02",
+2026-03-30 14:03 +01:00:     "2026-03-30 13:03:02"
+2026-03-30 14:03 +01:00:   ]
+2026-03-30 14:03 +01:00: }
+2026-03-30 22:21 +01:00: ValidationError: The 'X-Forwarded-For' header is set but the Express 'trust proxy' setting is false (default). This could indicate a misconfiguration which would prevent express-rate-limit from accurately identifying users. See https://express-rate-limit.github.io/ERR_ERL_UNEXPECTED_X_FORWARDED_FOR/ for more information.
+2026-03-30 22:21 +01:00:     at Object.xForwardedForHeader (/www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:185:13)
+2026-03-30 22:21 +01:00:     at wrappedValidations.<computed> [as xForwardedForHeader] (/www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:397:22)
+2026-03-30 22:21 +01:00:     at Object.keyGenerator (/www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:658:20)
+2026-03-30 22:21 +01:00:     at /www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:710:32
+2026-03-30 22:21 +01:00:     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+2026-03-30 22:21 +01:00:     at async /www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:691:5 {
+2026-03-30 22:21 +01:00:   code: 'ERR_ERL_UNEXPECTED_X_FORWARDED_FOR',
+2026-03-30 22:21 +01:00:   help: 'https://express-rate-limit.github.io/ERR_ERL_UNEXPECTED_X_FORWARDED_FOR/'
+2026-03-30 22:21 +01:00: }
+2026-04-03 19:20 +01:00: ValidationError: The 'X-Forwarded-For' header is set but the Express 'trust proxy' setting is false (default). This could indicate a misconfiguration which would prevent express-rate-limit from accurately identifying users. See https://express-rate-limit.github.io/ERR_ERL_UNEXPECTED_X_FORWARDED_FOR/ for more information.
+2026-04-03 19:20 +01:00:     at Object.xForwardedForHeader (/www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:185:13)
+2026-04-03 19:20 +01:00:     at wrappedValidations.<computed> [as xForwardedForHeader] (/www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:397:22)
+2026-04-03 19:20 +01:00:     at Object.keyGenerator (/www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:658:20)
+2026-04-03 19:20 +01:00:     at /www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:710:32
+2026-04-03 19:20 +01:00:     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+2026-04-03 19:20 +01:00:     at async /www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:691:5 {
+2026-04-03 19:20 +01:00:   code: 'ERR_ERL_UNEXPECTED_X_FORWARDED_FOR',
+2026-04-03 19:20 +01:00:   help: 'https://express-rate-limit.github.io/ERR_ERL_UNEXPECTED_X_FORWARDED_FOR/'
+2026-04-03 19:20 +01:00: }
+
+>>> node -e "fetch('https://way2vidyalaya.in/api/universities/university-of-oxford',{headers:{'Accept':'application/json'}}).then(r=>{console.log('status:',r.status);return r.text()}).then(t=>console.log(t.substring(0,300))).catch(e=>console.log('ERROR:',e.message))" 2>&1
+status: 200
+{"success":true,"data":{"id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"University of Oxford","slug":"university-of-oxford","country":"United Kingdom","city":"Oxford","state":null,"naac_rating":null,"description":"Oxford is the oldest university in the English-speaking world.","overview":"The Un
+
+>>> mysql -u way2db -pway2db way2db -e "SELECT ranking_source FROM universities WHERE slug='university-of-oxford'" 2>&1
+ranking_source
+QS
+
+>>> grep "universities/university-of-oxford" /www/wwwlogs/way2vidyalaya.in.log 2>&1 | tail -10
+49.37.145.166 - - [03/Apr/2026:21:19:11 +0100] "GET /login?_rsc=1fas8 HTTP/2.0" 200 304 "https://way2vidyalaya.in/universities/university-of-oxford?refresh=3" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+49.37.145.166 - - [03/Apr/2026:21:19:11 +0100] "GET /login?redirect=/cart&_rsc=1fas8 HTTP/2.0" 200 304 "https://way2vidyalaya.in/universities/university-of-oxford?refresh=3" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+49.37.145.166 - - [03/Apr/2026:21:19:11 +0100] "GET /track?_rsc=1fas8 HTTP/2.0" 200 303 "https://way2vidyalaya.in/universities/university-of-oxford?refresh=3" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+49.37.145.166 - - [03/Apr/2026:21:19:11 +0100] "GET /apply?_rsc=1fas8 HTTP/2.0" 200 303 "https://way2vidyalaya.in/universities/university-of-oxford?refresh=3" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+49.37.145.166 - - [03/Apr/2026:21:19:11 +0100] "GET /compare?_rsc=1fas8 HTTP/2.0" 200 304 "https://way2vidyalaya.in/universities/university-of-oxford?refresh=3" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+49.37.145.166 - - [03/Apr/2026:21:19:58 +0100] "GET /universities/university-of-oxford?_rsc=1dig7 HTTP/2.0" 200 179 "https://way2vidyalaya.in/universities?refresh=4" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+49.37.145.166 - - [03/Apr/2026:21:19:58 +0100] "GET /universities/university-of-oxford?_rsc=3scss HTTP/2.0" 200 913 "https://way2vidyalaya.in/universities?refresh=4" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+103.109.181.40 - - [03/Apr/2026:21:46:09 +0100] "GET /api/universities/university-of-oxford HTTP/2.0" 200 3703 "-" "curl/8.5.0"
+103.109.181.40 - - [03/Apr/2026:21:46:59 +0100] "GET /api/universities/university-of-oxford HTTP/1.1" 200 1062 "-" "node"
+103.109.181.40 - - [03/Apr/2026:21:50:46 +0100] "GET /api/universities/university-of-oxford HTTP/1.1" 200 1062 "-" "node"

@@ -1,0 +1,15 @@
+
+>>> grep -rl "universities/" /www/wwwroot/way2vidyalaya.in/frontend/.next/static/chunks/ 2>&1 | xargs grep -l "useParams" 2>&1 | head -5
+/www/wwwroot/way2vidyalaya.in/frontend/.next/static/chunks/4deb86ceb366175d.js
+
+>>> for f in $(grep -rl "useParams" /www/wwwroot/way2vidyalaya.in/frontend/.next/static/chunks/ 2>/dev/null); do echo "=== $f ==="; grep -oP ".{0,30}(localhost|way2vidyalaya).{0,30}" "$f" 2>/dev/null | head -5; done
+=== /www/wwwroot/way2vidyalaya.in/frontend/.next/static/chunks/82abf2d65f5428ae.js ===
+=== /www/wwwroot/way2vidyalaya.in/frontend/.next/static/chunks/4deb86ceb366175d.js ===
+),i=e.i(71645);let a="https://way2vidyalaya.in/api";function n(){let[e,n]
+),o=e.i(18566);let s="https://way2vidyalaya.in/api",l=s.replace("/api",""
+
+>>> grep -rl "mapUniData|University not found" /www/wwwroot/way2vidyalaya.in/frontend/.next/static/chunks/ 2>&1 | head -5
+
+
+>>> grep -r "NEXT_PUBLIC_API_URL" /www/wwwroot/way2vidyalaya.in/frontend/.env* 2>&1
+NEXT_PUBLIC_API_URL=https://way2vidyalaya.in/api

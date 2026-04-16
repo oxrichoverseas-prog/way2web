@@ -1,0 +1,10 @@
+=== Server chunks with localhost ===
+--- count ---
+0
+=== Looking in server/app ===
+--- count ---
+0
+=== Checking RSC payload for universities page ===
+globalThis.__RSC_MANIFEST = globalThis.__RSC_MANIFEST || {};
+globalThis.__RSC_MANIFEST["/universities/page"] = {"moduleLoading":{"prefix":"","crossOrigin":null},"clientModules":{"[project]/node_module
+=== Check all server files for localhost ===

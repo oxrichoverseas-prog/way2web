@@ -1,0 +1,4 @@
+total 57456
+drwxr-xr-x 2 www  www      4096 Apr  3 18:29 .
+drwxr-xr-x 5 root root     4096 Mar 30 16:37 ..
+-rw-r--r-- 1 root root 58823375 Apr  3 18:41 frontend_update.zip

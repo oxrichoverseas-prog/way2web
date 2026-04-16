@@ -1,0 +1,176 @@
+
+>>> ls -la /www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/ 2>&1 | head -30
+total 6068
+drwxr-xr-x 2 www www  16384 Apr  3 20:28 .
+drwxr-xr-x 6 www www   4096 Apr  3 20:28 ..
+-rwxr-xr-x 1 www www  26183 Apr  3 20:27 030689e0-e621-4311-8b76-fba5cbf4e800.jpg
+-rwxr-xr-x 1 www www    999 Apr  3 20:27 030689e0-e621-4311-8b76-fba5cbf4e800.svg
+-rwxr-xr-x 1 www www  34015 Apr  3 20:27 033f4574-868a-4b0f-9330-678b7a1905ff.png
+-rwxr-xr-x 1 www www   1010 Apr  3 20:27 033f4574-868a-4b0f-9330-678b7a1905ff.svg
+-rwxr-xr-x 1 www www  15357 Apr  3 20:27 0941c723-b1bd-4b53-ad8f-f936377d88a3.png
+-rwxr-xr-x 1 www www   1021 Apr  3 20:27 0941c723-b1bd-4b53-ad8f-f936377d88a3.svg
+-rwxr-xr-x 1 www www   1084 Apr  3 20:27 0a0f08b4-9241-4016-8237-42ab95056014.svg
+-rwxr-xr-x 1 www www    994 Apr  3 20:27 0a4a62d1-d300-40e9-ac7d-5fbde5d5c8d7.svg
+-rwxr-xr-x 1 www www  34015 Apr  3 20:27 0d862059-0895-4143-8894-8dab1cbd6535.png
+-rwxr-xr-x 1 www www   1095 Apr  3 20:27 0d862059-0895-4143-8894-8dab1cbd6535.svg
+-rwxr-xr-x 1 www www 379465 Apr  3 20:27 13de1222-7d3f-45b2-8e0c-75cb5d6cf8fc.png
+-rwxr-xr-x 1 www www   1021 Apr  3 20:27 13de1222-7d3f-45b2-8e0c-75cb5d6cf8fc.svg
+-rwxr-xr-x 1 www www   1095 Apr  3 20:27 170078ef-0f5b-40cb-9709-7a84003f268e.svg
+-rwxr-xr-x 1 www www    999 Apr  3 20:27 179fe43d-f415-4ee2-ad82-7ff8621ab568.svg
+-rwxr-xr-x 1 www www  16177 Apr  3 20:27 1a045992-c30a-4336-ae10-d1e281e54782.png
+-rwxr-xr-x 1 www www   1088 Apr  3 20:27 1a045992-c30a-4336-ae10-d1e281e54782.svg
+-rwxr-xr-x 1 www www  36165 Apr  3 20:27 1b8a574d-7f5b-4ed1-89ff-074df03148d5.jpg
+-rwxr-xr-x 1 www www  43175 Apr  3 20:27 1d1a8309-70b3-4fbf-9c78-d110ecbb222e.png
+-rwxr-xr-x 1 www www    994 Apr  3 20:27 1d1a8309-70b3-4fbf-9c78-d110ecbb222e.svg
+-rwxr-xr-x 1 www www   1078 Apr  3 20:27 1d469936-3bfe-43db-a701-c3d049a05d75.svg
+-rwxr-xr-x 1 www www   1015 Apr  3 20:27 1da56d3f-cbe7-4c53-bb91-7a124360a6ef.svg
+-rwxr-xr-x 1 www www   6687 Apr  3 20:27 215f1a22-a3b6-46de-a17b-9f36cd43a9aa.png
+-rwxr-xr-x 1 www www    988 Apr  3 20:27 215f1a22-a3b6-46de-a17b-9f36cd43a9aa.svg
+-rwxr-xr-x 1 www www   1105 Apr  3 20:27 29ebde4b-5815-4fff-ba9c-2d19b7ff579b.svg
+-rwxr-xr-x 1 www www   1015 Apr  3 20:27 2a87b49c-ed82-4e7d-9691-00e4aff2de17.svg
+-rwxr-xr-x 1 www www   1078 Apr  3 20:27 2cd7eb53-7c26-4220-bc14-a3d8e75b8dc4.svg
+-rwxr-xr-x 1 www www  10735 Apr  3 20:27 2f59ccde-b80a-4a19-b67f-c746371b92cf.png
+
+>>> ls /www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/ 2>&1 | wc -l
+175
+
+>>> cat /www/server/panel/vhost/nginx/way2vidyalaya.in.conf 2>&1
+server
+{
+    listen 80;
+    listen 443 ssl http2 ;
+    server_name way2vidyalaya.in;
+    index index.php index.html index.htm default.php default.htm default.html;
+    root /www/wwwroot/way2vidyalaya.in;
+    include /www/server/panel/vhost/nginx/extension/way2vidyalaya.in/*.conf;
+
+    #CERT-APPLY-CHECK--START
+    include /www/server/panel/vhost/nginx/well-known/way2vidyalaya.in.conf;
+    #CERT-APPLY-CHECK--END
+
+    if ($server_port !~ 443){
+        rewrite ^(/.*)$ https://$host$1 permanent;
+    }
+
+    ssl_certificate    /www/server/panel/vhost/cert/way2vidyalaya.in/fullchain.pem;
+    ssl_certificate_key    /www/server/panel/vhost/cert/way2vidyalaya.in/privkey.pem;
+    ssl_protocols TLSv1.1 TLSv1.2 TLSv1.3;
+    ssl_ciphers EECDH+CHACHA20:EECDH+CHACHA20-draft:EECDH+AES128:RSA+AES128:EECDH+AES256:RSA+AES256:EECDH+3DES:RSA+3DES:!MD5;
+    ssl_prefer_server_ciphers on;
+    ssl_session_tickets on;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 10m;
+    add_header Strict-Transport-Security "max-age=31536000";
+    error_page 497  https://$host$request_uri;
+
+    error_page 404 /404.html;
+    error_page 502 /502.html;
+
+    # Uploaded files - DEFINITIVE FIXED PATH
+    location /uploads/ {
+        alias /www/wwwroot/way2vidyalaya.in/backend/uploads/;
+        add_header Access-Control-Allow-Origin *;
+        add_header Cross-Origin-Resource-Policy cross-origin;
+        expires 30d;
+        autoindex on;
+    }
+
+    # Backend API proxy
+    location /api/ {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Frontend (Next.js)
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        
+        # Disable proxy cache for frontend
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        add_header Pragma "no-cache";
+        add_header Expires "0";
+    }
+
+    access_log  /www/wwwlogs/way2vidyalaya.in.log;
+    error_log  /www/wwwlogs/way2vidyalaya.in.error.log;
+}
+
+>>> cat /www/wwwroot/way2vidyalaya.in/backend/.env 2>&1
+# Server
+PORT=5000
+NODE_ENV=production
+
+# Database
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_NAME=way2db
+DB_USER=way2db
+DB_PASSWORD=way2db
+DB_DIALECT=mysql
+
+# JWT
+JWT_SECRET=way2vidyalaya_jwt_secret_2024
+JWT_EXPIRES_IN=7d
+
+# File Storage
+UPLOAD_PATH=./uploads
+MAX_FILE_SIZE=10485760
+
+# Frontend URL
+FRONTEND_URL=https://way2vidyalaya.in
+
+>>> cat /www/wwwroot/way2vidyalaya.in/frontend/.env.production 2>&1
+NEXT_PUBLIC_API_URL=https://way2vidyalaya.in/api
+
+>>> cat /www/wwwroot/way2vidyalaya.in/frontend/.env 2>&1
+cat: /www/wwwroot/way2vidyalaya.in/frontend/.env: No such file or directory
+
+>>> curl -sI http://127.0.0.1:5000/uploads/university-logos/7f87ed69-2d41-47d0-9abf-101b64a90af8.svg 2>&1
+HTTP/1.1 404 Not Found
+Content-Security-Policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: cross-origin
+Origin-Agent-Cluster: ?1
+Referrer-Policy: no-referrer
+Strict-Transport-Security: max-age=15552000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-DNS-Prefetch-Control: off
+X-Download-Options: noopen
+X-Frame-Options: SAMEORIGIN
+X-Permitted-Cross-Domain-Policies: none
+X-XSS-Protection: 0
+Vary: Origin, Accept-Encoding
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 46
+ETag: W/"2e-UJfAyVPPZrorDL8yH4Sw9s+U2Nk"
+Date: Fri, 03 Apr 2026 20:41:04 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+>>> curl -sI https://way2vidyalaya.in/uploads/university-logos/7f87ed69-2d41-47d0-9abf-101b64a90af8.svg 2>&1
+HTTP/2 404 
+server: nginx
+date: Fri, 03 Apr 2026 20:41:04 GMT
+content-type: text/html; charset=utf-8
+content-length: 9428
+vary: Accept-Encoding
+cache-control: private, no-cache, no-store, max-age=0, must-revalidate
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+x-nextjs-cache: HIT
+x-nextjs-prerender: 1
+x-nextjs-prerender: 1
+x-nextjs-stale-time: 300
+x-powered-by: Next.js
+etag: "16jj3sly26079s"

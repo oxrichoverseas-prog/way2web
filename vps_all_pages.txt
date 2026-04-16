@@ -1,0 +1,16 @@
+/www/wwwroot/way2vidyalaya.in/frontend/src/app/register/page.tsx
+/www/wwwroot/way2vidyalaya.in/frontend/src/app/track/page.tsx
+/www/wwwroot/way2vidyalaya.in/frontend/src/app/compare/page.tsx
+/www/wwwroot/way2vidyalaya.in/frontend/src/app/dashboard/page.tsx
+/www/wwwroot/way2vidyalaya.in/frontend/src/app/universities/[slug]/page.tsx
+/www/wwwroot/way2vidyalaya.in/frontend/src/app/universities/page.tsx
+/www/wwwroot/way2vidyalaya.in/frontend/src/app/privacy/page.tsx
+/www/wwwroot/way2vidyalaya.in/frontend/src/app/apply/page.tsx
+/www/wwwroot/way2vidyalaya.in/frontend/src/app/about/page.tsx
+/www/wwwroot/way2vidyalaya.in/frontend/src/app/admin/login/page.tsx
+/www/wwwroot/way2vidyalaya.in/frontend/src/app/admin/page.tsx
+/www/wwwroot/way2vidyalaya.in/frontend/src/app/login/page.tsx
+/www/wwwroot/way2vidyalaya.in/frontend/src/app/refund/page.tsx
+/www/wwwroot/way2vidyalaya.in/frontend/src/app/page.tsx
+/www/wwwroot/way2vidyalaya.in/frontend/src/app/cart/page.tsx
+/www/wwwroot/way2vidyalaya.in/frontend/src/app/terms/page.tsx

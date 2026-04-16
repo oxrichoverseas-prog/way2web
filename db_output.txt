@@ -1,0 +1,9 @@
+name	is_active
+National University of Singapore	1
+Technical University of Munich	1
+ETH Zurich	1
+Harvard University	1
+University of Oxford	1
+Indian Institute of Technology Delhi	1
+University of Melbourne	1
+University of Toronto	1

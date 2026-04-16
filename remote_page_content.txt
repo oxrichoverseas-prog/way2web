@@ -1,0 +1,200 @@
+'use client';
+import Navbar from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
+import Link from 'next/link';
+import { useState, useEffect, useRef } from 'react';
+import { universityApi } from '@/lib/api';
+
+/* ─── Static Data ─── */
+const steps = [
+  { num: '01', title: 'Create Account', desc: 'Sign up in 30 seconds with your email or Google. Complete your academic profile with grades and preferences.', icon: '👤', color: '#1D5D9B' },
+  { num: '02', title: 'Browse & Discover', desc: 'Explore 500+ universities across 50 countries. Filter by ranking, course, fees, and more.', icon: '🔍', color: '#3A7BB6' },
+  { num: '03', title: 'Add to Apply', desc: 'Select multiple universities and add them to your application cart — just like shopping for education.', icon: '🛒', color: '#DCA441' },
+  { num: '04', title: 'Single Application', desc: 'Fill one unified application form that works for all selected universities. No repetitive work.', icon: '📝', color: '#5A95CB' },
+  { num: '05', title: 'Pay Securely', desc: 'Pay application fees via Razorpay or Stripe. Transparent pricing with no hidden charges.', icon: '💳', color: '#DCA441' },
+  { num: '06', title: 'Track & Get Admitted', desc: 'Monitor every application in real-time. Receive instant notifications on status updates.', icon: '🎯', color: '#10b981' },
+];
+
+const testimonialData = [
+  { name: 'Priya Sharma', role: 'B.Tech CS at VIT Vellore', text: 'Way2Vidyalaya made it so easy to find and apply to multiple universities. I got into my dream college without any hassle!', rating: 5, avatar: 'PS' },
+  { name: 'Rahul Patel', role: 'B.Tech ECE at SRM IST', text: 'The comparison feature helped me choose between top universities. SRM was the perfect fit for me. Highly recommend!', rating: 5, avatar: 'RP' },
+  { name: 'Ananya Reddy', role: 'B.Tech AI at Amrita', text: 'I saved so much time applying through one platform. The entire process from browsing to admission was seamless!', rating: 5, avatar: 'AR' },
+  { name: 'Karthik Suresh', role: 'B.Tech ME at BITS Pilani', text: 'Excellent platform with genuine university information. The placement details helped me make an informed decision.', rating: 4, avatar: 'KS' },
+  { name: 'Sneha Gupta', role: 'B.Tech IT at KIIT', text: 'Applied to 5 universities with a single application! The scholarship information was a game-changer for me.', rating: 5, avatar: 'SG' },
+  { name: 'Mohammed Irfan', role: 'B.Tech CSE at Manipal', text: 'Good filters, comprehensive course information, and transparent pricing. What more could you ask for?', rating: 4, avatar: 'MI' },
+];
+
+const partners = ['Google', 'Microsoft', 'Amazon', 'Meta', 'Apple', 'Tesla', 'Netflix', 'Spotify'];
+
+const stateFlags: Record<string, string> = { India: '🇮🇳', USA: '🇺🇸', 'United States': '🇺🇸', UK: '🇬🇧', 'United Kingdom': '🇬🇧', Canada: '🇨🇦', Australia: '🇦🇺', Germany: '🇩🇪', 'New Zealand': '🇳🇿', Singapore: '🇸🇬' };
+const countryImageMap: Record<string, string> = { India: 'in', USA: 'us', 'United States': 'us', UK: 'uk', 'United Kingdom': 'uk', Canada: 'ca', Australia: 'au', Germany: 'de', 'New Zealand': 'nz', Singapore: 'sg' };
+const stateColors = ['#1D5D9B', '#3A7BB6', '#DCA441', '#5A95CB', '#E5B869', '#14426E', '#ef4444', '#ec4899'];
+
+/* ─── Animated Counter ─── */
+function AnimatedCounter({ target, suffix = '' }: { target: string; suffix?: string }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const numTarget = parseInt(target.replace(/[^0-9]/g, ''));
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          let start = 0;
+          const duration = 2000;
+          const startTime = Date.now();
+          const animate = () => {
+            const elapsed = Date.now() - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            setCount(Math.floor(eased * numTarget));
+            if (progress < 1) requestAnimationFrame(animate);
+          };
+          animate();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.5 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [numTarget]);
+
+  return <div ref={ref}>{count.toLocaleString()}{suffix}</div>;
+}
+
+/* ─── Page ─── */
+export default function HomePage() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [featuredUniversities, setFeaturedUniversities] = useState<any[]>([]);
+  const [countries, setCountries] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const testimonials = testimonialData;
+
+  const [bookingForm, setBookingForm] = useState({
+    name: '', email: '', phone: '', date: '', time: '', topic: '', agreed: false
+  });
+  const [bookingStatus, setBookingStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
+
+  const handleBookingSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!bookingForm.name || !bookingForm.email || !bookingForm.phone) return;
+    setBookingStatus('submitting');
+    try {
+      const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+      const res = await fetch(`${API}/consultations/book`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          full_name: bookingForm.name,
+          email: bookingForm.email,
+          phone: bookingForm.phone,
+          preferred_date: bookingForm.date,
+          preferred_time: bookingForm.time,
+          topic: bookingForm.topic,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setBookingStatus('success');
+        setBookingForm({ name: '', email: '', phone: '', date: '', time: '', topic: '', agreed: false });
+      } else {
+        setBookingStatus('idle');
+        alert(data.message || 'Failed to submit. Please try again.');
+      }
+    } catch {
+      setBookingStatus('idle');
+      alert('Network error. Please try again.');
+    }
+  };
+
+  const heroSlides = [
+    'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=2070&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=2049&auto=format&fit=crop'
+  ];
+
+  // Fetch data from API
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const [featuredRes, countriesRes] = await Promise.all([
+          universityApi.getFeatured(),
+          universityApi.getCountries()
+        ]);
+        if (featuredRes?.data) setFeaturedUniversities(featuredRes.data);
+        if (countriesRes?.data) {
+          const mapped = countriesRes.data.map((c: any, i: number) => ({
+            name: c.country,
+            flag: stateFlags[c.country] || '🌍',
+            universities: c.count || c.dataValues?.count || 0,
+            color: stateColors[i % stateColors.length],
+            image: `/images/countries/${countryImageMap[c.country] || c.country?.toLowerCase()}.png`
+          }));
+          setCountries(mapped);
+        }
+      } catch (err) {
+        console.error('Failed to fetch homepage data:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
+
+  useEffect(() => {
+    if (testimonials.length === 0) return;
+    const timer = setInterval(() => setActiveTestimonial(p => (p + 1) % testimonials.length), 5000);
+    const slideTimer = setInterval(() => setActiveSlide(p => (p + 1) % heroSlides.length), 6000);
+    return () => {
+      clearInterval(timer);
+      clearInterval(slideTimer);
+    };
+  }, [testimonials.length]);
+
+  return (
+    <main style={{ minHeight: '100vh', background: '#ffffff', transition: 'background-color 0.4s ease' }}>
+      <Navbar />
+
+      {/* ═══════════ HERO SECTION ═══════════ */}
+      <section style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
+        
+        {/* Dynamic Background Slider */}
+        {heroSlides.map((slide, index) => (
+          <div 
+            key={index}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              backgroundImage: `url('${slide}')`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              opacity: activeSlide === index ? 1 : 0,
+              transition: 'opacity 1.5s ease-in-out, transform 10s ease-out',
+              transform: activeSlide === index ? 'scale(1)' : 'scale(1.05)',
+              zIndex: 0
+            }}
+          />
+        ))}
+
+        {/* Premium Dark Glass Overlay */}
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(8, 15, 30, 0.92) 0%, rgba(8, 15, 30, 0.8) 40%, rgba(8, 15, 30, 0.5) 100%)', zIndex: 1 }} />
+        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)', backgroundSize: '60px 60px', zIndex: 2, maskImage: 'radial-gradient(ellipse at center, black 40%, transparent 80%)' }} />
+
+        {/* Floating glow orbs for premium feel */}
+        <div className="orb animate-float" style={{ top: '10%', left: '10%', width: 500, height: 500, background: 'radial-gradient(circle, rgba(29, 93, 155, 0.3) 0%, transparent 70%)', zIndex: 2 }} />
+        <div className="orb animate-float-slow" style={{ bottom: '20%', right: '10%', width: 600, height: 600, background: 'radial-gradient(circle, rgba(220, 164, 65, 0.2) 0%, transparent 70%)', animationDelay: '2s', zIndex: 2 }} />
+
+        {/* Slider Indicators */}
+        <div style={{ position: 'absolute', bottom: 30, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 12, zIndex: 10 }}>
+          {heroSlides.map((_, i) => (
+            <button key={i} onClick={() => setActiveSlide(i)} 
+                    style={{ width: activeSlide === i ? 40 : 12, height: 6, borderRadius: 10, background: activeSlide === i ? '#DCA441' : 'rgba(255,255,255,0.3)', border: 'none', cursor: 'pointer', transition: 'all 0.5s cubic-bezier(0.2, 1, 0.3, 1)', boxShadow: activeSlide === i ? '0 0 10px rgba(220,164,65,0.5)' : 'none' }} />
+          ))}
+        </div>
+
+        <div style={{ position: 'relative', zIndex: 10, maxWidth: 1280, margin: '0 auto', padding: '120px 24px 80px', width: '100%' }}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-[60px] items-center">
+            

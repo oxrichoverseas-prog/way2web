@@ -1,0 +1,31 @@
+Job for nginx.service failed because the control process exited with error code.
+See "systemctl status nginx.service" and "journalctl -xeu nginx.service" for details.
+Use --update-env to update environment variables
+[PM2] Applying action restartProcessId on app [w2v-frontend](ids: [ 7 ])
+[PM2] [w2v-frontend](7) ✓
+┌────┬────────────────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐
+│ id │ name               │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │
+├────┼────────────────────┼─────────────┼─────────┼─────────┼──────────┼────────┼──────┼───────────┼──────────┼──────────┼──────────┼──────────┤
+│ 6  │ w2v-backend        │ default     │ N/A     │ fork    │ 357083   │ 36m    │ 3    │ online    │ 0%       │ 68.5mb   │ root     │ disabled │
+│ 7  │ w2v-frontend       │ default     │ 0.1.0   │ fork    │ 360084   │ 0s     │ 4    │ online    │ 0%       │ 4.4mb    │ root     │ disabled │
+│ 3  │ whatsapp-bridge    │ default     │ 1.0.0   │ fork    │ 214747   │ 4D     │ 48   │ online    │ 0%       │ 387.8mb  │ root     │ disabled │
+└────┴────────────────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
+HTTP/2 200 
+server: nginx
+date: Fri, 03 Apr 2026 19:02:19 GMT
+content-type: text/html; charset=utf-8
+content-length: 8505
+vary: Accept-Encoding
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+x-nextjs-cache: HIT
+x-nextjs-prerender: 1
+x-nextjs-prerender: 1
+x-nextjs-stale-time: 300
+x-powered-by: Next.js
+cache-control: s-maxage=31536000
+etag: "r49pur7s0a6k5"
+cache-control: no-cache, no-store, must-revalidate
+pragma: no-cache
+expires: 0
+
+=== DONE ===

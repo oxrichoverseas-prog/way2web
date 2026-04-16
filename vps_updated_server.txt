@@ -1,0 +1,1 @@
+-rw-r--r-- 1 root root 6548 Mar 30 13:51 /www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/server.js

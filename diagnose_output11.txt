@@ -1,0 +1,86 @@
+
+>>> curl -s http://127.0.0.1:3000/universities/university-of-oxford 2>&1 | grep -oP ".{0,50}(err|Error|error|loading).{0,50}" | head -20
+x"><a href="#" target="_blank" rel="noopener noreferrer" style="width:38px;height:38px;border-radius:12
+/a><a href="#" target="_blank" rel="noopener noreferrer" style="width:38px;height:38px;border-radius:12
+/a><a href="#" target="_blank" rel="noopener noreferrer" style="width:38px;height:38px;border-radius:12
+/a><a href="#" target="_blank" rel="noopener noreferrer" style="width:38px;height:38px;border-radius:12
+"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\"
+,\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$
+:\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media
+cheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}
+}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"
+"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\"
+,\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$
+"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\"
+,\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$
+
+>>> grep -oP "let s=.{0,60}" /www/wwwroot/way2vidyalaya.in/frontend/.next/static/chunks/4deb86ceb366175d.js 2>&1 | head -3
+let s="https://way2vidyalaya.in/api",l=s.replace("/api","");functi
+
+>>> grep -oP ".{0,30}useParams.{0,100}" /www/wwwroot/way2vidyalaya.in/frontend/.next/static/chunks/4deb86ceb366175d.js 2>&1 | head -3
+","");function d(){let e=(0,o.useParams)(),d=e?.slug,[c,p]=(0,n.useState)(null),[g,h]=(0,n.useState)(!0),[x,u]=(0,n.useState)(""),[y,m]=(0,
+
+>>> grep -A10 "location /api" /www/server/panel/vhost/nginx/way2vidyalaya.in.conf 2>&1
+location /api/ {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Frontend (Next.js)
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+
+>>> grep -i cors /www/server/panel/vhost/nginx/way2vidyalaya.in.conf 2>&1
+
+
+>>> grep -B2 -A5 "cors" /www/wwwroot/way2vidyalaya.in/backend/src/server.js 2>&1
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const morgan = require('morgan');
+const compression = require('compression');
+const rateLimit = require('express-rate-limit');
+const path = require('path');
+--
+  crossOriginEmbedderPolicy: false,
+}));
+app.use(cors({
+  origin: config.nodeEnv === 'production'
+    ? [config.frontendUrl, 'http://localhost:3000']
+    : config.frontendUrl,
+  credentials: true,
+}));
+
+>>> curl -s -I -X GET "https://way2vidyalaya.in/api/universities/university-of-oxford" -H "Origin: https://way2vidyalaya.in" -H "Referer: https://way2vidyalaya.in/universities/university-of-oxford" 2>&1
+HTTP/2 200 
+server: nginx
+date: Fri, 03 Apr 2026 21:13:24 GMT
+content-type: application/json; charset=utf-8
+content-length: 3703
+vary: Accept-Encoding
+content-security-policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: cross-origin
+origin-agent-cluster: ?1
+referrer-policy: no-referrer
+strict-transport-security: max-age=15552000; includeSubDomains
+x-content-type-options: nosniff
+x-dns-prefetch-control: off
+x-download-options: noopen
+x-frame-options: SAMEORIGIN
+x-permitted-cross-domain-policies: none
+x-xss-protection: 0
+access-control-allow-origin: https://way2vidyalaya.in
+vary: Origin, Accept-Encoding
+access-control-allow-credentials: true
+x-ratelimit-limit: 2000
+x-ratelimit-remaining: 1998
+x-ratelimit-reset: 1775251330
+etag: W/"e77-TBltURTWnqHleedbSSh5WHCjmmE"
+strict-transport-security: max-age=31536000
+
+>>> curl -s -H "Accept: application/json" https://way2vidyalaya.in/api/universities/university-of-oxford 2>&1 | head -c 300
+{"success":true,"data":{"id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"University of Oxford","slug":"university-of-oxford","country":"United Kingdom","city":"Oxford","state":null,"naac_rating":null,"description":"Oxford is the oldest university in the English-speaking world.","overview":"The Un

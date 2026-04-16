@@ -1,0 +1,69 @@
+
+>>> mysql -u way2db -pway2db way2db -N -e "SELECT id FROM universities" 2>&1
+5863f503-e037-4bd3-ab5e-9c77aacdd293
+7bf26dc2-81cb-4c63-ac84-8b1bd4727cab
+bf39d7e8-ec4b-42f7-9653-74429f8f673e
+18f39e73-2baa-4952-a09a-22e93612a6d7
+2dca6d45-8f40-4d89-a44e-a82586d583fa
+da71010c-fea9-4152-8c13-eedde97b82ce
+7f87ed69-2d41-47d0-9abf-101b64a90af8
+db8f8aa4-88b7-4da9-9139-21e69065e0bb
+
+>>> ls /www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/*.svg 2>&1 | head -30
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/030689e0-e621-4311-8b76-fba5cbf4e800.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/033f4574-868a-4b0f-9330-678b7a1905ff.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/0941c723-b1bd-4b53-ad8f-f936377d88a3.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/0a0f08b4-9241-4016-8237-42ab95056014.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/0a4a62d1-d300-40e9-ac7d-5fbde5d5c8d7.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/0d862059-0895-4143-8894-8dab1cbd6535.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/13de1222-7d3f-45b2-8e0c-75cb5d6cf8fc.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/170078ef-0f5b-40cb-9709-7a84003f268e.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/179fe43d-f415-4ee2-ad82-7ff8621ab568.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/1a045992-c30a-4336-ae10-d1e281e54782.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/1d1a8309-70b3-4fbf-9c78-d110ecbb222e.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/1d469936-3bfe-43db-a701-c3d049a05d75.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/1da56d3f-cbe7-4c53-bb91-7a124360a6ef.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/215f1a22-a3b6-46de-a17b-9f36cd43a9aa.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/29ebde4b-5815-4fff-ba9c-2d19b7ff579b.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/2a87b49c-ed82-4e7d-9691-00e4aff2de17.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/2cd7eb53-7c26-4220-bc14-a3d8e75b8dc4.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/2f59ccde-b80a-4a19-b67f-c746371b92cf.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/30c39e92-14dd-4806-b6af-1e4bf9c2c1b0.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/318f5476-9673-4874-a6e0-e8f589506b4e.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/319f889e-c9a5-4c41-b7de-72c2c07b602e.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/3266faeb-8b28-4192-b8a5-2d8dd6a75a20.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/343269e4-fdcc-4e1c-96c2-acf886f5ff25.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/3776e97d-53d7-4eb8-b39d-729bd4af0bcc.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/3aa20dd5-c4bf-49d0-8148-c23568559bf0.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/3be409f8-e9ed-4cab-97f3-a6606ca12008.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/3f15b5d6-43d0-4a73-9583-48dc9b2be6e8.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/3f71bf10-0c0b-493f-852a-d3c0e2bcc59b.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/414be0c3-1986-4087-83b7-90911feeae7f.svg
+/www/wwwroot/way2vidyalaya.in/backend/uploads/university-logos/476fc041-385f-4d92-9239-0bc5fafa1d22.svg
+
+>>> cat /www/wwwroot/way2vidyalaya.in/backend/src/seeders/universitySeeder.js 2>&1 | head -50
+cat: /www/wwwroot/way2vidyalaya.in/backend/src/seeders/universitySeeder.js: No such file or directory
+
+>>> grep -rn "university-logos" /www/wwwroot/way2vidyalaya.in/backend/src/ 2>&1 | head -10
+/www/wwwroot/way2vidyalaya.in/backend/src/routes/universities.js:14:router.put('/:id/logo', authenticate, isAdmin, setUploadDir('university-logos'), upload.single('logo'), uni.uploadLogo);
+/www/wwwroot/way2vidyalaya.in/backend/src/controllers/universityController.js:235:    const logoPath = `/uploads/university-logos/${req.file.filename}`;
+
+>>> grep -A10 "addLogoUrl" /www/wwwroot/way2vidyalaya.in/backend/src/controllers/universityController.js 2>&1 | head -15
+function addLogoUrl(uni, req) {
+  if (!uni) return uni;
+  const data = uni.toJSON ? uni.toJSON() : { ...uni };
+  if (data.logo && !data.logo.startsWith('http')) {
+    const base = `${req.protocol}://${req.get('host')}`;
+    data.logo = `${base}${data.logo}`;
+  }
+  return data;
+}
+
+// Get all universities with filters
+--
+        universities: rows.map(u => addLogoUrl(u, req)),
+        pagination: {
+          total: count,
+
+>>> grep -A5 -B5 "logo" /www/wwwroot/way2vidyalaya.in/backend/src/seeders/universitySeeder.js 2>&1 | head -30
+grep: /www/wwwroot/way2vidyalaya.in/backend/src/seeders/universitySeeder.js: No such file or directory

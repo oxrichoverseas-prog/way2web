@@ -1,0 +1,29 @@
+=== server/app/universities ===
+total 40
+drwxr-xr-x  4 root root 4096 Apr  3 19:49 .
+drwxr-xr-x 35 root root 4096 Apr  3 20:03 ..
+drwxr-xr-x  2 root root 4096 Apr  3 19:49 page
+-rw-rw-r--  1 root root 8058 Apr  3 19:49 page_client-reference-manifest.js
+-rw-rw-r--  1 root root 1033 Apr  3 19:49 page.js
+-rw-rw-r--  1 root root   53 Apr  3 19:49 page.js.map
+-rw-rw-r--  1 root root 5007 Apr  3 19:49 page.js.nft.json
+drwxr-xr-x  3 root root 4096 Apr  3 19:49 [slug]
+Use --update-env to update environment variables
+[PM2] Applying action restartProcessId on app [w2v-frontend](ids: [ 7 ])
+[PM2] [w2v-frontend](7) ✓
+┌────┬────────────────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐
+│ id │ name               │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │
+├────┼────────────────────┼─────────────┼─────────┼─────────┼──────────┼────────┼──────┼───────────┼──────────┼──────────┼──────────┼──────────┤
+│ 6  │ w2v-backend        │ default     │ N/A     │ fork    │ 357083   │ 36m    │ 3    │ online    │ 0%       │ 68.5mb   │ root     │ disabled │
+│ 7  │ w2v-frontend       │ default     │ 0.1.0   │ fork    │ 360213   │ 0s     │ 5    │ online    │ 0%       │ 16.4mb   │ root     │ disabled │
+│ 3  │ whatsapp-bridge    │ default     │ 1.0.0   │ fork    │ 214747   │ 4D     │ 48   │ online    │ 0%       │ 387.8mb  │ root     │ disabled │
+└────┴────────────────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
+=== HEADERS ===
+x-nextjs-cache: HIT
+x-nextjs-prerender: 1
+x-nextjs-prerender: 1
+cache-control: s-maxage=31536000
+etag: "r49pur7s0a6k5"
+cache-control: no-cache, no-store, must-revalidate
+pragma: no-cache
+=== DONE ===

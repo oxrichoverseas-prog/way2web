@@ -1,0 +1,103 @@
+
+>>> head -12 /www/wwwroot/way2vidyalaya.in/frontend/src/app/universities/\[slug\]/page.tsx 2>&1
+'use client';
+import Navbar from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
+import Link from 'next/link';
+import { useState, useEffect } from 'react';
+import { useParams } from 'next/navigation';
+
+const API = process.env.NEXT_PUBLIC_API_URL || '/api';
+const API_BASE = API.replace('/api', '');
+
+// Map API university response to the shape used by the UI
+function mapUniData(data: any) {
+
+>>> sed -n "170,180p" /www/wwwroot/way2vidyalaya.in/frontend/src/app/universities/\[slug\]/page.tsx 2>&1
+<Navbar />
+        <section style={{ paddingTop: 120, textAlign: 'center' }}>
+          <div style={{ maxWidth: 600, margin: '0 auto', padding: 40 }}>
+            <div style={{ fontSize: 64, marginBottom: 16 }}>🏫</div>
+            <h2 style={{ color: 'var(--text-primary)', fontSize: 24, marginBottom: 8 }}>University Not Found</h2>
+            <p style={{ color: 'var(--text-muted)', fontSize: 15, marginBottom: 24 }}>
+              We couldn&apos;t find details for this university. It may not be in our database yet.
+            </p>
+            <Link href="/universities" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '12px 24px', borderRadius: 12, background: 'var(--gradient-primary)', color: 'white', textDecoration: 'none', fontWeight: 600 }}>
+              ← Browse All Universities
+            </Link>
+
+>>> wc -l /www/wwwroot/way2vidyalaya.in/frontend/src/app/universities/\[slug\]/page.tsx 2>&1
+660 /www/wwwroot/way2vidyalaya.in/frontend/src/app/universities/[slug]/page.tsx
+
+>>> grep "API\|NEXT_PUBLIC" /www/wwwroot/way2vidyalaya.in/frontend/src/app/universities/\[slug\]/page.tsx 2>&1 | head -5
+const API = process.env.NEXT_PUBLIC_API_URL || '/api';
+const API_BASE = API.replace('/api', '');
+// Map API university response to the shape used by the UI
+    fetch(`${API}/universities/${slug}`)
+  const getGalleryUrl = (img: any) => img.imageUrl?.startsWith('http') ? img.imageUrl : `${API_BASE}${img.imageUrl}`;
+
+>>> grep -oP ".{0,50}fetch.{0,100}" /www/wwwroot/way2vidyalaya.in/frontend/.next/static/chunks/4deb86ceb366175d.js 2>&1 | head -5
+);(0,i.useEffect)(()=>{(async()=>{try{let e=await fetch(`${a}/admin/settings/public`),t=await e.json();t.success&&t.data&&n(t.data)}catch{}})()},[]);let o=
+(0,n.useState)(-1);(0,n.useEffect)(()=>{d&&(h(!0),fetch(`${s}/universities/${d}`).then(e=>e.json()).then(e=>{if(e.success&&e.data){var t;let r={id:(t=e.dat
+
+>>> grep -oP ".{0,50}universities/.{0,100}" /www/wwwroot/way2vidyalaya.in/frontend/.next/static/chunks/4deb86ceb366175d.js 2>&1 | head -10
+e)(-1);(0,n.useEffect)(()=>{d&&(h(!0),fetch(`${s}/universities/${d}`).then(e=>e.json()).then(e=>{if(e.success&&e.data){var t;let r={id:(t=e.data).id,name:t.name,co
+
+>>> curl -s http://127.0.0.1:3000/universities/university-of-oxford 2>&1 | grep -oP "University Not Found|Loading university|error" | head -5
+Loading university
+error
+error
+error
+error
+
+>>> ls -la /www/wwwroot/way2vidyalaya.in/frontend/.next/cache/ 2>&1
+total 16
+drwxr-xr-x 2 root root 4096 Apr  3 20:31 .
+drwxr-xr-x 9 root root 4096 Apr  3 22:07 ..
+-rw-r--r-- 1 root root  262 Apr  3 20:31 .previewinfo
+-rw-r--r-- 1 root root  102 Apr  3 20:31 .rscinfo
+
+>>> find /www/wwwroot/way2vidyalaya.in/frontend/.next -path "*/universit*" -type f 2>&1 | head -20
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities.html
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/page.js
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/page_client-reference-manifest.js
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/[slug]/page.js
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/[slug]/page_client-reference-manifest.js
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/[slug]/page/react-loadable-manifest.json
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/[slug]/page/app-paths-manifest.json
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/[slug]/page/next-font-manifest.json
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/[slug]/page/server-reference-manifest.json
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/[slug]/page/build-manifest.json
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/[slug]/page.js.nft.json
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/[slug]/page.js.map
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/page/react-loadable-manifest.json
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/page/app-paths-manifest.json
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/page/next-font-manifest.json
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/page/server-reference-manifest.json
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/page/build-manifest.json
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/page.js.nft.json
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities/page.js.map
+/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/server/app/universities.segments/_tree.segment.rsc
+
+>>> rm -rf /www/wwwroot/way2vidyalaya.in/frontend/.next/cache 2>&1 && echo "Cache cleared"
+Cache cleared
+
+>>> pm2 restart w2v-frontend 2>&1 && sleep 5 && echo "Restarted"
+Use --update-env to update environment variables
+[PM2] Applying action restartProcessId on app [w2v-frontend](ids: [ 10 ])
+[PM2] [w2v-frontend](10) ✓
+┌────┬────────────────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐
+│ id │ name               │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │
+├────┼────────────────────┼─────────────┼─────────┼─────────┼──────────┼────────┼──────┼───────────┼──────────┼──────────┼──────────┼──────────┤
+│ 6  │ w2v-backend        │ default     │ N/A     │ fork    │ 357083   │ 2h     │ 3    │ online    │ 0%       │ 69.0mb   │ root     │ disabled │
+│ 10 │ w2v-frontend       │ default     │ 0.1.0   │ fork    │ 371605   │ 0s     │ 2    │ online    │ 0%       │ 6.0mb    │ root     │ disabled │
+│ 3  │ whatsapp-bridge    │ default     │ 1.0.0   │ fork    │ 214747   │ 4D     │ 48   │ online    │ 0%       │ 390.6mb  │ root     │ disabled │
+└────┴────────────────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
+Restarted
+
+>>> curl -s http://127.0.0.1:3000/universities/university-of-oxford 2>&1 | grep -oP "University Not Found|Loading university|error" | head -5
+Loading university
+error
+error
+error
+error

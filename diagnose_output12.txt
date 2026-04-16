@@ -1,0 +1,109 @@
+
+>>> curl -s -I https://way2vidyalaya.in/universities/university-of-oxford 2>&1
+HTTP/2 200 
+server: nginx
+date: Fri, 03 Apr 2026 21:14:23 GMT
+content-type: text/html; charset=utf-8
+vary: Accept-Encoding
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+link: </_next/static/media/83afe278b6a6bb3c-s.p.3a6ba036.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </images/logo.png>; rel=preload; as="image"
+x-powered-by: Next.js
+cache-control: private, no-cache, no-store, max-age=0, must-revalidate
+cache-control: no-cache, no-store, must-revalidate
+pragma: no-cache
+expires: 0
+
+>>> curl -s -I http://127.0.0.1:3000/universities/university-of-oxford 2>&1
+HTTP/1.1 200 OK
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+link: </_next/static/media/83afe278b6a6bb3c-s.p.3a6ba036.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </images/logo.png>; rel=preload; as="image"
+X-Powered-By: Next.js
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+Content-Type: text/html; charset=utf-8
+Date: Fri, 03 Apr 2026 21:14:23 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+>>> ls -la /www/wwwroot/way2vidyalaya.in/frontend/.next/static/chunks/4deb86ceb366175d.js 2>&1
+-rw-rw-r-- 1 root root 39176 Apr  3 22:07 /www/wwwroot/way2vidyalaya.in/frontend/.next/static/chunks/4deb86ceb366175d.js
+
+>>> ls -la /www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/static/chunks/ 2>&1 | head -30
+total 1412
+drwxr-xr-x 2 root root   4096 Apr  3 22:07 .
+drwxr-xr-x 5 root root   4096 Apr  3 22:07 ..
+-rw-r--r-- 1 root root  30605 Apr  3 22:07 0495535b8ed706d5.js
+-rw-r--r-- 1 root root  32974 Apr  3 22:07 1572f8855cb9b66a.js
+-rw-r--r-- 1 root root  72237 Apr  3 22:07 1e98738c5afe0f17.js
+-rw-r--r-- 1 root root  16422 Apr  3 22:07 302e07e8230ad00f.js
+-rw-r--r-- 1 root root 123155 Apr  3 22:07 38eb66a58ed5ffd7.js
+-rw-r--r-- 1 root root  43623 Apr  3 22:07 3b0e577fd03771b3.js
+-rw-r--r-- 1 root root 186835 Apr  3 22:07 4aef77bfc2ca4cba.js
+-rw-r--r-- 1 root root  39176 Apr  3 22:07 4deb86ceb366175d.js
+-rw-r--r-- 1 root root   8331 Apr  3 22:07 519937640202504d.js
+-rw-r--r-- 1 root root  22347 Apr  3 22:07 5c3cd4cfef390c01.js
+-rw-r--r-- 1 root root   1374 Apr  3 22:07 5f8db81ef9e5ddd7.js
+-rw-r--r-- 1 root root  18853 Apr  3 22:07 72e142f30eb8f380.js
+-rw-r--r-- 1 root root  13337 Apr  3 22:07 7c59c10a7ad9713c.js
+-rw-r--r-- 1 root root   9101 Apr  3 22:07 7c92e96509cd355e.js
+-rw-r--r-- 1 root root   9804 Apr  3 22:07 8191070d52a65e05.js
+-rw-r--r-- 1 root root  33299 Apr  3 22:07 82abf2d65f5428ae.js
+-rw-r--r-- 1 root root  10257 Apr  3 22:07 8e800c36a20638ee.js
+-rw-r--r-- 1 root root   6918 Apr  3 22:07 a1a2049f7afefdf6.js
+-rw-r--r-- 1 root root 112594 Apr  3 22:07 a6dad97d9634a72d.js
+-rw-r--r-- 1 root root 115717 Apr  3 22:07 a6dad97d9634a72d.js.map
+-rw-r--r-- 1 root root  26636 Apr  3 22:07 ab74368a73e061b2.js
+-rw-r--r-- 1 root root  18523 Apr  3 22:07 caa6cfe57b02640d.js
+-rw-r--r-- 1 root root  26401 Apr  3 22:07 cba6dd52621a234c.js
+-rw-r--r-- 1 root root  21859 Apr  3 22:07 cdb01b6a8fc8c107.js
+-rw-r--r-- 1 root root  30681 Apr  3 22:07 d2be314c3ece3fbe.js
+-rw-r--r-- 1 root root  12699 Apr  3 22:07 d5f6f33129b14f5a.js
+-rw-r--r-- 1 root root  35700 Apr  3 22:07 dc6a4e2444b5e17f.css
+
+>>> diff <(ls /www/wwwroot/way2vidyalaya.in/frontend/.next/static/chunks/) <(ls /www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/static/chunks/) 2>&1 | head -20
+
+
+>>> curl -s http://127.0.0.1:3000/universities/university-of-oxford 2>&1 | grep -oP "4deb86ceb366175d" | head -3
+4deb86ceb366175d
+4deb86ceb366175d
+4deb86ceb366175d
+
+>>> curl -s http://127.0.0.1:3000/universities/university-of-oxford 2>&1 | grep -oP "/_next/static/chunks/[a-f0-9]+\.js" | sort | uniq | head -10
+/_next/static/chunks/1572f8855cb9b66a.js
+/_next/static/chunks/38eb66a58ed5ffd7.js
+/_next/static/chunks/4deb86ceb366175d.js
+/_next/static/chunks/5f8db81ef9e5ddd7.js
+/_next/static/chunks/72e142f30eb8f380.js
+/_next/static/chunks/82abf2d65f5428ae.js
+/_next/static/chunks/a6dad97d9634a72d.js
+/_next/static/chunks/d2be314c3ece3fbe.js
+/_next/static/chunks/f2f58a7e93290fbb.js
+/_next/static/chunks/ff1a16fafef87110.js
+
+>>> node -e "fetch('https://way2vidyalaya.in/api/universities/university-of-oxford').then(r=>{console.log('Status:',r.status);console.log('Headers:');for(let [k,v] of r.headers.entries()) console.log(k+': '+v);return r.json()}).then(d=>console.log('Success:',d.success,'Has data:',!!d.data)).catch(e=>console.log('ERROR:',e.message))" 2>&1
+Status: 200
+Headers:
+access-control-allow-credentials: true
+connection: keep-alive
+content-encoding: br
+content-security-policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+content-type: application/json; charset=utf-8
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: cross-origin
+date: Fri, 03 Apr 2026 21:14:25 GMT
+etag: W/"e77-TBltURTWnqHleedbSSh5WHCjmmE"
+origin-agent-cluster: ?1
+referrer-policy: no-referrer
+server: nginx
+strict-transport-security: max-age=15552000; includeSubDomains, max-age=31536000
+transfer-encoding: chunked
+vary: Origin, Accept-Encoding
+x-content-type-options: nosniff
+x-dns-prefetch-control: off
+x-download-options: noopen
+x-frame-options: SAMEORIGIN
+x-permitted-cross-domain-policies: none
+x-ratelimit-limit: 2000
+x-ratelimit-remaining: 1996
+x-ratelimit-reset: 1775251330
+x-xss-protection: 0
+Success: true Has data: true

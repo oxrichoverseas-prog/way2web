@@ -1,0 +1,10 @@
+total 448544
+drwxr-xr-x 5 www  www       4096 Mar 29 11:37 .
+drwxr-xr-x 4 root root      4096 Mar 29 09:13 ..
+drwxr-xr-x 5 www  www       4096 Mar 29 10:14 backend
+-rw-r--r-- 1 www  www  391774091 Mar 29 09:20 deploy_way2vidyalaya.zip
+-rw-r--r-- 1 www  www        570 Mar 29 08:28 ecosystem.config.js
+drwxr-xr-x 6 www  www       4096 Mar 30 14:03 frontend
+-rw-r--r-- 1 root root   8667562 Mar 29 10:28 frontend_patch.zip
+-rw-r--r-- 1 root root  58833889 Mar 30 11:52 frontend_update.zip
+drwxr-xr-x 2 www  www       4096 Mar 29 09:21 way2vidyalaya.in

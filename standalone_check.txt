@@ -1,0 +1,12 @@
+total 56
+drwxr-xr-x 3 root root  4096 Mar 30 12:22 .
+drwxr-xr-x 4 root root  4096 Mar 30 12:22 ..
+-rw-r--r-- 1 root root   619 Mar 30 12:22 app-path-routes-manifest.json
+-rw-r--r-- 1 root root    21 Mar 30 12:22 BUILD_ID
+-rw-r--r-- 1 root root   494 Mar 30 12:22 build-manifest.json
+-rw-r--r-- 1 root root    20 Mar 30 12:22 package.json
+-rw-r--r-- 1 root root 11520 Mar 30 12:22 prerender-manifest.json
+-rw-r--r-- 1 root root  8874 Mar 30 12:22 required-server-files.json
+-rw-r--r-- 1 root root  3818 Mar 30 12:22 routes-manifest.json
+drwxr-xr-x 5 root root  4096 Mar 30 12:22 server
+ls: cannot access '/www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/public': No such file or directory

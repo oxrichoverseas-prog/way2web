@@ -1,0 +1,8 @@
+=== Correct URL (way2vidyalaya.in/api) ===
+66
+=== Wrong URL (localhost:5000) ===
+0
+=== PM2 status ===
+whatsapp-bridge online restarts: 48
+w2v-backend online restarts: 3
+w2v-frontend online restarts: 1

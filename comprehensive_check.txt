@@ -1,0 +1,13 @@
+=== STANDALONE STATIC localhost:5000 ===
+0
+=== STANDALONE STATIC way2vidyalaya.in/api ===
+17
+=== ORIGINAL STATIC file count ===
+31
+=== STANDALONE STATIC file count ===
+31
+=== PM2 CWD ===
+cwd: /www/wwwroot/way2vidyalaya.in/frontend/.next/standalone
+script: /www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/server.js
+=== STANDALONE .env.production ===
+NEXT_PUBLIC_API_URL=https://way2vidyalaya.in/api

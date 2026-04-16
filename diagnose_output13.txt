@@ -1,0 +1,67 @@
+
+>>> curl -s -v "http://127.0.0.1:5000/api/universities/university-of-oxford" -H "X-Forwarded-For: 1.2.3.4" -H "X-Real-IP: 1.2.3.4" 2>&1
+*   Trying 127.0.0.1:5000...
+* Connected to 127.0.0.1 (127.0.0.1) port 5000
+> GET /api/universities/university-of-oxford HTTP/1.1
+> Host: 127.0.0.1:5000
+> User-Agent: curl/8.5.0
+> Accept: */*
+> X-Forwarded-For: 1.2.3.4
+> X-Real-IP: 1.2.3.4
+> 
+< HTTP/1.1 200 OK
+< Content-Security-Policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+< Cross-Origin-Opener-Policy: same-origin
+< Cross-Origin-Resource-Policy: cross-origin
+< Origin-Agent-Cluster: ?1
+< Referrer-Policy: no-referrer
+< Strict-Transport-Security: max-age=15552000; includeSubDomains
+< X-Content-Type-Options: nosniff
+< X-DNS-Prefetch-Control: off
+< X-Download-Options: noopen
+< X-Frame-Options: SAMEORIGIN
+< X-Permitted-Cross-Domain-Policies: none
+< X-XSS-Protection: 0
+< Vary: Origin, Accept-Encoding
+< Access-Control-Allow-Credentials: true
+< X-RateLimit-Limit: 2000
+< X-RateLimit-Remaining: 1999
+< Date: Fri, 03 Apr 2026 21:15:28 GMT
+< X-RateLimit-Reset: 1775251829
+< Content-Type: application/json; charset=utf-8
+< Content-Length: 3700
+< ETag: W/"e74-fBWHPcttr/yPmMK4JYSnn2piEmg"
+< Connection: keep-alive
+< Keep-Alive: timeout=5
+< 
+{ [3700 bytes data]
+* Connection #0 to host 127.0.0.1 left intact
+{"success":true,"data":{"id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"University of Oxford","slug":"university-of-oxford","country":"United Kingdom","city":"Oxford","state":null,"naac_rating":null,"description":"Oxford is the oldest university in the English-speaking world.","overview":"The University of Oxford is a collegiate research university in Oxford, England.","logo":"http://127.0.0.1:5000/uploads/university-logos/7f87ed69-2d41-47d0-9abf-101b64a90af8.svg","banner_image":null,"website":null,"application_url":null,"ranking":2,"ranking_source":"QS","type":"public","accreditation":null,"established_year":1096,"application_fee":"60.00","application_fee_currency":"GBP","tuition_fee_min":"26770.00","tuition_fee_max":"39010.00","tuition_fee_currency":"USD","scholarships_available":true,"scholarship_details":null,"required_documents":"[\"passport\",\"transcripts\",\"certificates\",\"sop\"]","admission_requirements":"{}","intake_months":"[\"October\"]","accommodation_available":false,"campus_facilities":"[]","highlights":"[]","scholarships_data":"[]","documents_data":"[]","fees_data":"{}","contact_email":null,"contact_phone":null,"is_featured":true,"is_active":true,"total_students":null,"acceptance_rate":"17.50","facilities":null,"highest_package":null,"average_package":null,"placement_highlight":null,"meta_title":null,"meta_description":null,"video_url":null,"createdAt":"2026-04-03T18:21:47.000Z","updatedAt":"2026-04-03T18:21:47.000Z","courses":[{"id":"011ee3a8-f5f5-41c7-a32b-2a101dd55b5a","university_id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"Computer Science","slug":"cs-university-of-oxford","level":"bachelors","department":"Engineering","duration":"4 years","duration_years":"4.0","description":null,"curriculum":"[]","tuition_fee":"26770.00","tuition_fee_currency":"GBP","fee_per":"year","intake_months":"[]","eligibility":null,"language":"English","mode":"full_time","seats_available":null,"is_active":true,"createdAt":"2026-04-03T18:21:47.000Z","updatedAt":"2026-04-03T18:21:47.000Z"},{"id":"4aedb025-3af4-4493-af30-4025fe49c73d","university_id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"MBA","slug":"mba-university-of-oxford","level":"masters","department":"Business","duration":"2 years","duration_years":"2.0","description":null,"curriculum":"[]","tuition_fee":"39010.00","tuition_fee_currency":"GBP","fee_per":"year","intake_months":"[]","eligibility":null,"language":"English","mode":"full_time","seats_available":null,"is_active":true,"createdAt":"2026-04-03T18:21:47.000Z","updatedAt":"2026-04-03T18:21:47.000Z"},{"id":"61f11d46-dc44-4a20-bd67-695419f88987","university_id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"Mechanical Engineering","slug":"me-university-of-oxford","level":"bachelors","department":"Engineering","duration":"4 years","duration_years":"4.0","description":null,"curriculum":"[]","tuition_fee":"28770.00","tuition_fee_currency":"GBP","fee_per":"year","intake_months":"[]","eligibility":null,"language":"English","mode":"full_time","seats_available":null,"is_active":true,"createdAt":"2026-04-03T18:21:47.000Z","updatedAt":"2026-04-03T18:21:47.000Z"},{"id":"cee290e3-95df-4fa6-9baf-6e174eac146c","university_id":"7f87ed69-2d41-47d0-9abf-101b64a90af8","name":"Data Science","slug":"ds-university-of-oxford","level":"masters","department":"Engineering","duration":"2 years","duration_years":"2.0","description":null,"curriculum":"[]","tuition_fee":"32890.00","tuition_fee_currency":"GBP","fee_per":"year","intake_months":"[]","eligibility":null,"language":"English","mode":"full_time","seats_available":null,"is_active":true,"createdAt":"2026-04-03T18:21:47.000Z","updatedAt":"2026-04-03T18:21:47.000Z"}],"gallery":[]}}
+
+>>> tail -20 /root/.pm2/logs/w2v-backend-error.log 2>&1
+2026-03-30 22:21 +01:00: ValidationError: The 'X-Forwarded-For' header is set but the Express 'trust proxy' setting is false (default). This could indicate a misconfiguration which would prevent express-rate-limit from accurately identifying users. See https://express-rate-limit.github.io/ERR_ERL_UNEXPECTED_X_FORWARDED_FOR/ for more information.
+2026-03-30 22:21 +01:00:     at Object.xForwardedForHeader (/www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:185:13)
+2026-03-30 22:21 +01:00:     at wrappedValidations.<computed> [as xForwardedForHeader] (/www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:397:22)
+2026-03-30 22:21 +01:00:     at Object.keyGenerator (/www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:658:20)
+2026-03-30 22:21 +01:00:     at /www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:710:32
+2026-03-30 22:21 +01:00:     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+2026-03-30 22:21 +01:00:     at async /www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:691:5 {
+2026-03-30 22:21 +01:00:   code: 'ERR_ERL_UNEXPECTED_X_FORWARDED_FOR',
+2026-03-30 22:21 +01:00:   help: 'https://express-rate-limit.github.io/ERR_ERL_UNEXPECTED_X_FORWARDED_FOR/'
+2026-03-30 22:21 +01:00: }
+2026-04-03 19:20 +01:00: ValidationError: The 'X-Forwarded-For' header is set but the Express 'trust proxy' setting is false (default). This could indicate a misconfiguration which would prevent express-rate-limit from accurately identifying users. See https://express-rate-limit.github.io/ERR_ERL_UNEXPECTED_X_FORWARDED_FOR/ for more information.
+2026-04-03 19:20 +01:00:     at Object.xForwardedForHeader (/www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:185:13)
+2026-04-03 19:20 +01:00:     at wrappedValidations.<computed> [as xForwardedForHeader] (/www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:397:22)
+2026-04-03 19:20 +01:00:     at Object.keyGenerator (/www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:658:20)
+2026-04-03 19:20 +01:00:     at /www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:710:32
+2026-04-03 19:20 +01:00:     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+2026-04-03 19:20 +01:00:     at async /www/wwwroot/way2vidyalaya.in/backend/node_modules/express-rate-limit/dist/index.cjs:691:5 {
+2026-04-03 19:20 +01:00:   code: 'ERR_ERL_UNEXPECTED_X_FORWARDED_FOR',
+2026-04-03 19:20 +01:00:   help: 'https://express-rate-limit.github.io/ERR_ERL_UNEXPECTED_X_FORWARDED_FOR/'
+2026-04-03 19:20 +01:00: }
+
+>>> grep -r "trust.*proxy" /www/wwwroot/way2vidyalaya.in/backend/src/ 2>&1
+/www/wwwroot/way2vidyalaya.in/backend/src/server.js:app.set('trust proxy', 1);
+
+>>> grep "frontendUrl|FRONTEND_URL" /www/wwwroot/way2vidyalaya.in/backend/src/config/ /www/wwwroot/way2vidyalaya.in/backend/.env* 2>&1 | head -10
+grep: /www/wwwroot/way2vidyalaya.in/backend/src/config/: Is a directory

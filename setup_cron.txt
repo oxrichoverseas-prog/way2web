@@ -1,0 +1,73 @@
+
+>>> pm2 save 2>&1
+[PM2] Saving current process list...
+[PM2] Successfully saved in /root/.pm2/dump.pm2
+
+>>> pm2 startup | grep -v "PM2" 2>&1
+Created symlink /etc/systemd/system/multi-user.target.wants/pm2-root.service → /etc/systemd/system/pm2-root.service.
+Platform systemd
+Template
+[Unit]
+Documentation=https://pm2.keymetrics.io/
+After=network.target
+
+[Service]
+Type=forking
+User=root
+LimitNOFILE=infinity
+LimitNPROC=infinity
+LimitCORE=infinity
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/www/server/nodejs/v22.19.0/bin:/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+PIDFile=/root/.pm2/pm2.pid
+Restart=on-failure
+
+ExecStart=/www/server/nodejs/v22.19.0/lib/node_modules/pm2/bin/pm2 resurrect
+ExecReload=/www/server/nodejs/v22.19.0/lib/node_modules/pm2/bin/pm2 reload all
+ExecStop=/www/server/nodejs/v22.19.0/lib/node_modules/pm2/bin/pm2 kill
+
+[Install]
+WantedBy=multi-user.target
+
+Target path
+/etc/systemd/system/pm2-root.service
+Command list
+[ 'systemctl enable pm2-root' ]
++---------------------------------------+
+$ pm2 save
+
+$ pm2 unstartup systemd
+
+>>> cat << 'EOF' > /root/keep_backend_alive.sh
+#!/bin/bash
+# Check if backend responds
+HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:5000/api/universities?limit=1)
+
+if [ "$HTTP_CODE" -ne 200 ] && [ "$HTTP_CODE" -ne 304 ] && [ "$HTTP_CODE" -ne 404 ]; then
+    echo "$(date): Backend seems down (HTTP $HTTP_CODE). Restarting w2v-backend..." >> /root/backend_monitor.log
+    # Attempt to restart via pm2
+    /usr/local/bin/pm2 restart w2v-backend >> /root/backend_monitor.log 2>&1
+    
+    # Check if frontend is also down, might as well restart it
+    /usr/local/bin/pm2 restart w2v-frontend >> /root/backend_monitor.log 2>&1
+fi
+EOF
+
+
+>>> chmod +x /root/keep_backend_alive.sh
+
+
+>>> crontab -l > /tmp/mycron 2>/dev/null || true
+
+
+>>> grep -q "keep_backend_alive.sh" /tmp/mycron || echo "* * * * * /root/keep_backend_alive.sh" >> /tmp/mycron
+
+
+>>> crontab /tmp/mycron
+
+
+>>> rm /tmp/mycron
+
+
+>>> crontab -l 2>&1
+29 10 * * *  /www/server/cron/a50afd8f7d0e95dc2fd7bbbcfdcccd82 >> /www/server/cron/a50afd8f7d0e95dc2fd7bbbcfdcccd82.log 2>&1
+* * * * * /root/keep_backend_alive.sh

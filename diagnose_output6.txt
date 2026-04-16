@@ -1,0 +1,103 @@
+
+>>> grep -l "universities/" /www/wwwroot/way2vidyalaya.in/frontend/.next/static/chunks/1572f8855cb9b66a.js 2>&1 | head -1
+
+
+>>> grep -oP ".{0,80}universities.{0,80}" /www/wwwroot/way2vidyalaya.in/frontend/.next/static/chunks/1572f8855cb9b66a.js 2>&1 | head -10
+dia"},{label:"Study Abroad",href:"/#study-abroad"},{label:"Universities",href:"/universities"},{label:"Compare",href:"/compare"},{label:"Apply Now",href:"/apply"},{label:"T
+
+>>> grep -oP ".{0,50}fetch.{0,100}" /www/wwwroot/way2vidyalaya.in/frontend/.next/static/chunks/1572f8855cb9b66a.js 2>&1 | head -5
+),x=(0,a.useRef)(null),{href:v,as:j,children:S,prefetch:_=null,passHref:w,replace:C,shallow:N,scroll:k,onClick:R,onMouseEnter:T,onTouchStart:F,legacyBehavi
+gation)(x.current),x.current=null),(0,h.unmountPrefetchableInstance)(e)}),[I,L,O,A,y]),$={ref:(0,c.useMergedRef)(U,W),onClick(t){P||"function"!=typeof R||R
+tListener("storage",t),(async()=>{try{let e=await fetch(`${i}/admin/settings/public`),t=await e.json();t.success&&t.data?.site_logo&&_(`${i.replace("/api",
+x("error");return}x("submitting");try{let e=await fetch(`${i}/consultations/book`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stri
+
+>>> cat /www/wwwroot/way2vidyalaya.in/frontend/.next/routes-manifest.json 2>&1 | python3 -m json.tool 2>&1 | head -80
+{
+    "version": 3,
+    "pages404": true,
+    "appType": "app",
+    "caseSensitive": false,
+    "basePath": "",
+    "redirects": [
+        {
+            "source": "/:path+/",
+            "destination": "/:path+",
+            "internal": true,
+            "priority": true,
+            "statusCode": 308,
+            "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+        }
+    ],
+    "headers": [],
+    "rewrites": {
+        "beforeFiles": [],
+        "afterFiles": [],
+        "fallback": []
+    },
+    "dynamicRoutes": [
+        {
+            "page": "/universities/[slug]",
+            "regex": "^/universities/([^/]+?)(?:/)?$",
+            "routeKeys": {
+                "nxtPslug": "nxtPslug"
+            },
+            "namedRegex": "^/universities/(?<nxtPslug>[^/]+?)(?:/)?$"
+        }
+    ],
+    "staticRoutes": [
+        {
+            "page": "/",
+            "regex": "^/(?:/)?$",
+            "routeKeys": {},
+            "namedRegex": "^/(?:/)?$"
+        },
+        {
+            "page": "/_global-error",
+            "regex": "^/_global\\-error(?:/)?$",
+            "routeKeys": {},
+            "namedRegex": "^/_global\\-error(?:/)?$"
+        },
+        {
+            "page": "/_not-found",
+            "regex": "^/_not\\-found(?:/)?$",
+            "routeKeys": {},
+            "namedRegex": "^/_not\\-found(?:/)?$"
+        },
+        {
+            "page": "/about",
+            "regex": "^/about(?:/)?$",
+            "routeKeys": {},
+            "namedRegex": "^/about(?:/)?$"
+        },
+        {
+            "page": "/admin",
+            "regex": "^/admin(?:/)?$",
+            "routeKeys": {},
+            "namedRegex": "^/admin(?:/)?$"
+        },
+        {
+            "page": "/admin/login",
+            "regex": "^/admin/login(?:/)?$",
+            "routeKeys": {},
+            "namedRegex": "^/admin/login(?:/)?$"
+        },
+        {
+            "page": "/apply",
+            "regex": "^/apply(?:/)?$",
+            "routeKeys": {},
+            "namedRegex": "^/apply(?:/)?$"
+        },
+        {
+            "page": "/cart",
+            "regex": "^/cart(?:/)?$",
+            "routeKeys": {},
+            "namedRegex": "^/cart(?:/)?$"
+
+>>> cat /www/wwwroot/way2vidyalaya.in/frontend/.next/prerender-manifest.json 2>&1 | python3 -m json.tool 2>&1 | grep -A5 "university" 2>&1 | head -20
+
+
+>>> cat /www/wwwroot/way2vidyalaya.in/frontend/.next/BUILD_ID 2>&1
+vkmveSsfwLktKg4L_dimB
+
+>>> cat /www/wwwroot/way2vidyalaya.in/frontend/.next/standalone/.next/BUILD_ID 2>&1
+vkmveSsfwLktKg4L_dimB

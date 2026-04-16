@@ -1,0 +1,158 @@
+
+>>> cd /www/wwwroot/way2vidyalaya.in/backend && node seed_universities.js 2>&1
+✅ Database connected (mysql)
+✅ Database synced
+🌱 Starting university seed with 131 universities...
+
+  ✅ Created: SRM Institute of Science and Technology
+  ✅ Created: VIT University
+  ✅ Created: Amrita Vishwa Vidyapeetham
+  ✅ Created: BITS Pilani
+  ✅ Created: Manipal Academy of Higher Education
+  ✅ Created: Alliance University
+  ✅ Created: Lovely Professional University
+  ✅ Created: Amity University
+  ✅ Created: Shiv Nadar University
+  ✅ Created: KIIT University
+  ✅ Created: Chandigarh University
+  ✅ Created: Saveetha University
+  ✅ Created: Symbiosis International University
+  ✅ Created: Thapar Institute of Engineering and Technology
+  ✅ Created: SRM University AP
+  ✅ Created: PES University
+  ✅ Created: K L University
+  ✅ Created: Chitkara University
+  ✅ Created: Jain University
+  ✅ Created: Nirma University
+  ✅ Created: Marwadi University
+  ✅ Created: Bharath Institute of Higher Education & Research
+  ✅ Created: Sai University
+  ✅ Created: S-VYASA University
+  ✅ Created: Dhanalakshmi Srinivasan University
+  ✅ Created: Vellore Institute of Technology AP
+  ✅ Created: Presidency University
+  ✅ Created: Koneru Lakshmaiah Education Foundation
+  ✅ Created: Woxsen University
+  ✅ Created: MIT World Peace University
+  ✅ Created: Karunya Institute of Technology and Sciences
+  ✅ Created: Vel Tech Rangarajan Dr. Sagunthala R&D Institute
+  ✅ Created: Hindustan Institute of Technology and Science
+  ✅ Created: Graphic Era University
+  ✅ Created: Sharda University
+  ✅ Created: Galgotias University
+  ✅ Created: Bennett University
+  ✅ Created: Vignan's Foundation for Science Technology and Research
+  ✅ Created: KLE Technological University
+  ✅ Created: Sri Ramachandra Institute of Higher Education
+  ✅ Created: Sathyabama Institute of Science and Technology
+  ✅ Created: REVA University
+  ✅ Created: Dayananda Sagar University
+  ✅ Created: Parul University
+  ✅ Created: Kalasalingam Academy
+  ✅ Created: GD Goenka University
+  ✅ Created: Sandip University
+  ✅ Created: DIT University
+  ✅ Created: Centurion University
+  🔄 Updated: Harvard University
+  🔄 Updated: University of Oxford
+  🔄 Updated: Indian Institute of Technology Delhi
+  ✅ Created: Christ University
+  ✅ Created: MS Ramaiah University of Applied Sciences
+  ✅ Created: BMS College of Engineering
+  ✅ Created: RV University
+  ✅ Created: JSS Science and Technology University
+  ✅ Created: Nitte University (NMAMIT)
+  ✅ Created: KJ Somaiya University
+  ✅ Created: SVKM NMIMS
+  ✅ Created: MIT ADT University
+  ✅ Created: Savitribai Phule Pune University
+  ✅ Created: DY Patil University
+  ✅ Created: Bharati Vidyapeeth
+  ✅ Created: SRM University Chennai
+  ✅ Created: Srinivasa Ramanujan Centre
+  ✅ Created: Meenakshi Academy of Higher Education
+  ✅ Created: BS Abdur Rahman Crescent Institute
+  ✅ Created: Anna University
+  ✅ Created: Periyar Maniammai Institute
+  ✅ Created: Vinayaka Mission University
+  ✅ Created: Chettinad Academy of Research and Education
+  ✅ Created: Dr. MGR Educational and Research Institute
+  ✅ Created: Kumaraguru College of Technology
+  ✅ Created: Kongu Engineering College
+  ✅ Created: Annamalai University
+  ✅ Created: Pondicherry University
+  ✅ Created: PSG College of Technology
+  ✅ Created: Shanmugha Arts Science Technology and Research Academy
+  ✅ Created: Sri Sivasubramaniya Nadar College
+  ✅ Created: Thiagarajar College of Engineering
+  ✅ Created: SRM Amaravati
+  ✅ Created: GITAM University
+  ✅ Created: Sri Sathya Sai Institute
+  ✅ Created: Sreenidhi Institute of Science and Technology
+  ✅ Created: IIIT Hyderabad
+  ✅ Created: Mahindra University
+  ✅ Created: ICFAI Foundation for Higher Education
+  ✅ Created: IIT Madras
+  ✅ Created: IIT Bombay
+  ✅ Created: IIT Kanpur
+  ✅ Created: IIT Kharagpur
+  ✅ Created: Jadavpur University
+  🔄 Updated: KIIT University
+  ✅ Created: SOA University
+  ✅ Created: CV Raman Global University
+  ✅ Created: IIIT Bhubaneswar
+  ✅ Created: National Institute of Technology Rourkela
+  ✅ Created: LPU – Lovely Professional University
+  🔄 Updated: Chitkara University
+  ✅ Created: Guru Nanak Dev University
+  ✅ Created: Punjabi University Patiala
+  ✅ Created: Shoolini University
+  ✅ Created: Jaypee University of Information Technology
+  ✅ Created: Graphic Era University
+  ✅ Created: UPES – University of Petroleum and Energy Studies
+  🔄 Updated: DIT University
+  🔄 Updated: Nirma University
+  ✅ Created: Pandit Deendayal Energy University
+  ✅ Created: Ganpat University
+  ✅ Created: Charotar University of Science and Technology
+  ✅ Created: Amity University Noida
+  🔄 Updated: Galgotias University
+  🔄 Updated: Bennett University
+  🔄 Updated: Shiv Nadar University
+  ✅ Created: Ashoka University
+  ✅ Created: O.P. Jindal Global University
+  ✅ Created: BML Munjal University
+  ✅ Created: MNIT Jaipur
+  ✅ Created: Manipal University Jaipur
+  ✅ Created: LNMIIT Jaipur
+  ✅ Created: BITS Goa
+  ✅ Created: NIT Surathkal
+  ✅ Created: NIT Trichy
+  ✅ Created: NIT Warangal
+  ✅ Created: NIT Calicut
+  ✅ Created: IISc Bangalore
+  ✅ Created: Cochin University of Science and Technology
+  ✅ Created: Amrita Vishwa Vidyapeetham Coimbatore
+  🔄 Updated: Hindustan Institute of Technology
+  ✅ Created: Symbiosis International University Pune
+
+📊 Seed Summary:
+   Universities created: 120
+   Universities updated: 11
+   Courses created: 752
+   Courses already existed: 35
+   Total universities in data: 131
+
+✅ Seed completed successfully!
+
+>>> pm2 restart w2v-backend 2>&1
+Use --update-env to update environment variables
+[PM2] Applying action restartProcessId on app [w2v-backend](ids: [ 1 ])
+[PM2] [w2v-backend](1) ✓
+┌────┬────────────────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐
+│ id │ name               │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │
+├────┼────────────────────┼─────────────┼─────────┼─────────┼──────────┼────────┼──────┼───────────┼──────────┼──────────┼──────────┼──────────┤
+│ 1  │ w2v-backend        │ default     │ N/A     │ fork    │ 7520     │ 0s     │ 3    │ online    │ 0%       │ 16.9mb   │ root     │ disabled │
+│ 2  │ w2v-frontend       │ default     │ 0.1.0   │ fork    │ 7252     │ 101s   │ 2    │ online    │ 0%       │ 85.9mb   │ root     │ disabled │
+│ 0  │ whatsapp-bridge    │ default     │ 1.0.0   │ fork    │ 7229     │ 101s   │ 2    │ online    │ 0%       │ 120.6mb  │ root     │ disabled │
+└────┴────────────────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
