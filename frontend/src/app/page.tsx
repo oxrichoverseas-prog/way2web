@@ -78,6 +78,7 @@ export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [heroCardIndex, setHeroCardIndex] = useState(0);
   const [featuredUniversities, setFeaturedUniversities] = useState<any[]>([]);
   const [scrollUniversities, setScrollUniversities] = useState<any[]>([]);
   const [countries, setCountries] = useState<any[]>([]);
@@ -193,9 +194,11 @@ export default function HomePage() {
     if (testimonials.length === 0) return;
     const timer = setInterval(() => setActiveTestimonial(p => (p + 1) % testimonials.length), 5000);
     const slideTimer = setInterval(() => setActiveSlide(p => (p + 1) % heroSlides.length), 6000);
+    const heroCardTimer = setInterval(() => setHeroCardIndex(p => (p + 1) % 4), 3000);
     return () => {
       clearInterval(timer);
       clearInterval(slideTimer);
+      clearInterval(heroCardTimer);
     };
   }, [testimonials.length, heroSlides.length]);
 
@@ -267,10 +270,10 @@ export default function HomePage() {
         )}
 
         <div className="w-full max-w-[1280px] mx-auto relative z-10 px-5 pt-32 pb-16 sm:pt-[120px] sm:pb-[80px] sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-[60px] items-center text-center lg:text-left">
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
             
-            {/* LEFT: Text Content */}
-            <div className="max-w-[760px] mx-auto lg:mx-0 flex flex-col items-center lg:items-start">
+            {/* Text Content - Centered */}
+            <div className="max-w-[760px] mx-auto flex flex-col items-center">
               {/* Trust Badge */}
               <div className="animate-fade-in-up" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 14px', borderRadius: 50, background: 'rgba(255,255,255,0.75)', backdropFilter: 'blur(10px)', border: '1px solid rgba(0,0,0,0.08)', marginBottom: 24, boxShadow: '0 8px 24px rgba(0,0,0,0.06)' }}>
                 <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#10b981', boxShadow: '0 0 12px rgba(16,185,129,0.5)' }} className="animate-pulse" />
@@ -367,7 +370,7 @@ export default function HomePage() {
                     Search
                   </Link>
                 </div>
-                <div className="flex flex-wrap justify-center lg:justify-start gap-2 mt-4">
+                <div className="flex flex-wrap justify-center gap-2 mt-4">
                   {['Computer Science', 'MBA', 'Medicine', 'Engineering'].map(s => (
                     <span key={s} style={{ fontSize: 11, color: '#475569', cursor: 'pointer', transition: 'all 0.2s', padding: '6px 14px', borderRadius: 20, border: '1px solid rgba(0,0,0,0.08)', background: 'rgba(255,255,255,0.85)', backdropFilter: 'blur(4px)', fontWeight: 600, boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}
                       onMouseEnter={e => { e.currentTarget.style.color = '#0f172a'; e.currentTarget.style.borderColor = 'rgba(0,0,0,0.2)'; e.currentTarget.style.background = 'rgba(255,255,255,1)'; }}
@@ -388,7 +391,7 @@ export default function HomePage() {
                   { value: '50000', suffix: '+', label: 'Students', icon: '🎓', color: '#a78bfa' },
                 ].map((stat, i) => (
                   <div key={stat.label} className={`animate-fade-in-up delay-${(i + 4) * 100}`} style={{ 
-                    textAlign: 'center', padding: '28px 16px', borderRadius: 24, 
+                    textAlign: 'center', padding: '28px 20px', borderRadius: 24, minWidth: 200, flexShrink: 0, 
                     background: 'rgba(255,255,255,0.85)', backdropFilter: 'blur(20px)',
                     border: '1px solid rgba(255,255,255,0.9)',
                     transition: 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
@@ -473,6 +476,144 @@ export default function HomePage() {
         </div>
       )}
 
+      {/* ═══════════ FEATURED UNIVERSITIES ═══════════ */}
+      <section style={{ padding: '30px 0 40px', position: 'relative' }}>
+        <div className="orb" style={{ bottom: 0, left: 0, width: 500, height: 500, background: 'var(--hero-blob-1)' }} />
+        <div style={{ position: 'relative', maxWidth: 1280, margin: '0 auto', padding: '0 24px' }}>
+          <div style={{ textAlign: 'center', marginBottom: 30 }}>
+            <span style={{ color: 'var(--primary)', fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 3 }}>Top Institutions</span>
+            <h2 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.75rem)', fontWeight: 800, color: 'var(--text-primary)', marginTop: 12, letterSpacing: -0.5 }}>Featured Universities</h2>
+            <div className="section-line" />
+            <p style={{ color: 'var(--text-muted)', marginTop: 20, maxWidth: 500, margin: '20px auto 0', fontSize: 15, lineHeight: 1.7 }}>World-class institutions hand-picked for excellence and global reputation.</p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 20 }}>
+            {loading ? (
+              Array.from({ length: 4 }).map((_, i) => (
+                <div key={i} className="glass-card" style={{ overflow: 'hidden', minHeight: 380 }}>
+                  <div style={{ height: 160, background: 'var(--stat-bg)', animation: 'pulse 1.5s infinite' }} />
+                  <div style={{ padding: 22 }}>
+                    <div style={{ height: 14, background: 'var(--stat-bg)', borderRadius: 6, marginBottom: 12, width: '60%', animation: 'pulse 1.5s infinite' }} />
+                    <div style={{ height: 20, background: 'var(--stat-bg)', borderRadius: 6, marginBottom: 16, animation: 'pulse 1.5s infinite' }} />
+                    <div style={{ height: 80, background: 'var(--stat-bg)', borderRadius: 12, animation: 'pulse 1.5s infinite' }} />
+                  </div>
+                </div>
+              ))
+            ) : featuredUniversities.length === 0 ? (
+              <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: 60 }}>
+                <p style={{ color: 'var(--text-muted)', fontSize: 16 }}>No featured universities available yet.</p>
+              </div>
+            ) : (
+              featuredUniversities.map((uni) => {
+                const coursesArr = uni.courses?.slice(0, 4) || [];
+                const feeDisplay = uni.application_fee ? `₹${Number(uni.application_fee).toLocaleString()}` : 'N/A';
+                const tuitionDisplay = uni.tuition_fee_min ? `₹${(Number(uni.tuition_fee_min) / 100000).toFixed(1)}L` : 'N/A';
+                const acceptDisplay = uni.acceptance_rate ? `${uni.acceptance_rate}%` : 'N/A';
+                return (
+                <div key={uni.id} className="glass-card gradient-border" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                  {/* Header */}
+                  <div style={{ height: 160, position: 'relative', overflow: 'hidden', background: '#fff', zIndex: 1 }}>
+                    {uni.logo ? (
+                      <img src={uni.logo} alt={uni.name} style={{ width: '100%', height: '100%', objectFit: 'contain', padding: 16 }} onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; const fallback = (e.target as HTMLImageElement).parentElement?.querySelector('.logo-fallback') as HTMLElement; if(fallback) fallback.style.display = 'flex'; }} />
+                    ) : null}
+                    <div className="logo-fallback" style={{ width: '100%', height: '100%', display: uni.logo ? 'none' : 'flex', alignItems: 'center', justifyContent: 'center', position: uni.logo ? 'absolute' : 'relative', top: 0, left: 0, background: 'linear-gradient(135deg, rgba(99,102,241,0.15), rgba(168,85,247,0.1))' }}>
+                      <span style={{ fontSize: 56, opacity: 0.3 }}>🏛️</span>
+                    </div>
+                    <span style={{ position: 'absolute', top: 12, right: 12, padding: '4px 10px', borderRadius: 8, background: 'rgba(245,158,11,0.85)', color: 'white', fontSize: 10, fontWeight: 700, letterSpacing: 0.5, backdropFilter: 'blur(4px)' }}>FEATURED</span>
+                    {uni.naac_rating && <span style={{ position: 'absolute', top: 12, left: 12, padding: '4px 10px', borderRadius: 8, background: 'rgba(16,185,129,0.85)', color: 'white', fontSize: 10, fontWeight: 700, backdropFilter: 'blur(4px)' }}>NAAC {uni.naac_rating}</span>}
+                  </div>
+
+                  {/* Body */}
+                  <div style={{ padding: '20px 22px', flex: 1, display: 'flex', flexDirection: 'column', position: 'relative', zIndex: 1 }}>
+                    <div style={{ display: 'flex', gap: 8, marginBottom: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+                      {uni.ranking && <span className="badge badge-primary" style={{ fontSize: 11, padding: '3px 10px' }}>#{uni.ranking} NIRF</span>}
+                      <span style={{ color: 'var(--text-faint)', fontSize: 12 }}>🇮🇳 {uni.city}, {uni.state}</span>
+                    </div>
+
+                    <Link href={`/universities/${uni.slug}`} style={{ textDecoration: 'none' }}>
+                      <h3 style={{ color: 'var(--text-primary)', fontWeight: 700, fontSize: 17, marginBottom: 10, cursor: 'pointer', transition: 'color 0.2s', lineHeight: 1.3 }}
+                        onMouseEnter={e => e.currentTarget.style.color = 'var(--primary)'}
+                        onMouseLeave={e => e.currentTarget.style.color = 'var(--text-primary)'}>{uni.name}</h3>
+                    </Link>
+
+                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 16 }}>
+                      {coursesArr.map((c: any) => (
+                        <span key={c.id || c.name} style={{ padding: '3px 10px', borderRadius: 6, fontSize: 11, background: 'rgba(234,88,12,0.08)', color: '#ea580c', fontWeight: 600, border: '1px solid rgba(234,88,12,0.15)' }}>{c.name?.replace('B.Tech in ', '') || c}</span>
+                      ))}
+                    </div>
+
+                    {/* Fee Grid */}
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6, marginBottom: 16, padding: '14px', borderRadius: 14, background: 'var(--stat-bg)', border: '1px solid var(--border-subtle)' }}>
+                      <div style={{ textAlign: 'center' }}>
+                        <div style={{ fontSize: 10, color: 'var(--text-faint)', marginBottom: 3, textTransform: 'uppercase', fontWeight: 600, letterSpacing: 0.5 }}>App Fee</div>
+                        <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--secondary)' }}>{feeDisplay}</div>
+                      </div>
+                      <div style={{ textAlign: 'center', borderLeft: '1px solid var(--border-subtle)', borderRight: '1px solid var(--border-subtle)' }}>
+                        <div style={{ fontSize: 10, color: 'var(--text-faint)', marginBottom: 3, textTransform: 'uppercase', fontWeight: 600, letterSpacing: 0.5 }}>Tuition</div>
+                        <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--primary-light)' }}>{tuitionDisplay}</div>
+                      </div>
+                      <div style={{ textAlign: 'center' }}>
+                        <div style={{ fontSize: 10, color: 'var(--text-faint)', marginBottom: 3, textTransform: 'uppercase', fontWeight: 600, letterSpacing: 0.5 }}>Accept</div>
+                        <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--success)' }}>{acceptDisplay}</div>
+                      </div>
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div style={{ marginTop: 'auto', display: 'flex', gap: 8 }}>
+                      <button
+                        onClick={() => {
+                          const cart = JSON.parse(localStorage.getItem('w2v_cart') || '[]');
+                          const cartData = JSON.parse(localStorage.getItem('w2v_cart_data') || '[]');
+                          if (!cart.includes(uni.id)) {
+                            cart.push(uni.id);
+                            cartData.push({ id: String(uni.id), name: uni.name, country: uni.country || 'India', fee: Number(uni.application_fee) || 50, currency: 'USD', course: coursesArr[0]?.name || 'General' });
+                            localStorage.setItem('w2v_cart', JSON.stringify(cart));
+                            localStorage.setItem('w2v_cart_data', JSON.stringify(cartData));
+                            window.dispatchEvent(new Event('cartUpdated'));
+                          }
+                          const btn = document.getElementById(`cart-btn-${uni.id}`);
+                          if (btn) { btn.textContent = '✓ Added!'; btn.style.background = 'rgba(5,150,105,0.12)'; btn.style.color = '#059669'; btn.style.borderColor = 'rgba(5,150,105,0.2)'; setTimeout(() => { btn.textContent = '🛒 Add to Apply'; btn.style.background = ''; btn.style.color = ''; btn.style.borderColor = ''; }, 2000); }
+                        }}
+                        id={`cart-btn-${uni.id}`}
+                        style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '11px', borderRadius: 12, background: 'rgba(99,102,241,0.08)', border: '1px solid rgba(99,102,241,0.15)', color: 'var(--primary-light)', fontSize: 12, fontWeight: 700, cursor: 'pointer', transition: 'all 0.3s' }}
+                        onMouseEnter={e => { e.currentTarget.style.background = 'rgba(99,102,241,0.15)'; e.currentTarget.style.borderColor = 'rgba(99,102,241,0.25)'; }}
+                        onMouseLeave={e => { e.currentTarget.style.background = 'rgba(99,102,241,0.08)'; e.currentTarget.style.borderColor = 'rgba(99,102,241,0.15)'; }}
+                      >
+                        🛒 Add to Apply
+                      </button>
+                      <Link href={`/universities/${uni.slug}`}
+                        style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '11px', borderRadius: 12, background: 'var(--gradient-primary)', border: '1px solid transparent', color: 'white', fontSize: 12, fontWeight: 700, textDecoration: 'none', transition: 'all 0.3s', boxShadow: '0 4px 12px rgba(29,93,155,0.2)' }}
+                        onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(29,93,155,0.3)'; }}
+                        onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(29,93,155,0.2)'; }}
+                      >
+                        Apply Now →
+                      </Link>
+                    </div>
+                    <a href={`https://wa.me/919999999999?text=${encodeURIComponent(`I want to apply to ${uni.name} directly.`)}`}
+                      target="_blank" rel="noopener noreferrer"
+                      style={{ marginTop: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '11px', borderRadius: 12, background: '#25D366', color: 'white', fontSize: 12, fontWeight: 700, textDecoration: 'none', transition: 'all 0.3s', boxShadow: '0 4px 12px rgba(37,211,102,0.2)' }}
+                      onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(37,211,102,0.3)'; }}
+                      onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(37,211,102,0.2)'; }}
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                      Direct Apply
+                    </a>
+                  </div>
+                </div>
+                );
+              })
+            )}
+          </div>
+
+          <div style={{ textAlign: 'center', marginTop: 24 }}>
+            <Link href="/universities" className="btn-primary" style={{ padding: '16px 36px', fontSize: 15 }}>
+              View All Universities
+              <svg style={{ width: 18, height: 18 }} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ═══════════ FIND YOUR PERFECT UNIVERSITY ═══════════ */}
       <section style={{ padding: '50px 0 40px', position: 'relative' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 24px' }}>
@@ -516,7 +657,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
 
 
       {/* ═══════════ BROWSE BY STATE ═══════════ */}
@@ -638,135 +778,6 @@ export default function HomePage() {
               </Link>
             </div>
           )}
-        </div>
-      </section>
-
-      {/* ═══════════ FEATURED UNIVERSITIES ═══════════ */}
-      <section style={{ padding: '30px 0 40px', position: 'relative' }}>
-        <div className="orb" style={{ bottom: 0, left: 0, width: 500, height: 500, background: 'var(--hero-blob-1)' }} />
-        <div style={{ position: 'relative', maxWidth: 1280, margin: '0 auto', padding: '0 24px' }}>
-          <div style={{ textAlign: 'center', marginBottom: 30 }}>
-            <span style={{ color: 'var(--primary)', fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 3 }}>Top Institutions</span>
-            <h2 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.75rem)', fontWeight: 800, color: 'var(--text-primary)', marginTop: 12, letterSpacing: -0.5 }}>Featured Universities</h2>
-            <div className="section-line" />
-            <p style={{ color: 'var(--text-muted)', marginTop: 20, maxWidth: 500, margin: '20px auto 0', fontSize: 15, lineHeight: 1.7 }}>World-class institutions hand-picked for excellence and global reputation.</p>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 20 }}>
-            {loading ? (
-              Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="glass-card" style={{ overflow: 'hidden', minHeight: 380 }}>
-                  <div style={{ height: 160, background: 'var(--stat-bg)', animation: 'pulse 1.5s infinite' }} />
-                  <div style={{ padding: 22 }}>
-                    <div style={{ height: 14, background: 'var(--stat-bg)', borderRadius: 6, marginBottom: 12, width: '60%', animation: 'pulse 1.5s infinite' }} />
-                    <div style={{ height: 20, background: 'var(--stat-bg)', borderRadius: 6, marginBottom: 16, animation: 'pulse 1.5s infinite' }} />
-                    <div style={{ height: 80, background: 'var(--stat-bg)', borderRadius: 12, animation: 'pulse 1.5s infinite' }} />
-                  </div>
-                </div>
-              ))
-            ) : featuredUniversities.length === 0 ? (
-              <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: 60 }}>
-                <p style={{ color: 'var(--text-muted)', fontSize: 16 }}>No featured universities available yet.</p>
-              </div>
-            ) : (
-              featuredUniversities.map((uni) => {
-                const coursesArr = uni.courses?.slice(0, 4) || [];
-                const feeDisplay = uni.application_fee ? `₹${Number(uni.application_fee).toLocaleString()}` : 'N/A';
-                const tuitionDisplay = uni.tuition_fee_min ? `₹${(Number(uni.tuition_fee_min) / 100000).toFixed(1)}L` : 'N/A';
-                const acceptDisplay = uni.acceptance_rate ? `${uni.acceptance_rate}%` : 'N/A';
-                return (
-                <div key={uni.id} className="glass-card gradient-border" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-                  {/* Header */}
-                  <div style={{ height: 160, position: 'relative', overflow: 'hidden', background: '#fff', zIndex: 1 }}>
-                    {uni.logo ? (
-                      <img src={uni.logo} alt={uni.name} style={{ width: '100%', height: '100%', objectFit: 'contain', padding: 16 }} onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; const fallback = (e.target as HTMLImageElement).parentElement?.querySelector('.logo-fallback') as HTMLElement; if(fallback) fallback.style.display = 'flex'; }} />
-                    ) : null}
-                    <div className="logo-fallback" style={{ width: '100%', height: '100%', display: uni.logo ? 'none' : 'flex', alignItems: 'center', justifyContent: 'center', position: uni.logo ? 'absolute' : 'relative', top: 0, left: 0, background: 'linear-gradient(135deg, rgba(99,102,241,0.15), rgba(168,85,247,0.1))' }}>
-                      <span style={{ fontSize: 56, opacity: 0.3 }}>🏛️</span>
-                    </div>
-                    <span style={{ position: 'absolute', top: 12, right: 12, padding: '4px 10px', borderRadius: 8, background: 'rgba(245,158,11,0.85)', color: 'white', fontSize: 10, fontWeight: 700, letterSpacing: 0.5, backdropFilter: 'blur(4px)' }}>FEATURED</span>
-                    {uni.naac_rating && <span style={{ position: 'absolute', top: 12, left: 12, padding: '4px 10px', borderRadius: 8, background: 'rgba(16,185,129,0.85)', color: 'white', fontSize: 10, fontWeight: 700, backdropFilter: 'blur(4px)' }}>NAAC {uni.naac_rating}</span>}
-                  </div>
-
-                  {/* Body */}
-                  <div style={{ padding: '20px 22px', flex: 1, display: 'flex', flexDirection: 'column', position: 'relative', zIndex: 1 }}>
-                    <div style={{ display: 'flex', gap: 8, marginBottom: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-                      {uni.ranking && <span className="badge badge-primary" style={{ fontSize: 11, padding: '3px 10px' }}>#{uni.ranking} NIRF</span>}
-                      <span style={{ color: 'var(--text-faint)', fontSize: 12 }}>🇮🇳 {uni.city}, {uni.state}</span>
-                    </div>
-
-                    <Link href={`/universities/${uni.slug}`} style={{ textDecoration: 'none' }}>
-                      <h3 style={{ color: 'var(--text-primary)', fontWeight: 700, fontSize: 17, marginBottom: 10, cursor: 'pointer', transition: 'color 0.2s', lineHeight: 1.3 }}
-                        onMouseEnter={e => e.currentTarget.style.color = 'var(--primary)'}
-                        onMouseLeave={e => e.currentTarget.style.color = 'var(--text-primary)'}>{uni.name}</h3>
-                    </Link>
-
-                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 16 }}>
-                      {coursesArr.map((c: any) => (
-                        <span key={c.id || c.name} style={{ padding: '3px 10px', borderRadius: 6, fontSize: 11, background: 'rgba(234,88,12,0.08)', color: '#ea580c', fontWeight: 600, border: '1px solid rgba(234,88,12,0.15)' }}>{c.name?.replace('B.Tech in ', '') || c}</span>
-                      ))}
-                    </div>
-
-                    {/* Fee Grid */}
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6, marginBottom: 16, padding: '14px', borderRadius: 14, background: 'var(--stat-bg)', border: '1px solid var(--border-subtle)' }}>
-                      <div style={{ textAlign: 'center' }}>
-                        <div style={{ fontSize: 10, color: 'var(--text-faint)', marginBottom: 3, textTransform: 'uppercase', fontWeight: 600, letterSpacing: 0.5 }}>App Fee</div>
-                        <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--secondary)' }}>{feeDisplay}</div>
-                      </div>
-                      <div style={{ textAlign: 'center', borderLeft: '1px solid var(--border-subtle)', borderRight: '1px solid var(--border-subtle)' }}>
-                        <div style={{ fontSize: 10, color: 'var(--text-faint)', marginBottom: 3, textTransform: 'uppercase', fontWeight: 600, letterSpacing: 0.5 }}>Tuition</div>
-                        <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--primary-light)' }}>{tuitionDisplay}</div>
-                      </div>
-                      <div style={{ textAlign: 'center' }}>
-                        <div style={{ fontSize: 10, color: 'var(--text-faint)', marginBottom: 3, textTransform: 'uppercase', fontWeight: 600, letterSpacing: 0.5 }}>Accept</div>
-                        <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--success)' }}>{acceptDisplay}</div>
-                      </div>
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div style={{ marginTop: 'auto', display: 'flex', gap: 8 }}>
-                      <button
-                        onClick={() => {
-                          const cart = JSON.parse(localStorage.getItem('w2v_cart') || '[]');
-                          const cartData = JSON.parse(localStorage.getItem('w2v_cart_data') || '[]');
-                          if (!cart.includes(uni.id)) {
-                            cart.push(uni.id);
-                            cartData.push({ id: String(uni.id), name: uni.name, country: uni.country || 'India', fee: Number(uni.application_fee) || 50, currency: 'USD', course: coursesArr[0]?.name || 'General' });
-                            localStorage.setItem('w2v_cart', JSON.stringify(cart));
-                            localStorage.setItem('w2v_cart_data', JSON.stringify(cartData));
-                            window.dispatchEvent(new Event('cartUpdated'));
-                          }
-                          const btn = document.getElementById(`cart-btn-${uni.id}`);
-                          if (btn) { btn.textContent = '✓ Added!'; btn.style.background = 'rgba(5,150,105,0.12)'; btn.style.color = '#059669'; btn.style.borderColor = 'rgba(5,150,105,0.2)'; setTimeout(() => { btn.textContent = '🛒 Add to Apply'; btn.style.background = ''; btn.style.color = ''; btn.style.borderColor = ''; }, 2000); }
-                        }}
-                        id={`cart-btn-${uni.id}`}
-                        style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '11px', borderRadius: 12, background: 'rgba(99,102,241,0.08)', border: '1px solid rgba(99,102,241,0.15)', color: 'var(--primary-light)', fontSize: 12, fontWeight: 700, cursor: 'pointer', transition: 'all 0.3s' }}
-                        onMouseEnter={e => { e.currentTarget.style.background = 'rgba(99,102,241,0.15)'; e.currentTarget.style.borderColor = 'rgba(99,102,241,0.25)'; }}
-                        onMouseLeave={e => { e.currentTarget.style.background = 'rgba(99,102,241,0.08)'; e.currentTarget.style.borderColor = 'rgba(99,102,241,0.15)'; }}
-                      >
-                        🛒 Add to Apply
-                      </button>
-                      <Link href={`/universities/${uni.slug}`}
-                        style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '11px', borderRadius: 12, background: 'var(--gradient-primary)', border: '1px solid transparent', color: 'white', fontSize: 12, fontWeight: 700, textDecoration: 'none', transition: 'all 0.3s', boxShadow: '0 4px 12px rgba(29,93,155,0.2)' }}
-                        onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(29,93,155,0.3)'; }}
-                        onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(29,93,155,0.2)'; }}
-                      >
-                        Apply Now →
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-                );
-              })
-            )}
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: 24 }}>
-            <Link href="/universities" className="btn-primary" style={{ padding: '16px 36px', fontSize: 15 }}>
-              View All Universities
-              <svg style={{ width: 18, height: 18 }} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-            </Link>
-          </div>
         </div>
       </section>
 
