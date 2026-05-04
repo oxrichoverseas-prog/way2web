@@ -15,6 +15,7 @@ const Coupon = require('./Coupon');
 const Agent = require('./Agent');
 const WalletTransaction = require('./WalletTransaction');
 const PredictorLead = require('./PredictorLead');
+const AdmissionReceipt = require('./AdmissionReceipt');
 const { WhatsAppConfig, WhatsAppAlert, WhatsAppLog } = require('./WhatsApp');
 
 // ===== ASSOCIATIONS =====
@@ -46,6 +47,10 @@ ApplicationUniversity.belongsTo(Course, { foreignKey: 'course_id', as: 'course' 
 // Student - Documents
 Student.hasMany(Document, { foreignKey: 'student_id', as: 'documents' });
 Document.belongsTo(Student, { foreignKey: 'student_id', as: 'student' });
+
+// Student - Admission Receipts
+Student.hasMany(AdmissionReceipt, { foreignKey: 'student_id', as: 'admissionReceipts' });
+AdmissionReceipt.belongsTo(Student, { foreignKey: 'student_id', as: 'student' });
 
 // Application - Documents
 Application.hasMany(Document, { foreignKey: 'application_id', as: 'documents' });
@@ -106,6 +111,7 @@ module.exports = {
   Agent,
   WalletTransaction,
   PredictorLead,
+  AdmissionReceipt,
   WhatsAppConfig,
   WhatsAppAlert,
   WhatsAppLog

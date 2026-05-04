@@ -1,4 +1,4 @@
-const API = process.env.NEXT_PUBLIC_API_URL || '/api';
+const API = '/api';
 
 function getToken() {
   if (typeof window === 'undefined') return null;
@@ -9,7 +9,10 @@ async function request(endpoint: string, options: RequestInit = {}) {
   const token = getToken();
   const headers: Record<string, string> = { 'Content-Type': 'application/json', ...(options.headers as Record<string, string> || {}) };
   if (token) headers['Authorization'] = `Bearer ${token}`;
-  const res = await fetch(`${API}${endpoint}`, { ...options, headers });
+  const protocol = typeof window !== 'undefined' ? window.location.protocol : 'https:';
+  const host = typeof window !== 'undefined' ? window.location.host : 'way2vidyalaya.in';
+  const fullUrl = `${protocol}//${host}${API}${endpoint}`;
+  const res = await fetch(fullUrl, { ...options, headers });
   const data = await res.json();
   // Don't redirect on 401 for login requests — let the login page handle the error
   if (res.status === 401 && !endpoint.includes('/login')) {
@@ -122,4 +125,11 @@ export const adminApi = {
   sendMessage: (studentId: string, content: string, subject?: string) => request('/messages/admin/send', { method: 'POST', body: JSON.stringify({ student_id: studentId, content, subject }) }),
   getUnreadMessageCount: () => request('/messages/admin/unread-count'),
   getStudentsForMessage: () => request('/messages/admin/students'),
+
+  // Agents
+  getAgents: (page = 1, status = '') => request(`/admin/agents?page=${page}&limit=1000${status ? `&status=${status}` : ''}`),
+
+  // Notifications
+  sendNotification: (data: { user_type: string, user_id?: string, title: string, message: string, type?: string, is_broadcast?: boolean }) => 
+    request('/admin/notifications', { method: 'POST', body: JSON.stringify(data) }),
 };

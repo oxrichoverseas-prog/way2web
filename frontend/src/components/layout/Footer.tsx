@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'https://way2vidyalaya.in/api';
+const API = process.env.NEXT_PUBLIC_API_URL || '/api';
 
 export default function Footer() {
   const [siteSettings, setSiteSettings] = useState<Record<string, string>>({});
@@ -19,7 +19,7 @@ export default function Footer() {
   }, []);
 
   const contactEmail = siteSettings.site_email || 'info@oxrich.com';
-  const contactPhone = siteSettings.site_phone || '+91 98765 43210';
+  const contactPhone = siteSettings.site_phone || '9100040866';
   const contactAddress = siteSettings.site_address || 'Hyderabad, India';
   const logoUrl = siteSettings.site_logo ? `${API.replace('/api', '')}${siteSettings.site_logo}` : '/images/logo.png';
 

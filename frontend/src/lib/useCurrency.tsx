@@ -19,7 +19,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   const [currency, setCurrency] = useState('INR');
 
   useEffect(() => {
-    const API = process.env.NEXT_PUBLIC_API_URL || 'https://way2vidyalaya.in/api';
+    const API = process.env.NEXT_PUBLIC_API_URL || '/api';
     fetch(`${API}/settings/public`)
       .then(r => r.json())
       .then(d => { if (d.success && d.data?.currency) setCurrency(d.data.currency); })

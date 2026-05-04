@@ -168,6 +168,18 @@ const University = sequelize.define('universities', {
     type: DataTypes.DECIMAL(10, 2),
     defaultValue: 0
   },
+  commission_level_1: {
+    type: DataTypes.DECIMAL(10, 2),
+    defaultValue: 0
+  },
+  commission_level_2: {
+    type: DataTypes.DECIMAL(10, 2),
+    defaultValue: 0
+  },
+  commission_level_3: {
+    type: DataTypes.DECIMAL(10, 2),
+    defaultValue: 0
+  },
   acceptance_rate: {
     type: DataTypes.DECIMAL(5, 2),
     allowNull: true
@@ -188,6 +200,10 @@ const University = sequelize.define('universities', {
     type: DataTypes.TEXT,
     allowNull: true
   },
+  lowest_package: {
+    type: DataTypes.STRING(100),
+    allowNull: true
+  },
   meta_title: {
     type: DataTypes.STRING(200),
     allowNull: true
@@ -200,6 +216,17 @@ const University = sequelize.define('universities', {
     type: DataTypes.STRING(500),
     allowNull: true
   }
+}, {
+  indexes: [
+    { fields: ['country'] },
+    { fields: ['state'] },
+    { fields: ['type'] },
+    { fields: ['is_featured'] },
+    { fields: ['is_active'] },
+    { fields: ['ranking'] },
+    { fields: ['tuition_fee_min'] },
+    { fields: ['tuition_fee_max'] }
+  ]
 });
 
 module.exports = University;

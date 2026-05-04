@@ -1,4 +1,5 @@
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || '/api';
+const API_BASE = '/api';
+const API_HOST = process.env.NODE_ENV === 'production' ? 'https://way2vidyalaya.in' : '';
 
 interface FetchOptions extends RequestInit {
   token?: string;
@@ -20,11 +21,15 @@ export async function apiFetch(endpoint: string, options: FetchOptions = {}) {
     headers['Authorization'] = `Bearer ${storedToken}`;
   }
 
-  const response = await fetch(`${API_BASE}${endpoint}`, {
+  const fullUrl = `${API_HOST}${API_BASE}${endpoint}`;
+  
+  console.log(`[DEBUG] Fetching: ${fullUrl}`);
+  const response = await fetch(fullUrl, {
     ...fetchOptions,
     headers,
   });
 
+  console.log(`[DEBUG] Received status ${response.status} for ${endpoint}`);
   const data = await response.json();
 
   if (!response.ok) {

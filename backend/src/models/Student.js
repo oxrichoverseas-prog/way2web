@@ -50,6 +50,10 @@ const Student = sequelize.define('students', {
     type: DataTypes.STRING(100),
     allowNull: true
   },
+  state: {
+    type: DataTypes.STRING(100),
+    allowNull: true
+  },
   address: {
     type: DataTypes.TEXT,
     allowNull: true
@@ -94,6 +98,26 @@ const Student = sequelize.define('students', {
   referred_by_agent_id: {
     type: DataTypes.UUID,
     allowNull: true
+  },
+  interested_courses: {
+    type: DataTypes.STRING(255),
+    allowNull: true
+  },
+  bank_name: {
+    type: DataTypes.STRING(255),
+    allowNull: true
+  },
+  bank_account_number: {
+    type: DataTypes.STRING(100),
+    allowNull: true
+  },
+  bank_ifsc: {
+    type: DataTypes.STRING(50),
+    allowNull: true
+  },
+  bank_full_name: {
+    type: DataTypes.STRING(255),
+    allowNull: true
   }
 }, {
   hooks: {
@@ -107,7 +131,12 @@ const Student = sequelize.define('students', {
         student.password = await bcrypt.hash(student.password, 12);
       }
     }
-  }
+  },
+  indexes: [
+    { fields: ['email'] },
+    { fields: ['referred_by_agent_id'] },
+    { fields: ['is_active'] }
+  ]
 });
 
 Student.prototype.comparePassword = async function(candidatePassword) {

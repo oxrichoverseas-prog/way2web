@@ -71,7 +71,7 @@ router.post('/predict', async (req, res) => {
     const {
       full_name, mobile_number, email, state, city,
       tenth_percentage, twelfth_percentage,
-      entrance_exam, entrance_rank, entrance_score,
+      entrance_exam, other_entrance_exam, entrance_rank, entrance_score,
       preferred_course, budget_min, budget_max,
       preferred_location, college_type
     } = req.body;
@@ -254,7 +254,7 @@ router.post('/predict', async (req, res) => {
       full_name, mobile_number, email, state, city,
       tenth_percentage: parseFloat(tenth_percentage || 0),
       twelfth_percentage: parseFloat(twelfth_percentage || 0),
-      entrance_exam, entrance_rank: rankVal, entrance_score: scoreVal,
+      entrance_exam, other_entrance_exam, entrance_rank: rankVal, entrance_score: scoreVal,
       preferred_course, budget_min: budgetMinVal, budget_max: budgetMaxVal,
       preferred_location, college_type: college_type || 'any',
       is_verified: true,

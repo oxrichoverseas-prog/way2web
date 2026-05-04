@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { adminApi } from '@/lib/adminApi';
 import Modal, { FormField, inputStyle, selectStyle, submitBtn, cancelBtn } from './Modal';
 
-const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'https://way2vidyalaya.in/api').replace('/api', '');
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || '/api').replace('/api', '');
 
 // Inline course form sub-component
 function CourseInlineForm({ universityId, course, onSave, onCancel }: {
@@ -227,7 +227,7 @@ export default function UniversitiesTab({ S }: { S: any }) {
     return true;
   });
 
-  const [form, setForm] = useState({ name: '', country: '', city: '', type: 'public', ranking: '', ranking_source: 'QS', application_fee: '', application_fee_currency: 'USD', tuition_fee_min: '', tuition_fee_max: '', overview: '', video_url: '', website: '', is_featured: true, scholarships_available: true, show_on_home_scroll: false });
+  const [form, setForm] = useState({ name: '', country: '', city: '', state: '', type: 'public', ranking: '', ranking_source: 'QS', established_year: '', acceptance_rate: '', total_students: '', naac_rating: '', application_fee: '', application_fee_currency: 'USD', tuition_fee_min: '', tuition_fee_max: '', overview: '', video_url: '', website: '', highest_package: '', average_package: '', lowest_package: '', placement_highlight: '', highlights: '', commission_amount: '', commission_level_1: '', commission_level_2: '', commission_level_3: '', is_featured: true, scholarships_available: true, show_on_home_scroll: false });
 
   const loadCourses = async (universityId: string) => {
     setCoursesLoading(true);
@@ -241,15 +241,30 @@ export default function UniversitiesTab({ S }: { S: any }) {
     setCoursesLoading(false);
   };
 
-  const openAdd = () => { setForm({ name: '', country: '', city: '', type: 'public', ranking: '', ranking_source: 'QS', application_fee: '', application_fee_currency: 'USD', tuition_fee_min: '', tuition_fee_max: '', overview: '', video_url: '', website: '', is_featured: true, scholarships_available: true, show_on_home_scroll: false }); setGalleryImages([]); setCourses([]); setCourseFormMode(null); setEditingCourse(null); setModal('add'); };
+  const openAdd = () => { setForm({ name: '', country: '', city: '', state: '', type: 'public', ranking: '', ranking_source: 'QS', established_year: '', acceptance_rate: '', total_students: '', naac_rating: '', application_fee: '', application_fee_currency: 'USD', tuition_fee_min: '', tuition_fee_max: '', overview: '', video_url: '', website: '', highest_package: '', average_package: '', lowest_package: '', placement_highlight: '', highlights: '', commission_amount: '', commission_level_1: '', commission_level_2: '', commission_level_3: '', is_featured: true, scholarships_available: true, show_on_home_scroll: false }); setGalleryImages([]); setCourses([]); setCourseFormMode(null); setEditingCourse(null); setModal('add'); };
   const openEdit = async (u: any) => {
     setEditItem(u);
+    const hlRaw = u.highlights;
+    let hlStr = '';
+    if (Array.isArray(hlRaw)) hlStr = hlRaw.join('\n');
+    else if (typeof hlRaw === 'string') { try { const arr = JSON.parse(hlRaw); hlStr = Array.isArray(arr) ? arr.join('\n') : hlRaw; } catch { hlStr = hlRaw; } }
     setForm({
-      name: u.name, country: u.country, city: u.city || '', type: u.type || 'public',
+      name: u.name, country: u.country, city: u.city || '', state: u.state || '', type: u.type || 'public',
       ranking: u.ranking?.toString() || '', ranking_source: u.ranking_source || 'QS',
+      established_year: u.established_year?.toString() || '',
+      acceptance_rate: u.acceptance_rate?.toString() || '',
+      total_students: u.total_students?.toString() || '',
+      naac_rating: u.naac_rating || '',
       application_fee: u.application_fee?.toString() || '', application_fee_currency: u.application_fee_currency || 'USD',
       tuition_fee_min: u.tuition_fee_min?.toString() || '', tuition_fee_max: u.tuition_fee_max?.toString() || '',
       overview: u.overview || '', video_url: u.video_url || '', website: u.website || '',
+      highest_package: u.highest_package || '', average_package: u.average_package || '', lowest_package: u.lowest_package || '',
+      placement_highlight: u.placement_highlight || '',
+      highlights: hlStr,
+      commission_amount: u.commission_amount?.toString() || '',
+      commission_level_1: u.commission_level_1?.toString() || '',
+      commission_level_2: u.commission_level_2?.toString() || '',
+      commission_level_3: u.commission_level_3?.toString() || '',
       is_featured: u.is_featured, scholarships_available: u.scholarships_available,
       show_on_home_scroll: u.show_on_home_scroll || false
     });
@@ -267,7 +282,8 @@ export default function UniversitiesTab({ S }: { S: any }) {
 
   const handleSave = async () => {
     const slug = form.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    const payload = { ...form, slug, ranking: parseInt(form.ranking) || 0, application_fee: parseFloat(form.application_fee) || 0, tuition_fee_min: parseFloat(form.tuition_fee_min) || 0, tuition_fee_max: parseFloat(form.tuition_fee_max) || 0 };
+    const highlightsArr = form.highlights ? form.highlights.split('\n').map((h: string) => h.trim()).filter(Boolean) : [];
+    const payload = { ...form, slug, ranking: parseInt(form.ranking) || 0, established_year: parseInt(form.established_year) || null, acceptance_rate: parseFloat(form.acceptance_rate) || null, total_students: parseInt(form.total_students) || null, application_fee: parseFloat(form.application_fee) || 0, tuition_fee_min: parseFloat(form.tuition_fee_min) || 0, tuition_fee_max: parseFloat(form.tuition_fee_max) || 0, commission_amount: parseFloat(form.commission_amount) || 0, commission_level_1: parseFloat(form.commission_level_1) || 0, commission_level_2: parseFloat(form.commission_level_2) || 0, commission_level_3: parseFloat(form.commission_level_3) || 0, highlights: highlightsArr };
     try {
       if (modal === 'add') { const r = await adminApi.createUniversity(payload); if (r.success) { setMsg('University created!'); load(); setModal(null); } else setMsg(r.message); }
       else if (modal === 'edit' && editItem) { const r = await adminApi.updateUniversity(editItem.id, payload); if (r.success) { setMsg('University updated!'); load(); setModal(null); } else setMsg(r.message); }
@@ -486,19 +502,65 @@ export default function UniversitiesTab({ S }: { S: any }) {
       </div>
 
       <Modal open={modal !== null} onClose={() => setModal(null)} title={modal === 'add' ? 'Add University' : 'Edit University'} width={750}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-          <FormField label="Name"><input style={inputStyle} value={form.name} onChange={e => setForm({...form, name: e.target.value})} /></FormField>
-          <FormField label="Country"><input style={inputStyle} value={form.country} onChange={e => setForm({...form, country: e.target.value})} /></FormField>
-          <FormField label="City"><input style={inputStyle} value={form.city} onChange={e => setForm({...form, city: e.target.value})} /></FormField>
-          <FormField label="Type"><select style={selectStyle} value={form.type} onChange={e => setForm({...form, type: e.target.value})}><option value="public">Public</option><option value="private">Private</option></select></FormField>
-          <FormField label="Ranking"><input style={inputStyle} type="number" value={form.ranking} onChange={e => setForm({...form, ranking: e.target.value})} /></FormField>
-          <FormField label="Source"><select style={selectStyle} value={form.ranking_source} onChange={e => setForm({...form, ranking_source: e.target.value})}><option>QS</option><option>THE</option><option>ARWU</option></select></FormField>
-          <FormField label="App Fee"><input style={inputStyle} type="number" value={form.application_fee} onChange={e => setForm({...form, application_fee: e.target.value})} /></FormField>
-          <FormField label="Currency"><select style={selectStyle} value={form.application_fee_currency} onChange={e => setForm({...form, application_fee_currency: e.target.value})}><option>USD</option><option>GBP</option><option>EUR</option><option>INR</option><option>CAD</option><option>AUD</option></select></FormField>
-          <FormField label="Tuition Min"><input style={inputStyle} type="number" value={form.tuition_fee_min} onChange={e => setForm({...form, tuition_fee_min: e.target.value})} /></FormField>
-          <FormField label="Tuition Max"><input style={inputStyle} type="number" value={form.tuition_fee_max} onChange={e => setForm({...form, tuition_fee_max: e.target.value})} /></FormField>
+        {/* ── Basic Information ── */}
+        <div style={{ padding: '12px 16px', borderRadius: 10, background: 'rgba(29,93,155,0.04)', border: '1px solid rgba(29,93,155,0.08)', marginBottom: 12 }}>
+          <h4 style={{ margin: '0 0 12px 0', fontSize: 14, fontWeight: 700, color: '#1D5D9B', display: 'flex', alignItems: 'center', gap: 8 }}>🏛️ Basic Information</h4>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <FormField label="University Name *"><input style={inputStyle} value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder="e.g. University of Oxford" /></FormField>
+            <FormField label="Country *"><input style={inputStyle} value={form.country} onChange={e => setForm({...form, country: e.target.value})} placeholder="e.g. India" /></FormField>
+            <FormField label="City"><input style={inputStyle} value={form.city} onChange={e => setForm({...form, city: e.target.value})} placeholder="e.g. Hyderabad" /></FormField>
+            <FormField label="State"><input style={inputStyle} value={form.state} onChange={e => setForm({...form, state: e.target.value})} placeholder="e.g. Telangana" /></FormField>
+            <FormField label="Type"><select style={selectStyle} value={form.type} onChange={e => setForm({...form, type: e.target.value})}><option value="public">Public</option><option value="private">Private</option><option value="deemed">Deemed</option></select></FormField>
+            <FormField label="Established Year"><input style={inputStyle} type="number" value={form.established_year} onChange={e => setForm({...form, established_year: e.target.value})} placeholder="e.g. 1990" /></FormField>
+            <FormField label="Website URL"><input style={inputStyle} value={form.website} onChange={e => setForm({...form, website: e.target.value})} placeholder="e.g. https://www.oxford.ac.uk" /></FormField>
+            <FormField label="Video URL (YouTube)"><input style={inputStyle} value={form.video_url} onChange={e => setForm({...form, video_url: e.target.value})} placeholder="e.g. https://www.youtube.com/watch?v=..." /></FormField>
+          </div>
         </div>
-        <FormField label="Overview"><textarea style={{ ...inputStyle, minHeight: 80, resize: 'vertical' }} value={form.overview} onChange={e => setForm({...form, overview: e.target.value})} /></FormField>
+
+        {/* ── Ranking & Ratings ── */}
+        <div style={{ padding: '12px 16px', borderRadius: 10, background: 'rgba(245,158,11,0.04)', border: '1px solid rgba(245,158,11,0.1)', marginBottom: 12 }}>
+          <h4 style={{ margin: '0 0 12px 0', fontSize: 14, fontWeight: 700, color: '#d97706', display: 'flex', alignItems: 'center', gap: 8 }}>🏆 Ranking & Ratings</h4>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <FormField label="Ranking"><input style={inputStyle} type="number" value={form.ranking} onChange={e => setForm({...form, ranking: e.target.value})} placeholder="e.g. 2" /></FormField>
+            <FormField label="Ranking Source"><select style={selectStyle} value={form.ranking_source} onChange={e => setForm({...form, ranking_source: e.target.value})}><option>QS</option><option>QS World</option><option>THE</option><option>ARWU</option><option>NIRF</option></select></FormField>
+            <FormField label="NAAC Rating"><input style={inputStyle} value={form.naac_rating} onChange={e => setForm({...form, naac_rating: e.target.value})} placeholder="e.g. A++" /></FormField>
+            <FormField label="Acceptance Rate (%)"><input style={inputStyle} type="number" step="0.1" value={form.acceptance_rate} onChange={e => setForm({...form, acceptance_rate: e.target.value})} placeholder="e.g. 17.5" /></FormField>
+            <FormField label="Total Students"><input style={inputStyle} type="number" value={form.total_students} onChange={e => setForm({...form, total_students: e.target.value})} placeholder="e.g. 24000" /></FormField>
+            <FormField label="Default Commission (₹)"><input style={inputStyle} type="number" value={form.commission_amount} onChange={e => setForm({...form, commission_amount: e.target.value})} placeholder="e.g. 20000" /></FormField>
+            <FormField label="L1 Commission (₹)"><input style={inputStyle} type="number" value={form.commission_level_1} onChange={e => setForm({...form, commission_level_1: e.target.value})} placeholder="Level 1" /></FormField>
+            <FormField label="L2 Commission (₹)"><input style={inputStyle} type="number" value={form.commission_level_2} onChange={e => setForm({...form, commission_level_2: e.target.value})} placeholder="Level 2" /></FormField>
+            <FormField label="L3 Commission (₹)"><input style={inputStyle} type="number" value={form.commission_level_3} onChange={e => setForm({...form, commission_level_3: e.target.value})} placeholder="Level 3" /></FormField>
+          </div>
+        </div>
+
+        {/* ── Fees ── */}
+        <div style={{ padding: '12px 16px', borderRadius: 10, background: 'rgba(16,185,129,0.04)', border: '1px solid rgba(16,185,129,0.1)', marginBottom: 12 }}>
+          <h4 style={{ margin: '0 0 12px 0', fontSize: 14, fontWeight: 700, color: '#059669', display: 'flex', alignItems: 'center', gap: 8 }}>💰 Fee Structure</h4>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <FormField label="Application Fee"><input style={inputStyle} type="number" value={form.application_fee} onChange={e => setForm({...form, application_fee: e.target.value})} placeholder="e.g. 8300" /></FormField>
+            <FormField label="Fee Currency"><select style={selectStyle} value={form.application_fee_currency} onChange={e => setForm({...form, application_fee_currency: e.target.value})}><option>INR</option><option>USD</option><option>GBP</option><option>EUR</option><option>CAD</option><option>AUD</option></select></FormField>
+            <FormField label="Tuition Min (per year)"><input style={inputStyle} type="number" value={form.tuition_fee_min} onChange={e => setForm({...form, tuition_fee_min: e.target.value})} placeholder="e.g. 100000" /></FormField>
+            <FormField label="Tuition Max (per year)"><input style={inputStyle} type="number" value={form.tuition_fee_max} onChange={e => setForm({...form, tuition_fee_max: e.target.value})} placeholder="e.g. 500000" /></FormField>
+          </div>
+        </div>
+
+        <div style={{ padding: '12px 16px', borderRadius: 10, background: 'rgba(139,92,246,0.04)', border: '1px solid rgba(139,92,246,0.1)', marginBottom: 12 }}>
+          <h4 style={{ margin: '0 0 12px 0', fontSize: 14, fontWeight: 700, color: '#7c3aed', display: 'flex', alignItems: 'center', gap: 8 }}>📊 Placement Details</h4>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
+            <FormField label="Highest Package"><input style={inputStyle} value={form.highest_package} onChange={e => setForm({...form, highest_package: e.target.value})} placeholder="e.g. ₹50,00,000" /></FormField>
+            <FormField label="Average Package"><input style={inputStyle} value={form.average_package} onChange={e => setForm({...form, average_package: e.target.value})} placeholder="e.g. ₹12,00,000" /></FormField>
+            <FormField label="Lowest Package"><input style={inputStyle} value={form.lowest_package} onChange={e => setForm({...form, lowest_package: e.target.value})} placeholder="e.g. ₹4,00,000" /></FormField>
+          </div>
+          <FormField label="Placement Highlight (Description)"><textarea style={{ ...inputStyle, minHeight: 50, resize: 'vertical' }} value={form.placement_highlight} onChange={e => setForm({...form, placement_highlight: e.target.value})} placeholder="e.g. 96% employment rate. Alumni include 72 Nobel laureates..." /></FormField>
+        </div>
+
+        {/* ── Overview & Highlights ── */}
+        <div style={{ padding: '12px 16px', borderRadius: 10, background: 'rgba(6,182,212,0.04)', border: '1px solid rgba(6,182,212,0.1)', marginBottom: 12 }}>
+          <h4 style={{ margin: '0 0 12px 0', fontSize: 14, fontWeight: 700, color: '#0891b2', display: 'flex', alignItems: 'center', gap: 8 }}>📝 Overview & Highlights</h4>
+          <FormField label="About / Overview"><textarea style={{ ...inputStyle, minHeight: 80, resize: 'vertical' }} value={form.overview} onChange={e => setForm({...form, overview: e.target.value})} placeholder="Detailed description of the university..." /></FormField>
+          <FormField label="Key Highlights (one per line)"><textarea style={{ ...inputStyle, minHeight: 70, resize: 'vertical' }} value={form.highlights} onChange={e => setForm({...form, highlights: e.target.value})} placeholder={`NAAC A++ accredited\nTop 100 NIRF ranking\n100+ courses offered\nExcellent placements`} /></FormField>
+          <p style={{ fontSize: 11, color: '#6b7280', marginTop: 4 }}>Enter each highlight on a new line. These appear as key features on the university page.</p>
+        </div>
 
         {/* Logo Upload Section */}
         <div style={{

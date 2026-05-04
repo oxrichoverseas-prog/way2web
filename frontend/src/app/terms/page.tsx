@@ -105,7 +105,7 @@ export default function TermsPage() {
       content: `If you have any questions about these Terms and Conditions, please contact us at:`,
       list: [
         'Email: legal@way2vidyalaya.com',
-        'Phone: +91 98765 43210',
+        'Phone: 9100040866',
         'Address: Way2Vidyalaya, Hyderabad, Telangana, India',
       ],
       extra: 'Last updated: March 2026'

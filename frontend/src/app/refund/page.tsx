@@ -189,7 +189,7 @@ export default function RefundPage() {
           <p style={S.text}>For refund-related queries:</p>
           <ul style={S.list}>
             <li style={S.li}>Email: refunds@way2vidyalaya.com</li>
-            <li style={S.li}>Phone: +91 98765 43210</li>
+            <li style={S.li}>Phone: 9100040866</li>
             <li style={S.li}>Working Hours: Monday - Saturday, 9:00 AM - 6:00 PM IST</li>
             <li style={S.li}>Address: Way2Vidyalaya, Hyderabad, Telangana, India</li>
           </ul>

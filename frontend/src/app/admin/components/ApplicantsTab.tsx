@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'https://way2vidyalaya.in/api';
+const API = process.env.NEXT_PUBLIC_API_URL || '/api';
 const getToken = () => typeof window !== 'undefined' ? localStorage.getItem('admin_token') : null;
 const authHeaders = () => ({ Authorization: `Bearer ${getToken()}` });
 const jsonHeaders = () => ({ 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` });
@@ -24,7 +24,7 @@ interface MasterApp {
   hostel_requirement: string; student_signature: string; parent_signature: string;
   admin_notes: string; createdAt: string;
   tracking_id: string; payment_status: string; payment_amount: string;
-  razorpay_payment_id: string; razorpay_order_id: string;
+  razorpay_payment_id: string; razorpay_order_id: string; student_id: string;
 }
 
 const statusColors: Record<string, string> = {
@@ -43,6 +43,9 @@ export default function ApplicantsTab({ S }: { S: any }) {
   const [msg, setMsg] = useState('');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  const [receiptTitle, setReceiptTitle] = useState('');
+  const [receiptFile, setReceiptFile] = useState<File | null>(null);
+  const [uploadingReceipt, setUploadingReceipt] = useState(false);
 
   const loadApps = async () => {
     setLoading(true);
@@ -83,6 +86,38 @@ export default function ApplicantsTab({ S }: { S: any }) {
     } catch { setMsg('Failed to update.'); }
     setSaving(false);
     setTimeout(() => setMsg(''), 3000);
+  };
+
+  const handleUploadReceipt = async () => {
+    if (!selected?.student_id || !receiptTitle || !receiptFile) {
+      setMsg('Please provide a title and select a file.');
+      return;
+    }
+    setUploadingReceipt(true);
+    try {
+      const formData = new FormData();
+      formData.append('student_id', selected.student_id);
+      formData.append('title', receiptTitle);
+      formData.append('file', receiptFile);
+
+      const r = await fetch(`${API}/receipts`, {
+        method: 'POST',
+        headers: authHeaders(), // no Content-Type for FormData
+        body: formData,
+      });
+      const data = await r.json();
+      if (data.success) {
+        setMsg('Receipt uploaded successfully!');
+        setReceiptTitle('');
+        setReceiptFile(null);
+      } else {
+        setMsg(data.message || 'Failed to upload receipt.');
+      }
+    } catch {
+      setMsg('Network error while uploading.');
+    }
+    setUploadingReceipt(false);
+    setTimeout(() => setMsg(''), 4000);
   };
 
   const deleteApp = async (id: number) => {
@@ -156,6 +191,24 @@ export default function ApplicantsTab({ S }: { S: any }) {
           </div>
           <button onClick={saveUpdate} disabled={saving} style={{ ...S.btnPrimary, marginTop: 16, opacity: saving ? 0.7 : 1 }}>
             {saving ? 'Saving...' : '💾 Save Changes'}
+          </button>
+        </div>
+
+        {/* Upload Admission Receipt */}
+        <div style={{ ...S.card, padding: 24 }}>
+          <h3 style={{ color: '#10b981', fontSize: 15, fontWeight: 700, marginBottom: 16 }}>🧾 Upload Admission Receipt</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 16, alignItems: 'end' }}>
+            <div>
+              <label style={{ color: S.textMuted, fontSize: 12, fontWeight: 500, display: 'block', marginBottom: 6 }}>Receipt Title / University Name</label>
+              <input type="text" style={{ ...S.input, width: '100%', boxSizing: 'border-box' }} placeholder="e.g. Harvard Admission Receipt" value={receiptTitle} onChange={e => setReceiptTitle(e.target.value)} />
+            </div>
+            <div>
+              <label style={{ color: S.textMuted, fontSize: 12, fontWeight: 500, display: 'block', marginBottom: 6 }}>Select PDF or Image</label>
+              <input type="file" style={{ ...S.input, width: '100%', boxSizing: 'border-box' }} accept=".pdf,image/*" onChange={e => setReceiptFile(e.target.files?.[0] || null)} />
+            </div>
+          </div>
+          <button onClick={handleUploadReceipt} disabled={uploadingReceipt || !receiptFile || !receiptTitle} style={{ ...S.btnPrimary, background: 'linear-gradient(135deg, #10b981, #059669)', marginTop: 16, opacity: (uploadingReceipt || !receiptFile || !receiptTitle) ? 0.6 : 1 }}>
+            {uploadingReceipt ? 'Uploading...' : '📤 Upload Receipt for Student'}
           </button>
         </div>
 

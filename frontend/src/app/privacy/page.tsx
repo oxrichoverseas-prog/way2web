@@ -147,7 +147,7 @@ export default function PrivacyPage() {
       content: `For privacy-related queries or to exercise your rights:`,
       list: [
         'Data Protection Officer: privacy@way2vidyalaya.com',
-        'Phone: +91 98765 43210',
+        'Phone: 9100040866',
         'Address: Way2Vidyalaya, Hyderabad, Telangana, India',
       ],
       extra: 'Last updated: March 2026'

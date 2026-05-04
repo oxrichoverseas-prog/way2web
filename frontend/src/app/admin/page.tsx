@@ -10,6 +10,8 @@ import { AdminUsersTab, ApplicationsTab, StudentsTab, DocumentsTab, PaymentsTab,
 import MessagesTab from './components/MessagesTab';
 import AgentsTab from './components/AgentsTab';
 import WhatsAppTab from './components/WhatsAppTab';
+import PredictorLeadsTab from './components/PredictorLeadsTab';
+import NotificationsTab from './components/NotificationsTab';
 
 const sidebarItems = [
   { id: 'dashboard', label: 'Dashboard', icon: '📊', perm: 'dashboard' },
@@ -22,8 +24,10 @@ const sidebarItems = [
   { id: 'payments', label: 'Payments', icon: '💳', perm: 'payments' },
   { id: 'crm', label: 'CRM Leads', icon: '🎯', perm: 'crm_leads' },
   { id: 'agents', label: 'Campus Advisors', icon: '🤝', perm: 'campus_advisors' },
+  { id: 'predictor', label: 'AI Predictor Leads', icon: '🔮', perm: 'predictor_leads' },
   { id: 'whatsapp', label: 'WhatsApp Alerts', icon: '📱', perm: 'whatsapp_alerts' },
   { id: 'messages', label: 'Messages', icon: '💬', perm: 'messages' },
+  { id: 'notifications', label: 'Push Notifications', icon: '🔔', perm: 'notifications' },
   { id: 'consultations', label: 'Consultations', icon: '📞', perm: 'consultations' },
   { id: 'coupons', label: 'Coupons', icon: '🏷️', perm: 'coupons' },
   { id: 'users', label: 'Admin Users', icon: '🔐', perm: 'admin_users' },
@@ -115,7 +119,7 @@ function SettingsTab({ S }: { S: any }) {
   const [msg, setMsg] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://way2vidyalaya.in/api';
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api';
   const getAdminToken = () => localStorage.getItem('admin_token');
   const adminHeaders = () => ({ 'Content-Type': 'application/json', Authorization: `Bearer ${getAdminToken()}` });
 
@@ -406,7 +410,7 @@ function SettingsTab({ S }: { S: any }) {
             </div>
             <div>
               <label style={{ color: S.textMuted, fontSize: 12, fontWeight: 500, display: 'block', marginBottom: 6 }}>📞 Phone Number</label>
-              <input style={inputStyle} placeholder="+91 98765 43210" value={settings.site_phone || ''}
+              <input style={inputStyle} placeholder="9100040866" value={settings.site_phone || ''}
                 onChange={e => setSettings(p => ({ ...p, site_phone: e.target.value }))} />
             </div>
             <div style={{ gridColumn: '1 / -1' }}>
@@ -736,8 +740,8 @@ export default function AdminPage() {
 
   const tabMap: Record<string, React.FC<{S: any}>> = {
     dashboard: DashboardTab, applicants: ApplicantsTab, universities: UniversitiesTab, courses: CoursesTab,
-    applications: ApplicationsTab, students: StudentsTab, documents: DocumentsTab,
-    payments: PaymentsTab, crm: CRMLeadsTab, agents: AgentsTab, whatsapp: WhatsAppTab, messages: MessagesTab, consultations: ConsultationsTab, coupons: CouponsTab, users: AdminUsersTab, settings: SettingsTab,
+    applications: ApplicationsTab, students: StudentsTab, documents: DocumentsTab, predictor: PredictorLeadsTab,
+    payments: PaymentsTab, crm: CRMLeadsTab, agents: AgentsTab, whatsapp: WhatsAppTab, messages: MessagesTab, notifications: NotificationsTab, consultations: ConsultationsTab, coupons: CouponsTab, users: AdminUsersTab, settings: SettingsTab,
   };
   const TabContent = tabMap[tab] || DashboardTab;
 
@@ -817,7 +821,7 @@ export default function AdminPage() {
             </div>
           </div>
         </header>
-        <main className="dashboard-content" style={S.main}><TabContent S={S} /></main>
+        <main className="dashboard-content" style={S.main}><TabContent S={S} setTab={setTab} /></main>
       </div>
     </div>
   );

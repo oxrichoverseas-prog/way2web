@@ -15,6 +15,7 @@ const PredictorLead = sequelize.define('predictor_leads', {
   tenth_percentage: { type: DataTypes.FLOAT },
   twelfth_percentage: { type: DataTypes.FLOAT },
   entrance_exam: { type: DataTypes.STRING }, // EAMCET, JEE, NEET, etc.
+  other_entrance_exam: { type: DataTypes.STRING },
   entrance_rank: { type: DataTypes.INTEGER },
   entrance_score: { type: DataTypes.FLOAT },
 

@@ -2,9 +2,48 @@
  * Notification Service
  * Centralized utility for creating notifications for agents, students, and admins.
  */
-const { Notification } = require('../models');
+const { Notification, Student, Agent } = require('../models');
+const { Op } = require('sequelize');
 
 const NotificationService = {
+  /**
+   * Broadcast a notification to multiple users
+   * @param {string} userType - 'student' | 'agent' | 'all'
+   * @param {string} title 
+   * @param {string} message 
+   * @param {string} type 
+   * @param {object} data 
+   */
+  async broadcast(userType, title, message, type = 'info', data = {}) {
+    try {
+      let users = [];
+      
+      if (userType === 'student' || userType === 'all') {
+        const students = await Student.findAll({ attributes: ['id'] });
+        users = [...users, ...students.map(s => ({ user_type: 'student', user_id: s.id, title, message, type, data }))];
+      }
+      
+      if (userType === 'agent' || userType === 'all') {
+        const agents = await Agent.findAll({ attributes: ['id'] });
+        users = [...users, ...agents.map(a => ({ user_type: 'agent', user_id: a.id, title, message, type, data }))];
+      }
+      
+      if (users.length === 0) return true;
+      
+      // Batch bulk create to avoid memory issues if there are thousands of users
+      const batchSize = 500;
+      for (let i = 0; i < users.length; i += batchSize) {
+        const batch = users.slice(i, i + batchSize);
+        await Notification.bulkCreate(batch);
+      }
+      
+      return true;
+    } catch (error) {
+      console.error('Notification broadcast error:', error.message);
+      return false;
+    }
+  },
+
   /**
    * Create a notification
    * @param {string} userType - 'student' | 'admin' | 'agent'

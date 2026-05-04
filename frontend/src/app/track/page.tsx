@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'https://way2vidyalaya.in/api';
+const API = process.env.NEXT_PUBLIC_API_URL || '/api';
 
 const statusSteps = [
   { key: 'pending_payment', label: 'Submitted', icon: '📝', desc: 'Application received' },

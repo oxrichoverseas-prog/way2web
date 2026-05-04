@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { adminApi } from '@/lib/adminApi';
 
-export default function DashboardTab({ S }: { S: any }) {
+export default function DashboardTab({ S, setTab }: { S: any, setTab: (t: string) => void }) {
   const [stats, setStats] = useState<any>({ students: 0, universities: 0, applications: 0, revenue: 0, leads: 0 });
   const [recentApps, setRecentApps] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -31,10 +31,10 @@ export default function DashboardTab({ S }: { S: any }) {
   const statusBadge: Record<string, string> = { draft: 'yellow', submitted: 'green', under_review: 'blue', approved: 'green', rejected: 'red' };
 
   const quickActions = [
-    { icon: '🏛️', label: 'Add University', desc: 'Create a new university listing' },
-    { icon: '📚', label: 'Add Course', desc: 'Add a new course to a university' },
-    { icon: '🎯', label: 'New Lead', desc: 'Create a new CRM lead entry' },
-    { icon: '👤', label: 'Add Student', desc: 'Register a new student account' },
+    { icon: '🏛️', label: 'Add University', desc: 'Create a new university listing', tab: 'universities' },
+    { icon: '📚', label: 'Add Course', desc: 'Add a new course to a university', tab: 'courses' },
+    { icon: '🎯', label: 'New Lead', desc: 'Create a new CRM lead entry', tab: 'crm' },
+    { icon: '👤', label: 'Add Student', desc: 'Register a new student account', tab: 'students' },
   ];
 
   if (loading) return (
@@ -59,14 +59,21 @@ export default function DashboardTab({ S }: { S: any }) {
 
       {/* Stat Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 16 }}>
-        {statCards.map(s => (
-          <div key={s.label} style={{ ...S.card, padding: 22, position: 'relative', overflow: 'hidden', cursor: 'pointer', transition: 'all 0.3s' }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = `0 12px 32px ${s.glow}`; e.currentTarget.style.borderColor = `${s.accentColor}33`; }}
-            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = ''; e.currentTarget.style.borderColor = ''; }}>
-            <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3, background: s.gradient }} />
-            <div style={{ position: 'absolute', top: -24, right: -24, width: 90, height: 90, borderRadius: '50%', background: s.gradient, opacity: 0.08, filter: 'blur(4px)' }} />
+        {statCards.map((s, i) => (
+          <div key={i} 
+            onClick={() => {
+              if (s.label === 'Total Students') setTab('students');
+              else if (s.label === 'Universities') setTab('universities');
+              else if (s.label === 'Applications') setTab('applications');
+              else if (s.label === 'Revenue') setTab('payments');
+              else if (s.label === 'Active Leads') setTab('crm');
+            }}
+            style={{ ...S.card, padding: 22, position: 'relative', overflow: 'hidden', cursor: 'pointer', transition: 'all 0.3s' }}
+            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 12px 24px rgba(0,0,0,0.08)'; }}
+            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}>
+            <div style={{ position: 'absolute', top: -20, right: -20, width: 80, height: 80, borderRadius: '50%', background: s.color, opacity: 0.05 }} />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-              <span style={{ fontSize: 26 }}>{s.icon}</span>
+              <div style={{ width: 44, height: 44, borderRadius: 12, background: `${s.color}15`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22 }}>{s.icon}</div>
               <span style={{ fontSize: 11, fontWeight: 700, color: s.trendUp ? '#059669' : '#e11d48', background: s.trendUp ? 'rgba(5,150,105,0.08)' : 'rgba(225,29,72,0.08)', padding: '3px 8px', borderRadius: 6 }}>
                 {s.trendUp ? '↑' : '↓'} {s.trend}
               </span>
@@ -86,7 +93,7 @@ export default function DashboardTab({ S }: { S: any }) {
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {recentApps.length > 0 ? recentApps.slice(0, 6).map((a: any, i: number) => (
-              <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 14px', borderRadius: 12, background: S.bgHover, border: `1px solid ${S.borderSubtle}`, transition: 'all 0.2s', cursor: 'pointer' }}
+              <div key={i} onClick={() => setTab('applications')} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 14px', borderRadius: 12, background: S.bgHover, border: `1px solid ${S.borderSubtle}`, transition: 'all 0.2s', cursor: 'pointer' }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(29,93,155,0.15)'; e.currentTarget.style.background = S.bgHoverActive; }}
                 onMouseLeave={e => { e.currentTarget.style.borderColor = S.borderSubtle; e.currentTarget.style.background = S.bgHover; }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -109,7 +116,9 @@ export default function DashboardTab({ S }: { S: any }) {
           <h3 style={{ color: S.textPrimary, fontSize: 15, fontWeight: 700, marginBottom: 20 }}>⚡ Quick Actions</h3>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             {quickActions.map(a => (
-              <div key={a.label} style={{ padding: 16, borderRadius: 12, border: `1px solid ${S.borderSubtle}`, background: S.bgHover, cursor: 'pointer', transition: 'all 0.2s' }}
+              <div key={a.label} 
+                onClick={() => setTab(a.tab)}
+                style={{ padding: 16, borderRadius: 12, border: `1px solid ${S.borderSubtle}`, background: S.bgHover, cursor: 'pointer', transition: 'all 0.2s' }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(29,93,155,0.2)'; e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(29,93,155,0.06)'; }}
                 onMouseLeave={e => { e.currentTarget.style.borderColor = S.borderSubtle; e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}>
                 <span style={{ fontSize: 24, display: 'block', marginBottom: 8 }}>{a.icon}</span>

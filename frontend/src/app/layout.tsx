@@ -7,7 +7,7 @@ import { CurrencyProvider } from "@/lib/useCurrency";
 const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700", "800"] });
 
 export const metadata: Metadata = {
-  title: "Way2Vidyalaya – Global University Application Platform",
+  title: "Way2Vidyalaya – University Application Platform",
   description: "Apply to multiple universities worldwide with a single application. Explore top universities, courses, and scholarships across the globe.",
   keywords: "university application, study abroad, global education, student portal, college admission",
   viewport: "width=device-width, initial-scale=1, maximum-scale=5",

@@ -5,7 +5,7 @@ import { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 function RegisterForm() {
-  const [form, setForm] = useState({ first_name: '', last_name: '', email: '', password: '', phone: '' });
+  const [form, setForm] = useState({ first_name: '', last_name: '', email: '', password: '', phone: '', interested_courses: '', city: '', state: '', country: '' });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const isDark = false;
@@ -17,10 +17,10 @@ function RegisterForm() {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://way2vidyalaya.in/api'}/auth/register`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || '/api'}/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, referred_by_agent_id: searchParams.get('ref') }),
       });
       const data = await res.json();
       if (data.success) {
@@ -152,13 +152,46 @@ function RegisterForm() {
                 onBlur={(e) => { e.currentTarget.style.borderColor = inputBorder; e.currentTarget.style.boxShadow = 'none'; }} />
             </div>
 
+            {/* Interested Courses */}
+            <div style={{ marginBottom: 14 }}>
+              <label style={{ color: textSecondary, fontSize: 13, fontWeight: 600, display: 'block', marginBottom: 6 }}>Interested Courses</label>
+              <select value={form.interested_courses} onChange={(e) => updateForm('interested_courses', e.target.value)}
+                style={inputStyle} required
+                onFocus={(e) => { e.currentTarget.style.borderColor = '#1D5D9B'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(29,93,155,0.12)'; }}
+                onBlur={(e) => { e.currentTarget.style.borderColor = inputBorder; e.currentTarget.style.boxShadow = 'none'; }}>
+                <option value="" disabled>Select interested courses</option>
+                <option value="BE/Btech">BE/Btech</option>
+                <option value="BBa/MBA">BBa/MBA</option>
+                <option value="Bipc related courses">Bipc related courses</option>
+              </select>
+            </div>
+
             {/* Phone */}
             <div style={{ marginBottom: 14 }}>
               <label style={{ color: textSecondary, fontSize: 13, fontWeight: 600, display: 'block', marginBottom: 6 }}>Phone</label>
               <input type="tel" value={form.phone} onChange={(e) => updateForm('phone', e.target.value)}
-                placeholder="+91 98765 43210" style={inputStyle}
+                placeholder="9100040866" style={inputStyle}
                 onFocus={(e) => { e.currentTarget.style.borderColor = '#1D5D9B'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(29,93,155,0.12)'; }}
                 onBlur={(e) => { e.currentTarget.style.borderColor = inputBorder; e.currentTarget.style.boxShadow = 'none'; }} />
+            </div>
+
+            {/* Address - City, State, Country */}
+            <div style={{ marginBottom: 14 }}>
+              <label style={{ color: textSecondary, fontSize: 13, fontWeight: 600, display: 'block', marginBottom: 6 }}>Full Address</label>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
+                <input type="text" value={form.city} onChange={(e) => updateForm('city', e.target.value)}
+                  placeholder="City" style={inputStyle}
+                  onFocus={(e) => { e.currentTarget.style.borderColor = '#1D5D9B'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(29,93,155,0.12)'; }}
+                  onBlur={(e) => { e.currentTarget.style.borderColor = inputBorder; e.currentTarget.style.boxShadow = 'none'; }} />
+                <input type="text" value={form.state} onChange={(e) => updateForm('state', e.target.value)}
+                  placeholder="State" style={inputStyle}
+                  onFocus={(e) => { e.currentTarget.style.borderColor = '#1D5D9B'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(29,93,155,0.12)'; }}
+                  onBlur={(e) => { e.currentTarget.style.borderColor = inputBorder; e.currentTarget.style.boxShadow = 'none'; }} />
+                <input type="text" value={form.country} onChange={(e) => updateForm('country', e.target.value)}
+                  placeholder="Country" style={inputStyle}
+                  onFocus={(e) => { e.currentTarget.style.borderColor = '#1D5D9B'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(29,93,155,0.12)'; }}
+                  onBlur={(e) => { e.currentTarget.style.borderColor = inputBorder; e.currentTarget.style.boxShadow = 'none'; }} />
+              </div>
             </div>
 
             {/* Password */}

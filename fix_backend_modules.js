@@ -1,0 +1,28 @@
+const { Client } = require('ssh2');
+
+const conn = new Client();
+const cmds = `
+cd /www/wwwroot/way2vidyalaya.in/backend
+rm -rf node_modules package-lock.json
+export PATH=/www/server/nodejs/v22.19.0/bin:$PATH
+npm install
+pm2 restart w2v-backend
+`;
+
+conn.on('ready', () => {
+  conn.exec(cmds, (err, stream) => {
+    if (err) throw err;
+    stream.on('close', (code, signal) => {
+      conn.end();
+    }).on('data', (data) => {
+      process.stdout.write(data);
+    }).stderr.on('data', (data) => {
+      process.stderr.write(data);
+    });
+  });
+}).connect({
+  host: '193.203.162.239',
+  port: 22,
+  username: 'root',
+  password: 'Softurecs@123'
+});

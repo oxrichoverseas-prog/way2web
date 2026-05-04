@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://way2vidyalaya.in/api';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api';
 
 const getAgentToken = () => typeof window !== 'undefined' ? localStorage.getItem('agentToken') : null;
 const agentHeaders = () => ({ Authorization: `Bearer ${getAgentToken()}`, 'Content-Type': 'application/json' });
@@ -24,6 +24,11 @@ export default function AgentDashboard() {
   const [uniSearch, setUniSearch] = useState('');
   const [refStatusFilter, setRefStatusFilter] = useState('');
   const [refDetailModal, setRefDetailModal] = useState<any>(null);
+  const [siteSettings, setSiteSettings] = useState<any>({});
+  const [inviteModal, setInviteModal] = useState(false);
+  const [agentEditForm, setAgentEditForm] = useState({ full_name: '', city: '', bank_name: '', bank_account_number: '', bank_ifsc: '', bank_full_name: '' });
+  const [updatingProfile, setUpdatingProfile] = useState(false);
+  const [profileMsg, setProfileMsg] = useState('');
 
   // Referral form
   const [refForm, setRefForm] = useState({
@@ -41,7 +46,12 @@ export default function AgentDashboard() {
 
   // Withdraw form
   const [withdrawAmount, setWithdrawAmount] = useState('');
+  const [withdrawMethod, setWithdrawMethod] = useState('UPI');
   const [bankDetails, setBankDetails] = useState('');
+  const [bankName, setBankName] = useState('');
+  const [bankAccountNo, setBankAccountNo] = useState('');
+  const [bankIfsc, setBankIfsc] = useState('');
+  const [bankFullName, setBankFullName] = useState('');
   const [withdrawMsg, setWithdrawMsg] = useState('');
   const [withdrawing, setWithdrawing] = useState(false);
 
@@ -56,6 +66,14 @@ export default function AgentDashboard() {
       if (data.success) {
         setAgent(data.data.agent);
         setStats(data.data.stats);
+        setAgentEditForm({
+          full_name: data.data.agent.full_name || '',
+          city: data.data.agent.city || '',
+          bank_name: data.data.agent.bank_name || '',
+          bank_account_number: data.data.agent.bank_account_number || '',
+          bank_ifsc: data.data.agent.bank_ifsc || '',
+          bank_full_name: data.data.agent.bank_full_name || ''
+        });
         setProfileForm({ full_name: data.data.agent.full_name, email: data.data.agent.email, city: data.data.agent.city || '' });
       } else if (res.status === 401) {
         router.push('/agent/login');
@@ -136,8 +154,18 @@ export default function AgentDashboard() {
 
   // Fetch notification count on load
   useEffect(() => {
-    if (!loading && agent) fetchNotifications();
-  }, [loading]);
+    if (!loading && agent) {
+      fetchNotifications();
+      // Fetch public settings for logo
+      (async () => {
+        try {
+          const res = await fetch(`${API_URL}/settings/public`);
+          const data = await res.json();
+          if (data.success) setSiteSettings(data.data);
+        } catch {}
+      })();
+    }
+  }, [loading, agent]);
 
   const handleRefSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -174,20 +202,56 @@ export default function AgentDashboard() {
     setSubmitting(false);
   };
 
+  const handleUpdateProfile = async () => {
+    setUpdatingProfile(true); setProfileMsg('');
+    try {
+      const res = await fetch(`${API_URL}/agent/profile`, {
+        method: 'PUT', headers: agentHeaders(), body: JSON.stringify(agentEditForm),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setProfileMsg('✅ Profile updated successfully!');
+        fetchProfile();
+      } else setProfileMsg(`❌ ${data.message}`);
+    } catch { setProfileMsg('❌ Network error.'); }
+    setUpdatingProfile(false);
+    setTimeout(() => setProfileMsg(''), 5000);
+  };
+
   const handleWithdraw = async () => {
     setWithdrawMsg('');
     if (!withdrawAmount || parseFloat(withdrawAmount) < 1000) { setWithdrawMsg('❌ Minimum withdrawal amount is ₹1,000.'); return; }
-    if (!bankDetails.trim()) { setWithdrawMsg('❌ Please enter your bank/UPI details.'); return; }
+    
+    let finalDetails = bankDetails;
+    if (withdrawMethod === 'Bank Account') {
+      const bName = bankName || agent?.bank_name;
+      const bAcc = bankAccountNo || agent?.bank_account_number;
+      const bIfsc = bankIfsc || agent?.bank_ifsc;
+      const bFull = bankFullName || agent?.bank_full_name;
+
+      if (!bName || !bAcc || !bIfsc || !bFull) {
+        setWithdrawMsg('❌ Please fill all bank account details in profile or below.'); return;
+      }
+      finalDetails = `Bank: ${bName}, A/C: ${bAcc}, IFSC: ${bIfsc}, Name: ${bFull}`;
+    } else {
+      if (!bankDetails.trim()) { setWithdrawMsg('❌ Please enter your UPI ID.'); return; }
+      finalDetails = `UPI: ${bankDetails}`;
+    }
+
     const balance = parseFloat(String(wallet.summary?.withdrawable || agent?.wallet_balance || 0));
     if (parseFloat(withdrawAmount) > balance) { setWithdrawMsg('❌ Insufficient balance. Your withdrawable amount is ₹' + balance.toLocaleString()); return; }
     setWithdrawing(true);
     try {
       const res = await fetch(`${API_URL}/agent/wallet/withdraw`, {
         method: 'POST', headers: agentHeaders(),
-        body: JSON.stringify({ amount: parseFloat(withdrawAmount), bank_details: bankDetails })
+        body: JSON.stringify({ amount: parseFloat(withdrawAmount), bank_details: finalDetails })
       });
       const data = await res.json();
-      if (data.success) { setWithdrawMsg('✅ Withdrawal requested! Admin will process within 3-7 business days.'); setWithdrawAmount(''); setBankDetails(''); fetchWallet(); fetchProfile(); }
+      if (data.success) { 
+        setWithdrawMsg('✅ Withdrawal requested! Admin will process within 3-7 business days.'); 
+        setWithdrawAmount(''); setBankDetails(''); setBankName(''); setBankAccountNo(''); setBankIfsc(''); setBankFullName('');
+        fetchWallet(); fetchProfile(); 
+      }
       else setWithdrawMsg(`❌ ${data.message}`);
     } catch { setWithdrawMsg('❌ Network error. Please try again.'); }
     setWithdrawing(false);
@@ -243,7 +307,11 @@ export default function AgentDashboard() {
       {/* Mobile header */}
       <div className="lg:hidden" style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, background: '#ffffff', borderBottom: '1px solid #e2e8f0', padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
         <button onClick={() => setSidebarOpen(!sidebarOpen)} style={{ background: 'none', border: 'none', color: '#334155', fontSize: 24, cursor: 'pointer' }}>☰</button>
-        <span style={{ color: '#1e293b', fontWeight: 800, fontSize: 15 }}>Campus Advisor</span>
+        {siteSettings.site_logo ? (
+          <img src={`${API_URL.replace('/api', '')}${siteSettings.site_logo}`} alt="Logo" style={{ height: 32, width: 'auto', objectFit: 'contain' }} />
+        ) : (
+          <span style={{ color: '#1e293b', fontWeight: 800, fontSize: 15 }}>Campus Advisor</span>
+        )}
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <button onClick={() => { setTab('notifications'); fetchNotifications(); setSidebarOpen(false); }} style={{ background: 'none', border: 'none', color: '#334155', fontSize: 18, cursor: 'pointer', position: 'relative' }}>
             🔔
@@ -261,24 +329,16 @@ export default function AgentDashboard() {
         width: 260, minHeight: '100vh', background: '#ffffff', borderRight: '1px solid #e2e8f0',
         padding: '24px 16px', display: 'flex', flexDirection: 'column', position: 'fixed', top: 0, left: sidebarOpen ? 0 : -260, zIndex: 60,
         transition: 'left 0.3s ease', boxShadow: '2px 0 8px rgba(0,0,0,0.04)',
-      }} className="lg:!left-0 lg:!relative">
-        {/* Agent info */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 28, paddingBottom: 20, borderBottom: '1px solid #e2e8f0' }}>
-          <div style={{ width: 44, height: 44, borderRadius: 12, background: 'linear-gradient(135deg, #6366f1, #818cf8)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, color: '#ffffff', fontWeight: 800 }}>
-            {agent?.full_name?.charAt(0)?.toUpperCase() || '?'}
-          </div>
-          <div style={{ minWidth: 0 }}>
-            <div style={{ color: '#1e293b', fontWeight: 700, fontSize: 14, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{agent?.full_name}</div>
-            <div style={{ color: '#64748b', fontSize: 11, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{agent?.email}</div>
-          </div>
-        </div>
-
-        {/* Status Badge */}
-        <div style={{ marginBottom: 20, padding: '8px 12px', borderRadius: 10, background: agent?.status === 'APPROVED' ? '#f0fdf4' : '#fef2f2', border: `1px solid ${agent?.status === 'APPROVED' ? '#bbf7d0' : '#fecaca'}`, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span style={{ width: 8, height: 8, borderRadius: '50%', background: agent?.status === 'APPROVED' ? '#22c55e' : '#ef4444' }} />
-          <span style={{ fontSize: 12, fontWeight: 700, color: agent?.status === 'APPROVED' ? '#15803d' : '#dc2626' }}>
-            Account {agent?.status === 'APPROVED' ? 'Active' : agent?.status}
-          </span>
+      }} className="lg:!left-0">
+        {/* Logo */}
+        <div style={{ padding: '0 0 24px 0', display: 'flex', justifyContent: 'center' }}>
+          <Link href="/">
+            {siteSettings.site_logo ? (
+              <img src={`${API_URL.replace('/api', '')}${siteSettings.site_logo}`} alt="Logo" style={{ height: 50, width: 'auto', objectFit: 'contain' }} />
+            ) : (
+              <span style={{ fontSize: 20, fontWeight: 800, color: '#6366f1' }}>Way2Vidyalaya</span>
+            )}
+          </Link>
         </div>
 
         {/* Nav */}
@@ -296,6 +356,30 @@ export default function AgentDashboard() {
         ))}
 
         <div style={{ marginTop: 'auto', paddingTop: 16 }}>
+          {/* Status Badge */}
+          <div style={{ marginBottom: 16, padding: '8px 12px', borderRadius: 10, background: agent?.status === 'APPROVED' ? '#f0fdf4' : '#fef2f2', border: `1px solid ${agent?.status === 'APPROVED' ? '#bbf7d0' : '#fecaca'}`, display: 'flex', flexDirection: 'column', gap: 4 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span style={{ width: 8, height: 8, borderRadius: '50%', background: agent?.status === 'APPROVED' ? '#22c55e' : '#ef4444' }} />
+              <span style={{ fontSize: 12, fontWeight: 700, color: agent?.status === 'APPROVED' ? '#15803d' : '#dc2626' }}>
+                Account {agent?.status === 'APPROVED' ? 'Active' : agent?.status}
+              </span>
+            </div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: '#6366f1', marginTop: 4 }}>
+              🌟 Level {agent?.level || 1} Advisor
+            </div>
+          </div>
+
+          {/* Agent info */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16, padding: '10px 12px', background: '#f8fafc', borderRadius: 10, border: '1px solid #e2e8f0' }}>
+            <div style={{ width: 36, height: 36, borderRadius: 10, background: 'linear-gradient(135deg, #6366f1, #818cf8)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15, color: '#ffffff', fontWeight: 800 }}>
+              {agent?.full_name?.charAt(0)?.toUpperCase() || '?'}
+            </div>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ color: '#1e293b', fontWeight: 700, fontSize: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{agent?.full_name}</div>
+              <div style={{ color: '#64748b', fontSize: 10, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{agent?.email}</div>
+            </div>
+          </div>
+
           <div style={{ padding: '12px 14px', borderRadius: 10, background: '#f8fafc', border: '1px solid #e2e8f0', marginBottom: 12 }}>
             <div style={{ color: '#64748b', fontSize: 11, fontWeight: 600 }}>Wallet Balance</div>
             <div style={{ color: '#1e293b', fontSize: 20, fontWeight: 800 }}>₹{Number(agent?.wallet_balance || 0).toLocaleString()}</div>
@@ -355,6 +439,14 @@ export default function AgentDashboard() {
                 <div style={{ width: 56, height: 56, borderRadius: 14, background: '#eef2ff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, margin: '0 auto 12px' }}>➕</div>
                 <div style={{ color: '#1e293b', fontWeight: 700, fontSize: 15 }}>Add New Student</div>
                 <div style={{ color: '#64748b', fontSize: 13, marginTop: 6 }}>Submit a student application</div>
+              </button>
+              <button onClick={() => setInviteModal(true)} style={{ ...S.card, border: '2px solid #fff7ed', cursor: 'pointer', textAlign: 'center' as const, transition: 'all 0.2s', padding: 28 }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor = '#f97316'; e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 12px 30px rgba(249,115,22,0.12)'; }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = '#fff7ed'; e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 1px 3px rgba(0,0,0,0.08)'; }}
+              >
+                <div style={{ width: 56, height: 56, borderRadius: 14, background: '#fff7ed', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, margin: '0 auto 12px' }}>🔗</div>
+                <div style={{ color: '#1e293b', fontWeight: 700, fontSize: 15 }}>Invite Student</div>
+                <div style={{ color: '#64748b', fontSize: 13, marginTop: 6 }}>QR Code & Referral Link</div>
               </button>
               <button onClick={() => setTab('universities')} style={{ ...S.card, border: '2px solid #f0fdf4', cursor: 'pointer', textAlign: 'center' as const, transition: 'all 0.2s', padding: 28 }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = '#10b981'; e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 12px 30px rgba(16,185,129,0.12)'; }}
@@ -434,7 +526,7 @@ export default function AgentDashboard() {
                         </td>
                         <td style={{ padding: '14px 16px' }}>
                           <span style={{ background: '#f0fdf4', color: '#15803d', padding: '5px 14px', borderRadius: 20, fontSize: 13, fontWeight: 700, border: '1px solid #bbf7d0' }}>
-                            ₹{Number(u.commission_amount || 0).toLocaleString()}
+                            ₹{Number(u[`commission_level_${agent?.level || 1}`] || u.commission_amount || 0).toLocaleString()}
                           </span>
                         </td>
                         <td style={{ padding: '14px 16px', color: '#64748b', fontSize: 13 }}>{u.courses?.length || 0}</td>
@@ -549,7 +641,10 @@ export default function AgentDashboard() {
                     <label style={S.label}>University *</label>
                     <select value={refForm.university_1} onChange={e => setRefForm(p => ({ ...p, university_1: e.target.value }))} required style={S.input}>
                       <option value="">-- Select University --</option>
-                      {universities.map((u: any) => <option key={u.id} value={u.name}>{u.name} {u.commission_amount ? `(₹${Number(u.commission_amount).toLocaleString()} commission)` : ''}</option>)}
+                      {universities.map((u: any) => {
+                        const comm = Number(u[`commission_level_${agent?.level || 1}`] || u.commission_amount || 0);
+                        return <option key={u.id} value={u.name}>{u.name} {comm > 0 ? `(₹${comm.toLocaleString()} commission)` : ''}</option>
+                      })}
                     </select>
                   </div>
                   {[
@@ -752,27 +847,60 @@ export default function AgentDashboard() {
             </div>
 
             {/* Withdraw section */}
-            <div style={{ ...S.card, marginBottom: 24 }}>
-              <h3 style={S.sectionTitle}>🏦 Request Withdrawal</h3>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16, marginBottom: 16 }}>
+            <div style={{ ...S.card, marginBottom: 24, padding: 24 }}>
+              <h3 style={{ ...S.sectionTitle, marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
+                <span style={{ fontSize: 24 }}>🏦</span> Request Withdrawal
+              </h3>
+              
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 20, marginBottom: 20 }}>
                 <div>
-                  <label style={S.label}>Amount (₹) — Min ₹1,000</label>
-                  <input type="number" min="1000" value={withdrawAmount} onChange={e => setWithdrawAmount(e.target.value)} placeholder="Enter amount" style={S.input}
-                    onFocus={e => { e.currentTarget.style.borderColor = '#6366f1'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(99,102,241,0.1)'; }}
-                    onBlur={e => { e.currentTarget.style.borderColor = '#cbd5e1'; e.currentTarget.style.boxShadow = 'none'; }}
-                  />
+                  <label style={{ ...S.label, marginBottom: 8, display: 'block' }}>Amount to Withdraw (₹)</label>
+                  <input type="number" min="1000" value={withdrawAmount} onChange={e => setWithdrawAmount(e.target.value)} placeholder="Min ₹1,000" style={S.input} />
                 </div>
                 <div>
-                  <label style={S.label}>Bank Details (UPI ID / Account)</label>
-                  <input value={bankDetails} onChange={e => setBankDetails(e.target.value)} placeholder="e.g. yourname@upi or Bank A/C" style={S.input}
-                    onFocus={e => { e.currentTarget.style.borderColor = '#6366f1'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(99,102,241,0.1)'; }}
-                    onBlur={e => { e.currentTarget.style.borderColor = '#cbd5e1'; e.currentTarget.style.boxShadow = 'none'; }}
-                  />
+                  <label style={{ ...S.label, marginBottom: 8, display: 'block' }}>Payment Method</label>
+                  <select value={withdrawMethod} onChange={e => setWithdrawMethod(e.target.value)} style={{ ...S.input, cursor: 'pointer' }}>
+                    <option value="UPI">UPI ID</option>
+                    <option value="Bank Account">Bank Account Details</option>
+                  </select>
                 </div>
               </div>
+
+              <div style={{ background: 'rgba(99,102,241,0.03)', padding: 20, borderRadius: 16, border: '1px solid rgba(99,102,241,0.08)', marginBottom: 20 }}>
+                {withdrawMethod === 'UPI' ? (
+                  <div>
+                    <label style={{ ...S.label, marginBottom: 8, display: 'block' }}>Your UPI ID</label>
+                    <input value={bankDetails} onChange={e => setBankDetails(e.target.value)} placeholder="e.g. name@upi" style={S.input} />
+                  </div>
+                ) : (
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16 }}>
+                    <div>
+                      <label style={{ ...S.label, marginBottom: 6, display: 'block' }}>Bank Name</label>
+                      <input value={bankName} onChange={e => setBankName(e.target.value)} placeholder="e.g. HDFC Bank" style={S.input} />
+                    </div>
+                    <div>
+                      <label style={{ ...S.label, marginBottom: 6, display: 'block' }}>Account Number</label>
+                      <input value={bankAccountNo} onChange={e => setBankAccountNo(e.target.value)} placeholder="Enter A/C Number" style={S.input} />
+                    </div>
+                    <div>
+                      <label style={{ ...S.label, marginBottom: 6, display: 'block' }}>IFSC Code</label>
+                      <input value={bankIfsc} onChange={e => setBankIfsc(e.target.value)} placeholder="e.g. HDFC0001234" style={S.input} />
+                    </div>
+                    <div>
+                      <label style={{ ...S.label, marginBottom: 6, display: 'block' }}>Full Name (As per Bank)</label>
+                      <input value={bankFullName} onChange={e => setBankFullName(e.target.value)} placeholder="Account Holder Name" style={S.input} />
+                    </div>
+                  </div>
+                )}
+              </div>
+
               <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-                <button onClick={handleWithdraw} disabled={withdrawing} style={{ ...S.btn, opacity: withdrawing ? 0.6 : 1, cursor: withdrawing ? 'not-allowed' : 'pointer' }}>
-                  {withdrawing ? '⏳ Processing...' : 'Submit Withdrawal Request'}
+                <button 
+                  style={{ ...S.btnPrimary, flex: 1, minWidth: 200, height: 48, fontSize: 15 }} 
+                  onClick={handleWithdraw}
+                  disabled={withdrawing}
+                >
+                  {withdrawing ? '⏳ Processing...' : '🚀 Submit Withdrawal Request'}
                 </button>
                 <span style={{ color: '#94a3b8', fontSize: 12 }}>⏱ Processing time: 3-7 business days</span>
               </div>
@@ -895,22 +1023,50 @@ export default function AgentDashboard() {
                   </div>
                   <div>
                     <div style={{ color: '#1e293b', fontSize: 20, fontWeight: 800 }}>{agent?.full_name}</div>
-                    <div style={{ color: '#64748b', fontSize: 13, marginTop: 2 }}>Campus Advisor</div>
+                    <div style={{ color: '#64748b', fontSize: 13, marginTop: 2 }}>Campus Advisor • Level {agent?.level}</div>
                   </div>
                 </div>
-                <div style={{ display: 'grid', gap: 14 }}>
-                  {[
-                    { l: '📧 Email', v: agent?.email },
-                    { l: '📱 Mobile', v: agent?.mobile_number },
-                    { l: '🏙️ City', v: agent?.city },
-                    { l: '📅 Member Since', v: agent?.createdAt ? new Date(agent.createdAt).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }) : 'N/A' },
-                    { l: '✅ Status', v: agent?.status, color: agent?.status === 'APPROVED' ? '#15803d' : '#dc2626' },
-                  ].map(item => (
-                    <div key={item.l} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid #f8fafc' }}>
-                      <span style={{ color: '#64748b', fontSize: 13, fontWeight: 600 }}>{item.l}</span>
-                      <span style={{ color: item.color || '#1e293b', fontSize: 14, fontWeight: 700 }}>{item.v || 'N/A'}</span>
+                
+                <div style={{ display: 'grid', gap: 16 }}>
+                  <div>
+                    <label style={S.label}>Full Name</label>
+                    <input style={S.input} value={agentEditForm.full_name} onChange={e => setAgentEditForm(p => ({ ...p, full_name: e.target.value }))} />
+                  </div>
+                  <div>
+                    <label style={S.label}>City / District</label>
+                    <input style={S.input} value={agentEditForm.city} onChange={e => setAgentEditForm(p => ({ ...p, city: e.target.value }))} />
+                  </div>
+                  <div>
+                    <label style={S.label}>Email (Read-only)</label>
+                    <input style={{ ...S.input, opacity: 0.6, cursor: 'not-allowed' }} value={agent?.email} disabled />
+                  </div>
+
+                  <div style={{ marginTop: 12, padding: 16, background: '#f8fafc', borderRadius: 12, border: '1px solid #e2e8f0' }}>
+                    <div style={{ fontSize: 14, fontWeight: 700, color: '#1D5D9B', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 6 }}><span>🏦</span> Banking Details</div>
+                    <div style={{ display: 'grid', gap: 12 }}>
+                      <div>
+                        <label style={{ ...S.label, fontSize: 11 }}>Bank Name</label>
+                        <input style={{ ...S.input, padding: '8px 12px' }} value={agentEditForm.bank_name} onChange={e => setAgentEditForm(p => ({ ...p, bank_name: e.target.value }))} placeholder="e.g. HDFC Bank" />
+                      </div>
+                      <div>
+                        <label style={{ ...S.label, fontSize: 11 }}>Account Number</label>
+                        <input style={{ ...S.input, padding: '8px 12px' }} value={agentEditForm.bank_account_number} onChange={e => setAgentEditForm(p => ({ ...p, bank_account_number: e.target.value }))} placeholder="Account No." />
+                      </div>
+                      <div>
+                        <label style={{ ...S.label, fontSize: 11 }}>IFSC Code</label>
+                        <input style={{ ...S.input, padding: '8px 12px' }} value={agentEditForm.bank_ifsc} onChange={e => setAgentEditForm(p => ({ ...p, bank_ifsc: e.target.value }))} placeholder="IFSC Code" />
+                      </div>
+                      <div>
+                        <label style={{ ...S.label, fontSize: 11 }}>Full Name (As in Bank)</label>
+                        <input style={{ ...S.input, padding: '8px 12px' }} value={agentEditForm.bank_full_name} onChange={e => setAgentEditForm(p => ({ ...p, bank_full_name: e.target.value }))} placeholder="Full Name" />
+                      </div>
                     </div>
-                  ))}
+                  </div>
+
+                  <button onClick={handleUpdateProfile} disabled={updatingProfile} style={{ ...S.btn, marginTop: 8 }}>
+                    {updatingProfile ? 'Saving...' : '💾 Save Profile Changes'}
+                  </button>
+                  {profileMsg && <div style={{ fontSize: 12, color: profileMsg.includes('✅') ? '#059669' : '#dc2626', textAlign: 'center' }}>{profileMsg}</div>}
                 </div>
               </div>
 
@@ -936,6 +1092,33 @@ export default function AgentDashboard() {
           </>
         )}
       </main>
+      {/* Invite Modal */}
+      {inviteModal && (
+        <div style={{ position: 'fixed', inset: 0, zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
+          <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(4px)' }} onClick={() => setInviteModal(false)} />
+          <div style={{ ...S.card, width: '100%', maxWidth: 440, position: 'relative', zIndex: 1001, textAlign: 'center', padding: 32 }}>
+            <button onClick={() => setInviteModal(false)} style={{ position: 'absolute', top: 16, right: 16, background: 'none', border: 'none', color: '#64748b', fontSize: 20, cursor: 'pointer' }}>×</button>
+            <div style={{ fontSize: 24, marginBottom: 16 }}>🔗</div>
+            <h2 style={{ color: '#1e293b', fontSize: 20, fontWeight: 800, marginBottom: 8 }}>Invite Students</h2>
+            <p style={{ color: '#64748b', fontSize: 14, marginBottom: 24 }}>Students who register via this QR code or link will be automatically linked to your account.</p>
+
+            <div style={{ background: '#fff', padding: 20, borderRadius: 16, border: '1px solid #e2e8f0', display: 'inline-block', marginBottom: 24 }}>
+              <img 
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent((typeof window !== 'undefined' ? window.location.origin : '') + '/register?ref=' + agent?.id)}`} 
+                alt="Referral QR Code" 
+                style={{ width: 180, height: 180 }}
+              />
+            </div>
+
+            <div style={{ position: 'relative', marginBottom: 12 }}>
+              <input readOnly value={(typeof window !== 'undefined' ? window.location.origin : '') + '/register?ref=' + agent?.id} 
+                style={{ ...S.input, paddingRight: 80, fontSize: 12, background: '#f8fafc' }} />
+              <button onClick={() => { navigator.clipboard.writeText((window.location.origin) + '/register?ref=' + agent?.id); alert('Link copied!'); }}
+                style={{ position: 'absolute', right: 8, top: 8, bottom: 8, background: '#6366f1', color: '#fff', border: 'none', borderRadius: 6, padding: '0 12px', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>Copy</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

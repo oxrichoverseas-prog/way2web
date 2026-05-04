@@ -1,27 +1,19 @@
 const { Client } = require('ssh2');
-const fs = require('fs');
 
-const config = {
-  host: '103.109.181.40',
-  port: 22,
-  username: 'root',
-  password: 'UgTQwNbLuIBJ6lF'
-};
+const VPS = { host: '193.203.162.239', port: 22, username: 'root', password: 'Softurecs@123' };
 
 const conn = new Client();
 conn.on('ready', () => {
   const cmds = [
-    'cat /www/server/panel/vhost/nginx/way2vidyalaya.in.conf',
-    'echo "---SEPARATOR---"',
-    'curl -s http://127.0.0.1:5000/api/universities | head -c 300'
-  ].join(' && ');
+    'cat /www/server/panel/vhost/nginx/way2vidyalaya.in.conf'
+  ].join('; ');
+
   conn.exec(cmds, (err, stream) => {
     if (err) throw err;
-    let out = '';
-    stream.on('close', () => {
-      fs.writeFileSync('nginx_and_api.txt', out);
-      console.log('Saved');
+    stream.on('close', (code) => {
       conn.end();
-    }).on('data', d => out += d).stderr.on('data', d => out += d);
+    }).on('data', (data) => {
+      process.stdout.write(data);
+    });
   });
-}).connect(config);
+}).connect(VPS);

@@ -4,7 +4,7 @@ import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'https://way2vidyalaya.in/api';
+const API = process.env.NEXT_PUBLIC_API_URL || '/api';
 
 export default function ComparePage() {
   const [allUniversities, setAllUniversities] = useState<any[]>([]);
@@ -18,7 +18,9 @@ export default function ComparePage() {
     fetch(`${API}/universities?limit=200`)
       .then(r => r.json())
       .then(res => {
-        if (res?.data?.universities) setAllUniversities(res.data.universities);
+        if (res?.data?.universities && Array.isArray(res.data.universities)) {
+          setAllUniversities(res.data.universities);
+        }
       })
       .catch(console.error)
       .finally(() => setLoading(false));
@@ -45,7 +47,7 @@ export default function ComparePage() {
 
   const filteredOptions = allUniversities.filter(u =>
     !selected.find(s => s.id === u.id) &&
-    (!searchTerm || u.name.toLowerCase().includes(searchTerm.toLowerCase()) || u.city?.toLowerCase().includes(searchTerm.toLowerCase()))
+    (!searchTerm || (u?.name?.toLowerCase() || '').includes(searchTerm.toLowerCase()) || (u?.city?.toLowerCase() || '').includes(searchTerm.toLowerCase()))
   ).slice(0, 20);
 
   const formatFee = (amount: number, currency: string = 'INR') => {
@@ -70,9 +72,9 @@ export default function ComparePage() {
             <div onClick={() => { if (selected.length < 3) setDropdownOpen(!dropdownOpen); }}
               style={{
                 display: 'flex', alignItems: 'center', gap: 10, padding: '14px 18px',
-                borderRadius: 12, border: '1px solid #e2e8f0', background: selected.length >= 3 ? '#f8fafc' : '#fff',
+                borderRadius: 12, border: dropdownOpen ? '1px solid #0d9488' : '1px solid #e2e8f0', background: selected.length >= 3 ? '#f8fafc' : '#fff',
                 cursor: selected.length >= 3 ? 'not-allowed' : 'pointer', transition: 'all 0.2s',
-                ...(dropdownOpen ? { borderColor: '#0d9488', boxShadow: '0 0 0 3px rgba(13,148,136,0.1)' } : {})
+                ...(dropdownOpen ? { boxShadow: '0 0 0 3px rgba(13,148,136,0.1)' } : {})
               }}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2"><path d="M12 5v14M5 12h14"/></svg>
               <input type="text" placeholder={selected.length >= 3 ? 'Maximum 3 universities selected' : '+ Add university to compare'}
@@ -267,13 +269,21 @@ export default function ComparePage() {
                       Highlights
                     </h4>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                      {(uni.highlights || []).map((h: string, i: number) => (
-                        <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 13, color: '#475569' }}>
+                      {Array.isArray(uni.highlights) && uni.highlights.length > 0 ? (
+                        uni.highlights.map((h: string, i: number) => (
+                          <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 13, color: '#475569' }}>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0d9488" strokeWidth="2.5" style={{ marginTop: 2, flexShrink: 0 }}><path d="M20 6L9 17l-5-5"/></svg>
+                            {h}
+                          </div>
+                        ))
+                      ) : typeof uni.highlights === 'string' && uni.highlights.trim() ? (
+                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 13, color: '#475569' }}>
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0d9488" strokeWidth="2.5" style={{ marginTop: 2, flexShrink: 0 }}><path d="M20 6L9 17l-5-5"/></svg>
-                          {h}
+                          {uni.highlights}
                         </div>
-                      ))}
-                      {(!uni.highlights || uni.highlights.length === 0) && <span style={{ fontSize: 13, color: '#94a3b8' }}>No highlights available</span>}
+                      ) : (
+                        <span style={{ fontSize: 13, color: '#94a3b8' }}>No highlights available</span>
+                      )}
                     </div>
                   </div>
 

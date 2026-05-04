@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://way2vidyalaya.in/api';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api';
 const getToken = () => typeof window !== 'undefined' ? localStorage.getItem('admin_token') : null;
 const authHeaders = () => ({ 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` });
 

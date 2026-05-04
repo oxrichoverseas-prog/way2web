@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://way2vidyalaya.in/api';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api';
 const getToken = () => typeof window !== 'undefined' ? localStorage.getItem('admin_token') : null;
 const authHeaders = () => ({ 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` });
 
@@ -18,7 +18,7 @@ export default function AgentsTab({ S }: { S: any }) {
   const [filterStatus, setFilterStatus] = useState('');
 
   // Create/Edit form
-  const [form, setForm] = useState({ full_name: '', mobile_number: '', email: '', password: '', city: '', experience: '', status: 'APPROVED' });
+  const [form, setForm] = useState({ full_name: '', mobile_number: '', email: '', password: '', city: '', experience: '', status: 'APPROVED', level: 1, bank_name: '', bank_account_number: '', bank_ifsc: '', bank_full_name: '' });
   const [saving, setSaving] = useState(false);
   const [editingId, setEditingId] = useState('');
 
@@ -84,7 +84,7 @@ export default function AgentsTab({ S }: { S: any }) {
       const data = await res.json();
       if (data.success) {
         showMsg('✅ Agent created successfully!');
-        setForm({ full_name: '', mobile_number: '', email: '', password: '', city: '', experience: '', status: 'APPROVED' });
+        setForm({ full_name: '', mobile_number: '', email: '', password: '', city: '', experience: '', status: 'APPROVED', level: 1, bank_name: '', bank_account_number: '', bank_ifsc: '', bank_full_name: '' });
         setView('list');
         fetchAgents();
       } else showMsg(`❌ ${data.message}`);
@@ -199,13 +199,13 @@ export default function AgentsTab({ S }: { S: any }) {
   const labelStyle: React.CSSProperties = { color: S.textMuted, fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 6 };
 
   const openEdit = (a: any) => {
-    setForm({ full_name: a.full_name, mobile_number: a.mobile_number, email: a.email, password: '', city: a.city, experience: a.experience || '', status: a.status });
+    setForm({ full_name: a.full_name, mobile_number: a.mobile_number, email: a.email, password: '', city: a.city, experience: a.experience || '', status: a.status, level: a.level || 1, bank_name: a.bank_name || '', bank_account_number: a.bank_account_number || '', bank_ifsc: a.bank_ifsc || '', bank_full_name: a.bank_full_name || '' });
     setEditingId(a.id);
     setView('edit');
   };
 
   const openCreate = () => {
-    setForm({ full_name: '', mobile_number: '', email: '', password: '', city: '', experience: '', status: 'APPROVED' });
+    setForm({ full_name: '', mobile_number: '', email: '', password: '', city: '', experience: '', status: 'APPROVED', level: 1, bank_name: '', bank_account_number: '', bank_ifsc: '', bank_full_name: '' });
     setEditingId('');
     setView('create');
   };
@@ -293,6 +293,35 @@ export default function AgentsTab({ S }: { S: any }) {
                 <option value="FROZEN">Frozen</option>
               </select>
             </div>
+            <div>
+              <label style={labelStyle}>Agent Level</label>
+              <select value={form.level} onChange={e => setForm(p => ({ ...p, level: parseInt(e.target.value) }))} style={{ ...inputStyle, appearance: 'auto' as any }}>
+                <option value={1}>Level 1</option>
+                <option value={2}>Level 2</option>
+                <option value={3}>Level 3</option>
+              </select>
+            </div>
+            <div style={{ gridColumn: '1 / -1', marginTop: 12, padding: '20px', background: 'rgba(29,93,155,0.03)', borderRadius: 16, border: `1px solid ${S.borderSubtle}` }}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: '#1D5D9B', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}><span>🏦</span> Banking Details (for commission payouts)</div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16 }}>
+                <div>
+                  <label style={labelStyle}>Bank Name</label>
+                  <input value={form.bank_name} onChange={e => setForm(p => ({ ...p, bank_name: e.target.value }))} placeholder="e.g. HDFC Bank" style={inputStyle} />
+                </div>
+                <div>
+                  <label style={labelStyle}>Account Number</label>
+                  <input value={form.bank_account_number} onChange={e => setForm(p => ({ ...p, bank_account_number: e.target.value }))} placeholder="Account No." style={inputStyle} />
+                </div>
+                <div>
+                  <label style={labelStyle}>IFSC Code</label>
+                  <input value={form.bank_ifsc} onChange={e => setForm(p => ({ ...p, bank_ifsc: e.target.value }))} placeholder="IFSC Code" style={inputStyle} />
+                </div>
+                <div>
+                  <label style={labelStyle}>Full Name (As in Bank)</label>
+                  <input value={form.bank_full_name} onChange={e => setForm(p => ({ ...p, bank_full_name: e.target.value }))} placeholder="Full Name" style={inputStyle} />
+                </div>
+              </div>
+            </div>
           </div>
 
           <div style={{ marginTop: 24, display: 'flex', gap: 12 }}>
@@ -323,7 +352,7 @@ export default function AgentsTab({ S }: { S: any }) {
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
                   <tr>
-                    {['Campus Advisor', 'Mobile', 'City', 'Status', 'Wallet', 'ID Proof', 'Joined', 'Students', 'Actions'].map(h => (
+                    {['Campus Advisor', 'Level', 'Mobile', 'City', 'Status', 'Wallet', 'ID Proof', 'Joined', 'Students', 'Actions'].map(h => (
                       <th key={h} style={S.th}>{h}</th>
                     ))}
                   </tr>
@@ -334,19 +363,34 @@ export default function AgentsTab({ S }: { S: any }) {
                       <td style={S.td}>
                         <div>
                           <div style={{ fontWeight: 600, color: S.textPrimary }}>{a.full_name}</div>
-                          <div style={{ fontSize: 11, color: S.textMuted }}>{a.email}</div>
                         </div>
+                      </td>
+                      <td style={S.td}>
+                        <span style={{ 
+                          padding: '4px 10px', borderRadius: 6, fontSize: 11, fontWeight: 700, 
+                          background: a.level === 1 ? 'rgba(59,130,246,0.1)' : a.level === 2 ? 'rgba(139,92,246,0.1)' : 'rgba(236,72,153,0.1)',
+                          color: a.level === 1 ? '#3b82f6' : a.level === 2 ? '#8b5cf6' : '#ec4899',
+                        }}>
+                          L{a.level || 1}
+                        </span>
                       </td>
                       <td style={S.td}>{a.mobile_number}</td>
                       <td style={S.td}>{a.city}</td>
                       <td style={S.td}><span style={statusBadge(a.status)}>{a.status}</span></td>
                       <td style={{ ...S.td, fontWeight: 700 }}>₹{Number(a.wallet_balance || 0).toLocaleString()}</td>
                       <td style={S.td}>
-                        {a.id_proof_url ? (
-                          <a href={`${API_URL.replace('/api', '')}${a.id_proof_url}`} target="_blank" rel="noreferrer" style={{ color: '#6366f1', fontSize: 12, fontWeight: 600, textDecoration: 'none' }}>
-                            📄 View
-                          </a>
-                        ) : <span style={{ color: S.textMuted, fontSize: 11 }}>N/A</span>}
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                          {a.id_proof_url ? (
+                            <a href={`${API_URL.replace('/api', '')}${a.id_proof_url}`} target="_blank" rel="noreferrer" style={{ color: '#6366f1', fontSize: 12, fontWeight: 600, textDecoration: 'none' }}>
+                              📄 ID Proof
+                            </a>
+                          ) : <span style={{ color: S.textMuted, fontSize: 11 }}>No ID</span>}
+                          {a.business_proof_url ? (
+                            <a href={`${API_URL.replace('/api', '')}${a.business_proof_url}`} target="_blank" rel="noreferrer" style={{ color: '#6366f1', fontSize: 12, fontWeight: 600, textDecoration: 'none' }}>
+                              🏢 Biz Proof
+                            </a>
+                          ) : <span style={{ color: S.textMuted, fontSize: 11 }}>No Biz</span>}
+                        </div>
                       </td>
                       <td style={{ ...S.td, fontSize: 12 }}>{new Date(a.createdAt).toLocaleDateString()}</td>
                       <td style={{ ...S.td, fontWeight: 700, textAlign: 'center' }}>{a.totalReferrals || 0}</td>
@@ -417,12 +461,20 @@ export default function AgentsTab({ S }: { S: any }) {
                   </div>
                 ))}
               </div>
-              {selectedDetail.agent.id_proof_url && (
-                <a href={`${API_URL.replace('/api', '')}${selectedDetail.agent.id_proof_url}`} target="_blank" rel="noreferrer"
-                  style={{ display: 'inline-block', marginTop: 12, padding: '8px 16px', borderRadius: 8, background: 'rgba(99,102,241,0.1)', color: '#a5b4fc', fontSize: 12, fontWeight: 600, textDecoration: 'none' }}>
-                  📄 View ID Proof
-                </a>
-              )}
+              <div style={{ display: 'flex', gap: 12, marginTop: 12 }}>
+                {selectedDetail.agent.id_proof_url && (
+                  <a href={`${API_URL.replace('/api', '')}${selectedDetail.agent.id_proof_url}`} target="_blank" rel="noreferrer"
+                    style={{ display: 'inline-block', padding: '8px 16px', borderRadius: 8, background: 'rgba(99,102,241,0.1)', color: '#a5b4fc', fontSize: 12, fontWeight: 600, textDecoration: 'none' }}>
+                    📄 View ID Proof
+                  </a>
+                )}
+                {selectedDetail.agent.business_proof_url && (
+                  <a href={`${API_URL.replace('/api', '')}${selectedDetail.agent.business_proof_url}`} target="_blank" rel="noreferrer"
+                    style={{ display: 'inline-block', padding: '8px 16px', borderRadius: 8, background: 'rgba(99,102,241,0.1)', color: '#a5b4fc', fontSize: 12, fontWeight: 600, textDecoration: 'none' }}>
+                    🏢 View Biz Proof
+                  </a>
+                )}
+              </div>
             </div>
 
             {/* Stats + Quick Actions */}

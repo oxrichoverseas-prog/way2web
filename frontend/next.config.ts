@@ -20,7 +20,7 @@ const nextConfig = {
     ]
   },
   env: {
-    NEXT_PUBLIC_API_URL: 'https://way2vidyalaya.in/api'
+    NEXT_PUBLIC_API_URL: '/api'
   }
 };
 

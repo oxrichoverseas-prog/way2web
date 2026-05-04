@@ -33,7 +33,15 @@ const Agent = sequelize.define('agents', {
     type: DataTypes.STRING(100),
     allowNull: true
   },
+  interested_courses: {
+    type: DataTypes.STRING(255),
+    allowNull: true
+  },
   id_proof_url: {
+    type: DataTypes.STRING(500),
+    allowNull: false
+  },
+  business_proof_url: {
     type: DataTypes.STRING(500),
     allowNull: false
   },
@@ -52,7 +60,39 @@ const Agent = sequelize.define('agents', {
   device_info: {
     type: DataTypes.TEXT,
     allowNull: true
+  },
+  reset_token: {
+    type: DataTypes.STRING(255),
+    allowNull: true
+  },
+  reset_token_expires: {
+    type: DataTypes.DATE,
+    allowNull: true
+  },
+  level: {
+    type: DataTypes.INTEGER,
+    defaultValue: 1 // Level 1, 2, 3
+  },
+  bank_name: {
+    type: DataTypes.STRING(255),
+    allowNull: true
+  },
+  bank_account_number: {
+    type: DataTypes.STRING(100),
+    allowNull: true
+  },
+  bank_ifsc: {
+    type: DataTypes.STRING(50),
+    allowNull: true
+  },
+  bank_full_name: {
+    type: DataTypes.STRING(255),
+    allowNull: true
   }
+}, {
+  indexes: [
+    { fields: ['status'] }
+  ]
 });
 
 module.exports = Agent;

@@ -2,8 +2,8 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
-import { useState, useMemo, useEffect, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useMemo, useEffect, Suspense, useState } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
 import { universityApi } from '@/lib/api';
 
 const sortOptions = [
@@ -15,17 +15,20 @@ const sortOptions = [
 ];
 
 function UniversitiesPageContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const [search, setSearch] = useState(searchParams.get('search') || '');
   const [country, setCountry] = useState(searchParams.get('country') || 'All');
   const [state, setState] = useState(searchParams.get('state') || 'All');
   const [course, setCourse] = useState(searchParams.get('course') || 'All');
+  const [fee, setFee] = useState(searchParams.get('fee') || 'All');
   const [type, setType] = useState(searchParams.get('type') || 'All');
   const [sortBy, setSortBy] = useState('ranking');
   const [showFilters, setShowFilters] = useState(false);
   const [countriesList, setCountriesList] = useState<string[]>([]);
   const [universities, setUniversities] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [cartItems, setCartItems] = useState<string[]>([]);
   const [statesList, setStatesList] = useState<string[]>([]);
   const [coursesList, setCoursesList] = useState<string[]>([]);
@@ -51,6 +54,11 @@ function UniversitiesPageContent() {
         if (state !== 'All') params.set('state', state);
         if (type !== 'All') params.set('type', type);
         if (course !== 'All') params.set('course', course);
+        if (fee && fee !== 'All' && fee !== 'Fees Range') {
+          const [min, max] = fee.split('-');
+          if (min) params.set('fee_min', min);
+          if (max) params.set('fee_max', max);
+        }
 
         const res = await universityApi.getAll(params.toString());
         if (res?.data?.universities) {
@@ -81,17 +89,25 @@ function UniversitiesPageContent() {
             } catch {}
           }
         }
-      } catch (err) {
+      } catch (err: any) {
         console.error('Failed to fetch universities:', err);
+        setError(err.message || 'Failed to connect to the server');
       } finally {
         setLoading(false);
       }
     };
     fetchUniversities();
-  }, [search, country, state, course, type, sortBy]);
+  }, [search, country, state, course, fee, type, sortBy]);
 
   const toggleCart = (id: string, e?: React.MouseEvent) => {
     if (e) { e.preventDefault(); e.stopPropagation(); }
+    const token = localStorage.getItem('token');
+    if (!token) {
+      if (window.confirm('Please Sign In or Sign Up to add universities to your application. Click OK to login.')) {
+        window.location.href = '/login';
+      }
+      return;
+    }
     setCartItems(prev => {
       const next = prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id];
       const cartData = universities.filter(u => next.includes(u.id)).map(u => ({
@@ -304,7 +320,14 @@ function UniversitiesPageContent() {
 
           {/* University Grid */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 20 }}>
-            {loading ? (
+            {error ? (
+              <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: 80 }}>
+                <div style={{ fontSize: 48, marginBottom: 16 }}>⚠️</div>
+                <h3 style={{ color: 'var(--text-primary)', fontSize: 20, fontWeight: 600, marginBottom: 8 }}>Error Loading Data</h3>
+                <p style={{ color: 'var(--text-muted)', fontSize: 14 }}>{error}</p>
+                <button onClick={() => window.location.reload()} style={{ marginTop: 20, padding: '10px 20px', borderRadius: 10, background: 'var(--primary)', color: 'white', border: 'none', cursor: 'pointer' }}>Retry</button>
+              </div>
+            ) : loading ? (
               Array.from({ length: 6 }).map((_, i) => (
                 <div key={i} className="glass-card" style={{ overflow: 'hidden', minHeight: 380 }}>
                   <div style={{ height: 140, background: 'var(--stat-bg)', animation: 'pulse 1.5s infinite' }} />
@@ -326,7 +349,8 @@ function UniversitiesPageContent() {
             ) : universities.map(uni => {
               const coursesArr = uni.courses || [];
               return (
-              <Link key={uni.id} href={`/universities/${uni.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+              <div key={uni.id} 
+                onClick={() => router.push(`/universities/${uni.slug}`)}>
               <div className="glass-card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', cursor: 'pointer', transition: 'all 0.3s' }}
                 onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 12px 40px rgba(99,102,241,0.15)'; }}
                 onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = ''; }}>
@@ -360,16 +384,8 @@ function UniversitiesPageContent() {
                   <h3 style={{ color: 'var(--text-primary)', fontWeight: 700, fontSize: 16, marginBottom: 4, transition: 'color 0.2s' }}>{uni.name}</h3>
                   <p style={{ color: 'var(--text-muted)', fontSize: 13, marginBottom: 12 }}>📍 {uni.city}, {uni.state || uni.country}</p>
 
-                  {/* Courses */}
-                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 16 }}>
-                    {coursesArr.slice(0, 3).map((c: any) => (
-                      <span key={c.id || c.name} style={{ padding: '3px 8px', borderRadius: 6, fontSize: 11, background: 'rgba(234,88,12,0.08)', color: '#ea580c', fontWeight: 600, border: '1px solid rgba(234,88,12,0.12)' }}>{c.name?.replace('B.Tech in ', '') || c}</span>
-                    ))}
-                    {coursesArr.length > 3 && <span style={{ padding: '3px 8px', borderRadius: 6, fontSize: 11, background: 'var(--bg-hover)', color: 'var(--text-faint)', fontWeight: 500 }}>+{coursesArr.length - 3}</span>}
-                  </div>
-
                   {/* Fee Info */}
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginBottom: 16, padding: 12, borderRadius: 10, background: 'var(--bg-card)' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginBottom: 8, padding: 12, borderRadius: 10, background: 'var(--bg-card)' }}>
                     <div style={{ textAlign: 'center' }}>
                       <div style={{ fontSize: 11, color: 'var(--text-faint)', marginBottom: 2 }}>App Fee</div>
                       <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--secondary)' }}>{uni.application_fee == 0 ? 'Free' : formatFee(uni.application_fee, uni.application_fee_currency)}</div>
@@ -384,8 +400,26 @@ function UniversitiesPageContent() {
                     </div>
                   </div>
 
+                  {/* Placement Packages */}
+                  {(uni.highest_package || uni.average_package || uni.lowest_package) && (
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginBottom: 16, padding: 12, borderRadius: 10, background: 'linear-gradient(135deg, rgba(139,92,246,0.04), rgba(99,102,241,0.04))', border: '1px solid rgba(139,92,246,0.08)' }}>
+                      <div style={{ textAlign: 'center' }}>
+                        <div style={{ fontSize: 10, color: '#8b5cf6', marginBottom: 2, fontWeight: 600, letterSpacing: 0.3 }}>Highest Pkg</div>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: '#7c3aed' }}>{uni.highest_package || 'N/A'}</div>
+                      </div>
+                      <div style={{ textAlign: 'center', borderLeft: '1px solid rgba(139,92,246,0.12)', borderRight: '1px solid rgba(139,92,246,0.12)' }}>
+                        <div style={{ fontSize: 10, color: '#8b5cf6', marginBottom: 2, fontWeight: 600, letterSpacing: 0.3 }}>Avg Pkg</div>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: '#7c3aed' }}>{uni.average_package || 'N/A'}</div>
+                      </div>
+                      <div style={{ textAlign: 'center' }}>
+                        <div style={{ fontSize: 10, color: '#8b5cf6', marginBottom: 2, fontWeight: 600, letterSpacing: 0.3 }}>Lowest Pkg</div>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: '#7c3aed' }}>{uni.lowest_package || 'N/A'}</div>
+                      </div>
+                    </div>
+                  )}
+
                   {/* Actions */}
-                  <div style={{ display: 'flex', gap: 8, marginTop: 'auto' }}>
+                  <div style={{ display: 'flex', gap: 8, marginTop: 'auto', marginBottom: 8 }}>
                     <span style={{ flex: 1, textAlign: 'center', padding: '10px', borderRadius: 10, border: '1px solid var(--border-subtle)', color: 'var(--text-muted)', textDecoration: 'none', fontSize: 13, fontWeight: 600, transition: 'all 0.2s', display: 'block' }}>
                       View Details
                     </span>
@@ -398,9 +432,16 @@ function UniversitiesPageContent() {
                       )}
                     </button>
                   </div>
+                  <a href={`https://wa.me/919999999999?text=${encodeURIComponent(`I want to apply to ${uni.name} directly.`)}`}
+                    target="_blank" rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    style={{ width: '100%', padding: '10px', borderRadius: 10, textDecoration: 'none', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: '#25D366', color: 'white', transition: 'all 0.2s' }}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                    Direct Apply
+                  </a>
                 </div>
               </div>
-              </Link>
+              </div>
               );
             })}
           </div>

@@ -131,7 +131,7 @@ const bcrypt = require('bcryptjs');
 // Create agent (admin manually)
 router.post('/agents', authenticate, isAdmin, async (req, res) => {
   try {
-    const { full_name, mobile_number, email, password, city, experience, status } = req.body;
+    const { full_name, mobile_number, email, password, city, experience, status, level } = req.body;
     if (!full_name || !mobile_number || !email || !password || !city) {
       return res.status(400).json({ success: false, message: 'Full name, mobile, email, password, and city are required.' });
     }
@@ -151,8 +151,14 @@ router.post('/agents', authenticate, isAdmin, async (req, res) => {
       city,
       experience: experience || '',
       id_proof_url: '',
+      business_proof_url: '',
       status: status || 'APPROVED',
+      level: level || 1,
       wallet_balance: 0,
+      bank_name: req.body.bank_name || '',
+      bank_account_number: req.body.bank_account_number || '',
+      bank_ifsc: req.body.bank_ifsc || '',
+      bank_full_name: req.body.bank_full_name || '',
     });
 
     res.status(201).json({ success: true, data: agent, message: 'Agent created successfully.' });
@@ -168,12 +174,17 @@ router.put('/agents/:id', authenticate, isAdmin, async (req, res) => {
     const agent = await Agent.findByPk(req.params.id);
     if (!agent) return res.status(404).json({ success: false, message: 'Agent not found.' });
 
-    const { full_name, mobile_number, email, city, experience, password } = req.body;
+    const { full_name, mobile_number, email, city, experience, password, level } = req.body;
     if (full_name) agent.full_name = full_name;
     if (mobile_number) agent.mobile_number = mobile_number;
     if (email) agent.email = email;
     if (city) agent.city = city;
     if (experience !== undefined) agent.experience = experience;
+    if (level !== undefined) agent.level = level;
+    if (req.body.bank_name !== undefined) agent.bank_name = req.body.bank_name;
+    if (req.body.bank_account_number !== undefined) agent.bank_account_number = req.body.bank_account_number;
+    if (req.body.bank_ifsc !== undefined) agent.bank_ifsc = req.body.bank_ifsc;
+    if (req.body.bank_full_name !== undefined) agent.bank_full_name = req.body.bank_full_name;
     if (password) agent.password = await bcrypt.hash(password, 12);
 
     await agent.save();

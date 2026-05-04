@@ -613,7 +613,7 @@ export function StudentsTab({ S }: { S: any }) {
   const [modal, setModal] = useState<'add'|'edit'|'reset'|null>(null);
   const [editItem, setEditItem] = useState<any>(null);
   const [msg, setMsg] = useState('');
-  const blankForm = { first_name: '', last_name: '', email: '', password: '', phone: '', country: '', is_active: true };
+  const blankForm = { first_name: '', last_name: '', email: '', password: '', phone: '', country: '', is_active: true, bank_name: '', bank_account_number: '', bank_ifsc: '', bank_full_name: '' };
   const [form, setForm] = useState(blankForm);
   const [resetPass, setResetPass] = useState('');
 
@@ -622,7 +622,7 @@ export function StudentsTab({ S }: { S: any }) {
   const doSearch = () => load(search);
 
   const openAdd = () => { setForm(blankForm); setModal('add'); };
-  const openEdit = (s: any) => { setEditItem(s); setForm({ ...blankForm, first_name: s.first_name, last_name: s.last_name, email: s.email, phone: s.phone || '', country: s.country || '', is_active: s.is_active }); setModal('edit'); };
+  const openEdit = (s: any) => { setEditItem(s); setForm({ ...blankForm, first_name: s.first_name, last_name: s.last_name, email: s.email, phone: s.phone || '', country: s.country || '', is_active: s.is_active, bank_name: s.bank_name || '', bank_account_number: s.bank_account_number || '', bank_ifsc: s.bank_ifsc || '', bank_full_name: s.bank_full_name || '' }); setModal('edit'); };
   const openReset = (s: any) => { setEditItem(s); setResetPass(''); setModal('reset'); };
 
   const handleDelete = async (id: string) => {
@@ -637,7 +637,7 @@ export function StudentsTab({ S }: { S: any }) {
         const r = await adminApi.createStudent(form);
         if (r.success) { setMsg('Student created!'); load(); setModal(null); } else setMsg(r.message);
       } else if (modal === 'edit' && editItem) {
-        const payload: any = { first_name: form.first_name, last_name: form.last_name, email: form.email, phone: form.phone, country: form.country, is_active: form.is_active };
+        const payload: any = { first_name: form.first_name, last_name: form.last_name, email: form.email, phone: form.phone, country: form.country, is_active: form.is_active, bank_name: form.bank_name, bank_account_number: form.bank_account_number, bank_ifsc: form.bank_ifsc, bank_full_name: form.bank_full_name };
         const r = await adminApi.updateStudent(editItem.id, payload);
         if (r.success) { setMsg('Updated!'); load(); setModal(null); } else setMsg(r.message);
       } else if (modal === 'reset' && editItem) {
@@ -736,6 +736,15 @@ export function StudentsTab({ S }: { S: any }) {
                   </select>
                 </FormField>
               )}
+              <div style={{ gridColumn: '1 / -1', marginTop: 8, padding: '12px 16px', background: 'rgba(29,93,155,0.04)', borderRadius: 12, border: `1px solid ${S.borderSubtle}` }}>
+                <div style={{ fontSize: 13, fontWeight: 700, color: '#1D5D9B', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}><span>🏦</span> Banking Details</div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                  <FormField label="Bank Name"><input style={inputStyle} value={form.bank_name} onChange={e => setForm({...form, bank_name: e.target.value})} placeholder="e.g. HDFC Bank" /></FormField>
+                  <FormField label="Account Number"><input style={inputStyle} value={form.bank_account_number} onChange={e => setForm({...form, bank_account_number: e.target.value})} placeholder="Account No." /></FormField>
+                  <FormField label="IFSC Code"><input style={inputStyle} value={form.bank_ifsc} onChange={e => setForm({...form, bank_ifsc: e.target.value})} placeholder="IFSC Code" /></FormField>
+                  <FormField label="Full Name (As in Bank)"><input style={inputStyle} value={form.bank_full_name} onChange={e => setForm({...form, bank_full_name: e.target.value})} placeholder="Full Name" /></FormField>
+                </div>
+              </div>
             </>
           )}
         </div>

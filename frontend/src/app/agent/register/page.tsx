@@ -3,17 +3,18 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://way2vidyalaya.in/api';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api';
 
 export default function AgentRegisterPage() {
   const router = useRouter();
   const [form, setForm] = useState({ full_name: '', mobile_number: '', email: '', password: '', confirm_password: '', city: '', experience: '' });
   const [idProof, setIdProof] = useState<File | null>(null);
+  const [businessProof, setBusinessProof] = useState<File | null>(null);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setForm(p => ({ ...p, [e.target.name]: e.target.value }));
   };
 
@@ -27,6 +28,9 @@ export default function AgentRegisterPage() {
     if (!idProof) {
       setError('Please upload your ID proof (Aadhar/PAN).'); return;
     }
+    if (!businessProof) {
+      setError('Please upload your Business Proof.'); return;
+    }
 
     setLoading(true);
     try {
@@ -38,13 +42,14 @@ export default function AgentRegisterPage() {
       fd.append('city', form.city);
       fd.append('experience', form.experience);
       fd.append('id_proof', idProof);
-
+      fd.append('business_proof', businessProof);
       const res = await fetch(`${API_URL}/agent-auth/register`, { method: 'POST', body: fd });
       const data = await res.json();
       if (data.success) {
         setSuccess('Registration successful! Your account is pending admin approval. You will be notified once approved.');
         setForm({ full_name: '', mobile_number: '', email: '', password: '', confirm_password: '', city: '', experience: '' });
         setIdProof(null);
+        setBusinessProof(null);
       } else {
         setError(data.message || 'Registration failed.');
       }
@@ -74,7 +79,7 @@ export default function AgentRegisterPage() {
             </div>
             <span style={{ color: '#1e293b', fontSize: 22, fontWeight: 800 }}>Become a Campus Advisor</span>
           </div>
-          <p style={{ color: '#64748b', fontSize: 14 }}>Join Way2Vidyalaya Partner Network & earn commissions</p>
+          <p style={{ color: '#64748b', fontSize: 14 }}>Join Way2Vidyalaya Partner Network</p>
         </div>
 
         <div style={{
@@ -105,20 +110,20 @@ export default function AgentRegisterPage() {
               </div>
             </div>
 
-            <div style={{ marginBottom: 16 }}>
-              <label style={{ color: '#475569', fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 6 }}>Email Address *</label>
-              <input name="email" type="email" value={form.email} onChange={handleChange} placeholder="your@email.com" required style={inputStyle} />
-            </div>
-
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
+              <div>
+                <label style={{ color: '#475569', fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 6 }}>Email Address *</label>
+                <input name="email" type="email" value={form.email} onChange={handleChange} placeholder="your@email.com" required style={inputStyle} />
+              </div>
               <div>
                 <label style={{ color: '#475569', fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 6 }}>City / District *</label>
                 <input name="city" value={form.city} onChange={handleChange} placeholder="Your city" required style={inputStyle} />
               </div>
-              <div>
-                <label style={{ color: '#475569', fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 6 }}>Experience (Optional)</label>
-                <input name="experience" value={form.experience} onChange={handleChange} placeholder="e.g. 2 years" style={inputStyle} />
-              </div>
+            </div>
+
+            <div style={{ marginBottom: 16 }}>
+              <label style={{ color: '#475569', fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 6 }}>Experience (Optional)</label>
+              <input name="experience" value={form.experience} onChange={handleChange} placeholder="e.g. 2 years" style={inputStyle} />
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
@@ -132,20 +137,36 @@ export default function AgentRegisterPage() {
               </div>
             </div>
 
-            <div style={{ marginBottom: 24 }}>
-              <label style={{ color: '#475569', fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 6 }}>Upload ID Proof (Aadhar / PAN) *</label>
-              <label style={{
-                display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-                padding: '18px 16px', borderRadius: 12, border: '2px dashed #cbd5e1',
-                background: '#f8fafc', cursor: 'pointer', transition: 'all 0.2s',
-              }}>
-                <input type="file" accept="image/*,application/pdf" style={{ display: 'none' }} onChange={e => setIdProof(e.target.files?.[0] || null)} />
-                <span style={{ fontSize: 28, marginBottom: 4 }}>{idProof ? '✅' : '📄'}</span>
-                <span style={{ color: idProof ? '#059669' : '#64748b', fontSize: 13, fontWeight: 600 }}>
-                  {idProof ? idProof.name : 'Click to upload ID proof'}
-                </span>
-                <span style={{ color: '#94a3b8', fontSize: 11, marginTop: 2 }}>JPG, PNG or PDF</span>
-              </label>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
+              <div>
+                <label style={{ color: '#475569', fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 6 }}>Upload ID Proof *</label>
+                <label style={{
+                  display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+                  padding: '18px 16px', borderRadius: 12, border: '2px dashed #cbd5e1',
+                  background: '#f8fafc', cursor: 'pointer', transition: 'all 0.2s', height: '100%',
+                }}>
+                  <input type="file" accept="image/*,application/pdf" style={{ display: 'none' }} onChange={e => setIdProof(e.target.files?.[0] || null)} />
+                  <span style={{ fontSize: 24, marginBottom: 4 }}>{idProof ? '✅' : '📄'}</span>
+                  <span style={{ color: idProof ? '#059669' : '#64748b', fontSize: 12, fontWeight: 600, textAlign: 'center' }}>
+                    {idProof ? idProof.name : 'Click to upload'}
+                  </span>
+                </label>
+              </div>
+
+              <div>
+                <label style={{ color: '#475569', fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 6 }}>Upload Business Proof *</label>
+                <label style={{
+                  display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+                  padding: '18px 16px', borderRadius: 12, border: '2px dashed #cbd5e1',
+                  background: '#f8fafc', cursor: 'pointer', transition: 'all 0.2s', height: '100%',
+                }}>
+                  <input type="file" accept="image/*,application/pdf" style={{ display: 'none' }} onChange={e => setBusinessProof(e.target.files?.[0] || null)} />
+                  <span style={{ fontSize: 24, marginBottom: 4 }}>{businessProof ? '✅' : '🏢'}</span>
+                  <span style={{ color: businessProof ? '#059669' : '#64748b', fontSize: 12, fontWeight: 600, textAlign: 'center' }}>
+                    {businessProof ? businessProof.name : 'Click to upload'}
+                  </span>
+                </label>
+              </div>
             </div>
 
             <button type="submit" disabled={loading} style={{

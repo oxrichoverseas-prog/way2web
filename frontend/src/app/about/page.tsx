@@ -559,7 +559,7 @@ export default function AboutPage() {
               <div style={{ display: 'flex', justifyContent: 'center', gap: 32, marginBottom: 36, flexWrap: 'wrap' }}>
                 {[
                   { icon: '✉️', label: 'Email', value: 'info@way2vidyalaya.com' },
-                  { icon: '📞', label: 'Phone', value: '+91 98765 43210' },
+                  { icon: '📞', label: 'Phone', value: '9100040866' },
                   { icon: '📍', label: 'Location', value: 'Hyderabad, India' },
                 ].map(c => (
                   <div key={c.label} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

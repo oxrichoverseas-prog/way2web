@@ -6,7 +6,7 @@ const WhatsAppService = require('../services/whatsappService');
 // Student Registration
 exports.registerStudent = async (req, res) => {
   try {
-    const { first_name, last_name, email, password, phone } = req.body;
+    const { first_name, last_name, email, password, phone, city, state, country, interested_courses, referred_by_agent_id } = req.body;
 
     if (!first_name || !last_name || !email || !password) {
       return res.status(400).json({ success: false, message: 'All required fields must be provided.' });
@@ -25,7 +25,7 @@ exports.registerStudent = async (req, res) => {
       return res.status(409).json({ success: false, message: 'Email already registered.' });
     }
 
-    const student = await Student.create({ first_name, last_name, email, password, phone });
+    const student = await Student.create({ first_name, last_name, email, password, phone, city, state, country, interested_courses, referred_by_agent_id });
     const token = generateToken({ id: student.id, role: 'student' });
 
     // WhatsApp notifications (non-blocking)
@@ -133,8 +133,9 @@ exports.updateProfile = async (req, res) => {
   try {
     const allowedFields = [
       'first_name', 'last_name', 'phone', 'date_of_birth', 'gender',
-      'nationality', 'country', 'city', 'address', 'passport_number',
-      'academic_level', 'gpa', 'test_scores'
+      'nationality', 'country', 'state', 'city', 'address', 'passport_number',
+      'academic_level', 'gpa', 'test_scores', 'interested_courses',
+      'bank_name', 'bank_account_number', 'bank_ifsc', 'bank_full_name'
     ];
 
     const updates = {};

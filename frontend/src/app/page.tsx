@@ -76,9 +76,11 @@ function ClientOnlyTimestamp() {
 /* ─── Page ─── */
 export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedState, setSelectedState] = useState('');
+  const [selectedFee, setSelectedFee] = useState('');
+  const [selectedStream, setSelectedStream] = useState('');
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [activeSlide, setActiveSlide] = useState(0);
-  const [heroCardIndex, setHeroCardIndex] = useState(0);
   const [featuredUniversities, setFeaturedUniversities] = useState<any[]>([]);
   const [scrollUniversities, setScrollUniversities] = useState<any[]>([]);
   const [countries, setCountries] = useState<any[]>([]);
@@ -194,11 +196,9 @@ export default function HomePage() {
     if (testimonials.length === 0) return;
     const timer = setInterval(() => setActiveTestimonial(p => (p + 1) % testimonials.length), 5000);
     const slideTimer = setInterval(() => setActiveSlide(p => (p + 1) % heroSlides.length), 6000);
-    const heroCardTimer = setInterval(() => setHeroCardIndex(p => (p + 1) % 4), 3000);
     return () => {
       clearInterval(timer);
       clearInterval(slideTimer);
-      clearInterval(heroCardTimer);
     };
   }, [testimonials.length, heroSlides.length]);
 
@@ -269,17 +269,11 @@ export default function HomePage() {
           </div>
         )}
 
-        <div className="w-full max-w-[1280px] mx-auto relative z-10 px-5 pt-32 pb-16 sm:pt-[120px] sm:pb-[80px] sm:px-6">
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+        <div className="w-full max-w-[1280px] mx-auto relative z-10 px-5 pt-24 pb-16 sm:pt-[120px] sm:pb-[80px] sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-[60px] items-center lg:items-start text-center lg:text-left">
             
-            {/* Text Content - Centered */}
-            <div className="max-w-[760px] mx-auto flex flex-col items-center">
-              {/* Trust Badge */}
-              <div className="animate-fade-in-up" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 14px', borderRadius: 50, background: 'rgba(255,255,255,0.75)', backdropFilter: 'blur(10px)', border: '1px solid rgba(0,0,0,0.08)', marginBottom: 24, boxShadow: '0 8px 24px rgba(0,0,0,0.06)' }}>
-                <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#10b981', boxShadow: '0 0 12px rgba(16,185,129,0.5)' }} className="animate-pulse" />
-                <span style={{ color: '#334155', fontSize: 13, fontWeight: 700, letterSpacing: 0.2 }}>Trusted by 50K+ Students Worldwide</span>
-              </div>
-
+            {/* LEFT: Text Content */}
+            <div className="max-w-[760px] mx-auto lg:mx-0 flex flex-col items-center lg:items-start">
               {/* Main Heading */}
               <h1 className="animate-fade-in-up delay-100" style={{ fontSize: 'clamp(2rem, 5.5vw, 4.2rem)', fontWeight: 900, color: '#0f172a', lineHeight: 1.1, marginBottom: 20, letterSpacing: -1, textShadow: '0 8px 24px rgba(0,0,0,0.04)' }}>
                 One Application <br className="block sm:hidden" />
@@ -300,114 +294,116 @@ export default function HomePage() {
                 Your global education journey starts here. Browse 500+ universities, add to cart, fill one form, and track your applications in real-time.
               </p>
 
-              {/* CTA Buttons */}
-              <div className="animate-fade-in-up delay-300 grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10 w-full" style={{ maxWidth: 760 }}>
-                {/* Explore Card */}
-                <Link href="/universities" style={{ 
-                  padding: '16px', borderRadius: 16, border: '1px solid rgba(255,255,255,0.9)',
-                  background: 'rgba(255,255,255,0.75)', backdropFilter: 'blur(16px)',
-                  textDecoration: 'none', transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
-                  display: 'flex', flexDirection: 'column', alignItems: 'flex-start',
-                  boxShadow: '0 10px 30px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,0.8)',
-                  transformStyle: 'preserve-3d', perspective: '1000px'
-                }}
-                onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.95)'; e.currentTarget.style.transform = 'translateY(-8px) rotateX(8deg) rotateY(-8deg)'; e.currentTarget.style.borderColor = '#1D5D9B'; e.currentTarget.style.boxShadow = '20px 20px 40px rgba(0,0,0,0.08), inset 0 2px 0 rgba(255,255,255,0.9)'; }}
-                onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.75)'; e.currentTarget.style.transform = 'translateY(0) rotateX(0) rotateY(0)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.9)'; e.currentTarget.style.boxShadow = '0 10px 30px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,0.8)'; }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#0f172a', fontSize: 13, fontWeight: 800, marginBottom: 4, lineHeight: 1.2, whiteSpace: 'nowrap', transform: 'translateZ(20px)' }}>
-                    <span style={{ fontSize: 16 }}>🎓</span> Explore Universities
+              {/* Stats (in original CTA pill style) */}
+              <div className="animate-fade-in-up delay-300 grid grid-cols-3 gap-2 sm:gap-3 mb-0 sm:mb-10 w-full" style={{ maxWidth: 700 }}>
+                {[
+                  { value: '500', suffix: '+', label: 'Universities', icon: '🏛️' },
+                  { value: '50', suffix: '+', label: 'Countries', icon: '🌍' },
+                  { value: '50000', suffix: '+', label: 'Students', icon: '🎓' },
+                ].map((stat, i) => (
+                  <div key={stat.label} style={{ 
+                    padding: 'clamp(10px, 2.5vw, 14px) clamp(8px, 2vw, 14px)', borderRadius: 16, border: '1px solid rgba(255,255,255,0.9)',
+                    background: 'rgba(255,255,255,0.75)', backdropFilter: 'blur(16px)',
+                    display: 'flex', flexDirection: 'column', alignItems: 'flex-start',
+                    boxShadow: '0 10px 30px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,0.8)',
+                    transformStyle: 'preserve-3d', perspective: '1000px',
+                    transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                    minWidth: 0, overflow: 'hidden'
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.95)'; e.currentTarget.style.transform = 'translateY(-8px) rotateX(8deg) rotateY(-8deg)'; e.currentTarget.style.borderColor = '#1D5D9B'; e.currentTarget.style.boxShadow = '20px 20px 40px rgba(0,0,0,0.08), inset 0 2px 0 rgba(255,255,255,0.9)'; }}
+                  onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.75)'; e.currentTarget.style.transform = 'translateY(0) rotateX(0) rotateY(0)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.9)'; e.currentTarget.style.boxShadow = '0 10px 30px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,0.8)'; }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(2px, 1vw, 6px)', color: '#0f172a', fontSize: 'clamp(13px, 3.5vw, 18px)', fontWeight: 800, marginBottom: 4, lineHeight: 1.2, whiteSpace: 'nowrap', transform: 'translateZ(20px)' }}>
+                      <span style={{ fontSize: 'clamp(14px, 4vw, 20px)' }}>{stat.icon}</span> 
+                      <AnimatedCounter target={stat.value} suffix={stat.suffix} />
+                    </div>
+                    <div style={{ color: '#475569', fontSize: 'clamp(10px, 2.5vw, 12px)', fontWeight: 500, lineHeight: 1.4, whiteSpace: 'nowrap', transform: 'translateZ(10px)' }}>{stat.label}</div>
                   </div>
-                  <div style={{ color: '#475569', fontSize: 11, fontWeight: 500, lineHeight: 1.4, whiteSpace: 'nowrap', transform: 'translateZ(10px)' }}>Browse colleges & courses</div>
-                </Link>
-
-                {/* Compare Card */}
-                <Link href="/compare" style={{ 
-                  padding: '16px', borderRadius: 16, border: '1px solid rgba(255,255,255,0.9)',
-                  background: 'rgba(255,255,255,0.75)', backdropFilter: 'blur(16px)',
-                  textDecoration: 'none', transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
-                  display: 'flex', flexDirection: 'column', alignItems: 'flex-start',
-                  boxShadow: '0 10px 30px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,0.8)',
-                  transformStyle: 'preserve-3d', perspective: '1000px'
-                }}
-                onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.95)'; e.currentTarget.style.transform = 'translateY(-8px) rotateX(8deg) rotateY(-8deg)'; e.currentTarget.style.borderColor = '#6366f1'; e.currentTarget.style.boxShadow = '20px 20px 40px rgba(0,0,0,0.08), inset 0 2px 0 rgba(255,255,255,0.9)'; }}
-                onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.75)'; e.currentTarget.style.transform = 'translateY(0) rotateX(0) rotateY(0)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.9)'; e.currentTarget.style.boxShadow = '0 10px 30px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,0.8)'; }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#0f172a', fontSize: 13, fontWeight: 800, marginBottom: 4, lineHeight: 1.2, whiteSpace: 'nowrap', transform: 'translateZ(20px)' }}>
-                    <span style={{ fontSize: 16 }}>⚖️</span> Compare Universities
-                  </div>
-                  <div style={{ color: '#475569', fontSize: 11, fontWeight: 500, lineHeight: 1.4, whiteSpace: 'nowrap', transform: 'translateZ(10px)' }}>Compare top universities</div>
-                </Link>
-
-                {/* Apply Now Card */}
-                <Link href="/apply" style={{ 
-                  padding: '16px', borderRadius: 16, border: '1px solid rgba(255,255,255,0.9)',
-                  background: 'rgba(255,255,255,0.75)', backdropFilter: 'blur(16px)',
-                  textDecoration: 'none', transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
-                  display: 'flex', flexDirection: 'column', alignItems: 'flex-start',
-                  boxShadow: '0 10px 30px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,0.8)',
-                  transformStyle: 'preserve-3d', perspective: '1000px'
-                }}
-                onMouseEnter={e => { e.currentTarget.style.background = 'linear-gradient(135deg, rgba(16,185,129,0.1), rgba(5,150,105,0.15))'; e.currentTarget.style.background = '#fff'; e.currentTarget.style.transform = 'translateY(-8px) rotateX(8deg) rotateY(-8deg)'; e.currentTarget.style.borderColor = '#10b981'; e.currentTarget.style.boxShadow = '20px 20px 40px rgba(16,185,129,0.15), inset 0 2px 0 rgba(255,255,255,0.9)'; }}
-                onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.75)'; e.currentTarget.style.transform = 'translateY(0) rotateX(0) rotateY(0)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.9)'; e.currentTarget.style.boxShadow = '0 10px 30px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,0.8)'; }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#0f172a', fontSize: 13, fontWeight: 800, marginBottom: 4, lineHeight: 1.2, whiteSpace: 'nowrap', transform: 'translateZ(20px)' }}>
-                    <span style={{ fontSize: 16 }}>📝</span> Apply Now
-                  </div>
-                  <div style={{ color: '#475569', fontSize: 11, fontWeight: 500, lineHeight: 1.4, whiteSpace: 'nowrap', transform: 'translateZ(10px)' }}>Start your application</div>
-                </Link>
+                ))}
               </div>
 
-              {/* Search Bar */}
-              <div className="animate-fade-in-up delay-400" style={{ maxWidth: 520 }}>
-                <div style={{ position: 'relative', display: 'flex', alignItems: 'center', background: 'rgba(255,255,255,0.95)', borderRadius: 16, border: '1px solid rgba(255,255,255,0.5)', overflow: 'hidden', boxShadow: '0 10px 30px rgba(0,0,0,0.2)' }}>
-                  <svg className="hidden sm:block" style={{ width: 20, height: 20, color: '#64748b', marginLeft: 16, flexShrink: 0 }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                  </svg>
-                  <input type="text" placeholder="Search universities..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
-                    style={{ width: '100%', padding: '16px 14px', background: 'transparent', color: '#1e293b', border: 'none', outline: 'none', fontSize: 15 }} />
-                  <Link href={`/universities?search=${searchQuery}`}
-                    style={{ marginRight: 8, padding: '12px 24px', background: 'linear-gradient(135deg, #1D5D9B, #3A7BB6)', color: 'white', borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: 'none', whiteSpace: 'nowrap', boxShadow: '0 4px 15px rgba(29,93,155,0.3)' }}>
-                    Search
-                  </Link>
-                </div>
-                <div className="flex flex-wrap justify-center gap-2 mt-4">
-                  {['Computer Science', 'MBA', 'Medicine', 'Engineering'].map(s => (
-                    <span key={s} style={{ fontSize: 11, color: '#475569', cursor: 'pointer', transition: 'all 0.2s', padding: '6px 14px', borderRadius: 20, border: '1px solid rgba(0,0,0,0.08)', background: 'rgba(255,255,255,0.85)', backdropFilter: 'blur(4px)', fontWeight: 600, boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}
-                      onMouseEnter={e => { e.currentTarget.style.color = '#0f172a'; e.currentTarget.style.borderColor = 'rgba(0,0,0,0.2)'; e.currentTarget.style.background = 'rgba(255,255,255,1)'; }}
-                      onMouseLeave={e => { e.currentTarget.style.color = '#475569'; e.currentTarget.style.borderColor = 'rgba(0,0,0,0.08)'; e.currentTarget.style.background = 'rgba(255,255,255,0.85)'; }}>{s}</span>
-                  ))}
-                </div>
-              </div>
+              {/* Old Search Bar Removed */}
             </div>
 
             {/* RIGHT: Stats Cards + Floating Elements */}
-            <div className="animate-fade-in-up delay-300 flex flex-col gap-5 mt-10 lg:mt-0 relative">
-              {/* Stats Grid */}
+            <div className="animate-fade-in-up delay-300 flex flex-col gap-5 mt-0 lg:mt-0 relative">
+              {/* CTA Buttons (in original Stats square style) */}
               <div className="grid grid-cols-2 gap-5">
-                {[
-                  { value: '500', suffix: '+', label: 'Universities', icon: '🏛️', color: '#60a5fa' },
-                  { value: '50', suffix: '+', label: 'Countries', icon: '🌍', color: '#34d399' },
-                  { value: '10000', suffix: '+', label: 'Courses', icon: '📚', color: '#fbbf24' },
-                  { value: '50000', suffix: '+', label: 'Students', icon: '🎓', color: '#a78bfa' },
-                ].map((stat, i) => (
-                  <div key={stat.label} className={`animate-fade-in-up delay-${(i + 4) * 100}`} style={{ 
-                    textAlign: 'center', padding: '28px 20px', borderRadius: 24, minWidth: 200, flexShrink: 0, 
-                    background: 'rgba(255,255,255,0.85)', backdropFilter: 'blur(20px)',
-                    border: '1px solid rgba(255,255,255,0.9)',
-                    transition: 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
-                    cursor: 'default', boxShadow: '0 10px 40px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,1)',
-                    transformStyle: 'preserve-3d', perspective: '1000px'
-                  }}
-                    onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-10px) rotateX(8deg) rotateY(-8deg)'; e.currentTarget.style.borderColor = `rgba(255,255,255,1)`; e.currentTarget.style.background = '#ffffff'; e.currentTarget.style.boxShadow = `20px 20px 50px rgba(31,38,135,0.1), inset 0 2px 0 rgba(255,255,255,1)`; }}
-                    onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0) rotateX(0) rotateY(0)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.9)'; e.currentTarget.style.background = 'rgba(255,255,255,0.85)'; e.currentTarget.style.boxShadow = '0 10px 40px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,1)'; }}
-                  >
-                    <span style={{ fontSize: 36, display: 'block', marginBottom: 12, filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.1))', transform: 'translateZ(30px)' }}>{stat.icon}</span>
-                    <div style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.4rem)', fontWeight: 900, color: '#0f172a', lineHeight: 1.1, transform: 'translateZ(20px)' }}>
-                      <AnimatedCounter target={stat.value} suffix={stat.suffix} />
-                    </div>
-                    <div style={{ color: '#475569', fontSize: 12, marginTop: 10, fontWeight: 800, letterSpacing: 1.5, textTransform: 'uppercase', transform: 'translateZ(10px)' }}>{stat.label}</div>
+                {/* Explore Card */}
+                <Link href="/universities" className={`animate-fade-in-up delay-400`} style={{ 
+                  textAlign: 'center', padding: '28px 16px', borderRadius: 24, 
+                  background: 'rgba(255,255,255,0.85)', backdropFilter: 'blur(20px)',
+                  border: '1px solid rgba(255,255,255,0.9)',
+                  transition: 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                  cursor: 'pointer', boxShadow: '0 10px 40px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,1)',
+                  transformStyle: 'preserve-3d', perspective: '1000px', textDecoration: 'none'
+                }}
+                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-10px) rotateX(6deg) rotateY(-6deg)'; e.currentTarget.style.borderColor = '#1D5D9B'; e.currentTarget.style.background = '#ffffff'; e.currentTarget.style.boxShadow = `0 20px 50px rgba(29,93,155,0.15), inset 0 2px 0 rgba(255,255,255,1)`; }}
+                  onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0) rotateX(0) rotateY(0)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.9)'; e.currentTarget.style.background = 'rgba(255,255,255,0.85)'; e.currentTarget.style.boxShadow = '0 10px 40px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,1)'; }}
+                >
+                  <span style={{ fontSize: 36, display: 'block', marginBottom: 12, filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.1))', transform: 'translateZ(30px)', transition: 'transform 0.4s' }}>🎓</span>
+                  <div style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.6rem)', fontWeight: 900, color: '#0f172a', lineHeight: 1.1, transform: 'translateZ(20px)' }}>
+                    Explore
                   </div>
-                ))}
+                  <div style={{ color: '#1D5D9B', fontSize: 12, marginTop: 10, fontWeight: 800, letterSpacing: 0.5, textTransform: 'uppercase', transform: 'translateZ(10px)' }}>Universities</div>
+                </Link>
+
+                {/* Compare Card */}
+                <Link href="/compare" className={`animate-fade-in-up delay-500`} style={{ 
+                  textAlign: 'center', padding: '28px 16px', borderRadius: 24, 
+                  background: 'rgba(255,255,255,0.85)', backdropFilter: 'blur(20px)',
+                  border: '1px solid rgba(255,255,255,0.9)',
+                  transition: 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                  cursor: 'pointer', boxShadow: '0 10px 40px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,1)',
+                  transformStyle: 'preserve-3d', perspective: '1000px', textDecoration: 'none'
+                }}
+                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-10px) rotateX(6deg) rotateY(6deg)'; e.currentTarget.style.borderColor = '#6366f1'; e.currentTarget.style.background = '#ffffff'; e.currentTarget.style.boxShadow = `0 20px 50px rgba(99,102,241,0.15), inset 0 2px 0 rgba(255,255,255,1)`; }}
+                  onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0) rotateX(0) rotateY(0)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.9)'; e.currentTarget.style.background = 'rgba(255,255,255,0.85)'; e.currentTarget.style.boxShadow = '0 10px 40px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,1)'; }}
+                >
+                  <span style={{ fontSize: 36, display: 'block', marginBottom: 12, filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.1))', transform: 'translateZ(30px)', transition: 'transform 0.4s' }}>⚖️</span>
+                  <div style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.6rem)', fontWeight: 900, color: '#0f172a', lineHeight: 1.1, transform: 'translateZ(20px)' }}>
+                    Compare
+                  </div>
+                  <div style={{ color: '#6366f1', fontSize: 12, marginTop: 10, fontWeight: 800, letterSpacing: 0.5, textTransform: 'uppercase', transform: 'translateZ(10px)' }}>Universities</div>
+                </Link>
+
+                {/* Apply Now Card */}
+                <Link href="/apply" className={`animate-fade-in-up delay-600`} style={{ 
+                  textAlign: 'center', padding: '28px 16px', borderRadius: 24, 
+                  background: 'rgba(255,255,255,0.85)', backdropFilter: 'blur(20px)',
+                  border: '1px solid rgba(255,255,255,0.9)',
+                  transition: 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                  cursor: 'pointer', boxShadow: '0 10px 40px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,1)',
+                  transformStyle: 'preserve-3d', perspective: '1000px', textDecoration: 'none'
+                }}
+                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-10px) rotateX(-6deg) rotateY(-6deg)'; e.currentTarget.style.borderColor = '#f59e0b'; e.currentTarget.style.background = '#ffffff'; e.currentTarget.style.boxShadow = `0 20px 50px rgba(245,158,11,0.15), inset 0 2px 0 rgba(255,255,255,1)`; }}
+                  onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0) rotateX(0) rotateY(0)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.9)'; e.currentTarget.style.background = 'rgba(255,255,255,0.85)'; e.currentTarget.style.boxShadow = '0 10px 40px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,1)'; }}
+                >
+                  <span style={{ fontSize: 36, display: 'block', marginBottom: 12, filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.1))', transform: 'translateZ(30px)', transition: 'transform 0.4s' }}>📝</span>
+                  <div style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.6rem)', fontWeight: 900, color: '#0f172a', lineHeight: 1.1, transform: 'translateZ(20px)' }}>
+                    Apply Now
+                  </div>
+                  <div style={{ color: '#f59e0b', fontSize: 12, marginTop: 10, fontWeight: 800, letterSpacing: 0.5, textTransform: 'uppercase', transform: 'translateZ(10px)' }}>Start Application</div>
+                </Link>
+
+                {/* AI Predictor Card */}
+                <Link href="/ai-predictor" className={`animate-fade-in-up delay-700`} style={{ 
+                  textAlign: 'center', padding: '28px 16px', borderRadius: 24, 
+                  background: 'rgba(255,255,255,0.85)', backdropFilter: 'blur(20px)',
+                  border: '1px solid rgba(255,255,255,0.9)',
+                  transition: 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                  cursor: 'pointer', boxShadow: '0 10px 40px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,1)',
+                  transformStyle: 'preserve-3d', perspective: '1000px', textDecoration: 'none'
+                }}
+                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-10px) rotateX(-6deg) rotateY(6deg)'; e.currentTarget.style.borderColor = '#10b981'; e.currentTarget.style.background = '#ffffff'; e.currentTarget.style.boxShadow = `0 20px 50px rgba(16,185,129,0.15), inset 0 2px 0 rgba(255,255,255,1)`; }}
+                  onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0) rotateX(0) rotateY(0)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.9)'; e.currentTarget.style.background = 'rgba(255,255,255,0.85)'; e.currentTarget.style.boxShadow = '0 10px 40px rgba(31,38,135,0.07), inset 0 2px 0 rgba(255,255,255,1)'; }}
+                >
+                  <span style={{ fontSize: 36, display: 'block', marginBottom: 12, filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.1))', transform: 'translateZ(30px)', transition: 'transform 0.4s' }}>🤖</span>
+                  <div style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.6rem)', fontWeight: 900, color: '#0f172a', lineHeight: 1.1, transform: 'translateZ(20px)' }}>
+                    AI Predictor
+                  </div>
+                  <div style={{ color: '#10b981', fontSize: 12, marginTop: 10, fontWeight: 800, letterSpacing: 0.5, textTransform: 'uppercase', transform: 'translateZ(10px)' }}>Find your best fit</div>
+                </Link>
               </div>
 
               {/* Floating Feature Cards */}
@@ -431,6 +427,103 @@ export default function HomePage() {
                   </div>
                 ))}
               </div>
+
+              {/* Search Bar moved to bottom */}
+            </div>
+          </div>
+
+          {/* Advanced Search Bar (Centered Full Width) */}
+          <div className="animate-fade-in-up delay-800 w-full max-w-[900px] mx-auto mt-12 lg:mt-16" style={{
+            background: 'rgba(255,255,255,0.85)', backdropFilter: 'blur(16px)', 
+            borderRadius: 24, padding: '24px', border: '1px solid rgba(255,255,255,0.9)',
+            boxShadow: '0 10px 40px rgba(31,38,135,0.07)'
+          }}>
+            {/* Dropdowns Row */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+              {/* States */}
+              <div style={{ position: 'relative' }}>
+                <select value={selectedState} onChange={e => setSelectedState(e.target.value)} style={{ width: '100%', appearance: 'none', padding: '12px 16px', borderRadius: 14, border: '1px solid #e2e8f0', background: '#fff', color: '#475569', fontSize: 14, fontWeight: 600, outline: 'none', cursor: 'pointer', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
+                  <option value="">All States</option>
+                  <option value="Andhra Pradesh">Andhra Pradesh</option>
+                  <option value="Delhi">Delhi</option>
+                  <option value="Gujarat">Gujarat</option>
+                  <option value="Karnataka">Karnataka</option>
+                  <option value="Kerala">Kerala</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                  <option value="Punjab">Punjab</option>
+                  <option value="Rajasthan">Rajasthan</option>
+                  <option value="Tamil Nadu">Tamil Nadu</option>
+                  <option value="Telangana">Telangana</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh</option>
+                </select>
+                <svg style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', width: 16, height: 16, color: '#94a3b8', pointerEvents: 'none' }} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+              </div>
+
+              {/* Fees */}
+              <div style={{ position: 'relative' }}>
+                <select value={selectedFee} onChange={e => setSelectedFee(e.target.value)} style={{ width: '100%', appearance: 'none', padding: '12px 16px', borderRadius: 14, border: '1px solid #e2e8f0', background: '#fff', color: '#475569', fontSize: 14, fontWeight: 600, outline: 'none', cursor: 'pointer', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
+                  <option value="">Fees Range</option>
+                  <option value="0-100000">Under ₹1 Lakh</option>
+                  <option value="100000-500000">₹1L - ₹5L</option>
+                  <option value="500000-1000000">₹5L - ₹10L</option>
+                  <option value="1000000-">Above ₹10L</option>
+                </select>
+                <svg style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', width: 16, height: 16, color: '#94a3b8', pointerEvents: 'none' }} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+              </div>
+
+              {/* Streams */}
+              <div style={{ position: 'relative' }}>
+                <select value={selectedStream} onChange={e => setSelectedStream(e.target.value)} style={{ width: '100%', appearance: 'none', padding: '12px 16px', borderRadius: 14, border: '1px solid #e2e8f0', background: '#fff', color: '#475569', fontSize: 14, fontWeight: 600, outline: 'none', cursor: 'pointer', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
+                  <option value="">All Streams</option>
+                  <option value="Engineering">Engineering</option>
+                  <option value="Management">Management</option>
+                  <option value="Medical">Medical</option>
+                  <option value="Arts">Arts</option>
+                  <option value="Science">Science</option>
+                  <option value="Commerce">Commerce</option>
+                  <option value="Law">Law</option>
+                  <option value="Design">Design</option>
+                  <option value="Architecture">Architecture</option>
+                  <option value="Computer Applications">Computer Applications</option>
+                </select>
+                <svg style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', width: 16, height: 16, color: '#94a3b8', pointerEvents: 'none' }} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+              </div>
+            </div>
+            {/* Search Input */}
+            <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+              <svg style={{ position: 'absolute', left: 20, top: '50%', transform: 'translateY(-50%)', width: 22, height: 22, color: '#1D5D9B' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input 
+                type="text" 
+                placeholder="Search universities (e.g., VIT, Amrita, SRM...)" 
+                value={searchQuery} 
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    const params = new URLSearchParams();
+                    if (searchQuery) params.append('search', searchQuery);
+                    if (selectedState) params.append('state', selectedState);
+                    if (selectedFee) params.append('fee', selectedFee);
+                    if (selectedStream) params.append('course', selectedStream);
+                    window.location.href = `/universities?${params.toString()}`;
+                  }
+                }}
+                style={{
+                  width: '100%', padding: '16px 20px 16px 54px', borderRadius: 50,
+                  border: '2px solid #f97316', background: '#fff', color: '#1e293b',
+                  fontSize: 15, fontWeight: 500, outline: 'none',
+                  boxShadow: '0 4px 15px rgba(249,115,22,0.15)'
+                }} 
+              />
+              <Link href={`/universities?${new URLSearchParams({ ...(searchQuery && { search: searchQuery }), ...(selectedState && { state: selectedState }), ...(selectedFee && { fee: selectedFee }), ...(selectedStream && { course: selectedStream }) }).toString()}`} style={{
+                position: 'absolute', right: 8, top: '50%', transform: 'translateY(-50%)',
+                padding: '10px 24px', background: '#f97316', color: 'white',
+                borderRadius: 50, fontWeight: 700, fontSize: 14, textDecoration: 'none',
+                transition: 'all 0.2s', boxShadow: '0 4px 12px rgba(249,115,22,0.3)'
+              }}>
+                Search
+              </Link>
             </div>
           </div>
         </div>
@@ -536,32 +629,61 @@ export default function HomePage() {
                         onMouseLeave={e => e.currentTarget.style.color = 'var(--text-primary)'}>{uni.name}</h3>
                     </Link>
 
-                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 16 }}>
-                      {coursesArr.map((c: any) => (
-                        <span key={c.id || c.name} style={{ padding: '3px 10px', borderRadius: 6, fontSize: 11, background: 'rgba(234,88,12,0.08)', color: '#ea580c', fontWeight: 600, border: '1px solid rgba(234,88,12,0.15)' }}>{c.name?.replace('B.Tech in ', '') || c}</span>
-                      ))}
-                    </div>
+                    {/* Courses Removed */}
 
                     {/* Fee Grid */}
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6, marginBottom: 16, padding: '14px', borderRadius: 14, background: 'var(--stat-bg)', border: '1px solid var(--border-subtle)' }}>
-                      <div style={{ textAlign: 'center' }}>
-                        <div style={{ fontSize: 10, color: 'var(--text-faint)', marginBottom: 3, textTransform: 'uppercase', fontWeight: 600, letterSpacing: 0.5 }}>App Fee</div>
-                        <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--secondary)' }}>{feeDisplay}</div>
+                    <div style={{ display: 'flex', gap: 4, marginBottom: 16, padding: '12px 8px', borderRadius: 14, background: 'var(--stat-bg)', border: '1px solid var(--border-subtle)' }}>
+                      <div style={{ flex: 1, textAlign: 'center' }}>
+                        <div style={{ fontSize: 9, color: 'var(--text-faint)', marginBottom: 2, textTransform: 'uppercase', fontWeight: 600, letterSpacing: 0.3 }}>App Fee</div>
+                        <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--secondary)' }}>{feeDisplay}</div>
                       </div>
-                      <div style={{ textAlign: 'center', borderLeft: '1px solid var(--border-subtle)', borderRight: '1px solid var(--border-subtle)' }}>
-                        <div style={{ fontSize: 10, color: 'var(--text-faint)', marginBottom: 3, textTransform: 'uppercase', fontWeight: 600, letterSpacing: 0.5 }}>Tuition</div>
-                        <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--primary-light)' }}>{tuitionDisplay}</div>
+                      <div style={{ flex: 1, textAlign: 'center', borderLeft: '1px solid var(--border-subtle)', borderRight: '1px solid var(--border-subtle)', padding: '0 4px' }}>
+                        <div style={{ fontSize: 9, color: 'var(--text-faint)', marginBottom: 2, textTransform: 'uppercase', fontWeight: 600, letterSpacing: 0.3 }}>Tuition</div>
+                        <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--primary-light)' }}>{tuitionDisplay}</div>
                       </div>
-                      <div style={{ textAlign: 'center' }}>
-                        <div style={{ fontSize: 10, color: 'var(--text-faint)', marginBottom: 3, textTransform: 'uppercase', fontWeight: 600, letterSpacing: 0.5 }}>Accept</div>
-                        <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--success)' }}>{acceptDisplay}</div>
+                      <div style={{ flex: 1, textAlign: 'center' }}>
+                        <div style={{ fontSize: 9, color: 'var(--text-faint)', marginBottom: 2, textTransform: 'uppercase', fontWeight: 600, letterSpacing: 0.3 }}>Accept</div>
+                        <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--success)' }}>{acceptDisplay}</div>
                       </div>
                     </div>
+
+                    {/* Package Grid */}
+                    {(uni.highest_package || uni.average_package || uni.lowest_package) && (
+                      <div style={{ display: 'flex', gap: 4, marginBottom: 16, padding: 10, borderRadius: 10, background: 'linear-gradient(135deg, rgba(139,92,246,0.04), rgba(99,102,241,0.04))', border: '1px solid rgba(139,92,246,0.08)' }}>
+                        <div style={{ flex: 1, textAlign: 'center' }}>
+                          <div style={{ fontSize: 9, color: '#8b5cf6', marginBottom: 2, fontWeight: 600, letterSpacing: 0.2 }}>Highest Pkg</div>
+                          <div style={{ fontSize: 11, fontWeight: 700, color: '#7c3aed' }}>{uni.highest_package || 'N/A'}</div>
+                        </div>
+                        <div style={{ flex: 1, textAlign: 'center', borderLeft: '1px solid rgba(139,92,246,0.12)', borderRight: '1px solid rgba(139,92,246,0.12)', padding: '0 2px' }}>
+                          <div style={{ fontSize: 9, color: '#8b5cf6', marginBottom: 2, fontWeight: 600, letterSpacing: 0.2 }}>Avg Pkg</div>
+                          <div style={{ fontSize: 11, fontWeight: 700, color: '#7c3aed' }}>{uni.average_package || 'N/A'}</div>
+                        </div>
+                        <div style={{ flex: 1, textAlign: 'center' }}>
+                          <div style={{ fontSize: 9, color: '#8b5cf6', marginBottom: 2, fontWeight: 600, letterSpacing: 0.2 }}>Lowest Pkg</div>
+                          <div style={{ fontSize: 11, fontWeight: 700, color: '#7c3aed' }}>{uni.lowest_package || 'N/A'}</div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* WhatsApp Direct Apply Button */}
+                    <a href={`https://wa.me/919999999999?text=${encodeURIComponent(`I want to apply to ${uni.name} directly.`)}`} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, width: '100%', padding: '10px', borderRadius: 12, background: '#25D366', color: 'white', fontSize: 13, fontWeight: 700, textDecoration: 'none', marginBottom: 12, transition: 'all 0.3s', boxShadow: '0 4px 12px rgba(37,211,102,0.2)' }} onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'} onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                      </svg>
+                      Direct Apply via WhatsApp
+                    </a>
 
                     {/* Action Buttons */}
                     <div style={{ marginTop: 'auto', display: 'flex', gap: 8 }}>
                       <button
                         onClick={() => {
+                          const token = localStorage.getItem('token');
+                          if (!token) {
+                            if (window.confirm('Please Sign In or Sign Up to add universities to your application. Click OK to login.')) {
+                              window.location.href = '/login';
+                            }
+                            return;
+                          }
                           const cart = JSON.parse(localStorage.getItem('w2v_cart') || '[]');
                           const cartData = JSON.parse(localStorage.getItem('w2v_cart_data') || '[]');
                           if (!cart.includes(uni.id)) {
@@ -586,18 +708,9 @@ export default function HomePage() {
                         onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(29,93,155,0.3)'; }}
                         onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(29,93,155,0.2)'; }}
                       >
-                        Apply Now →
+                        View Details →
                       </Link>
                     </div>
-                    <a href={`https://wa.me/919999999999?text=${encodeURIComponent(`I want to apply to ${uni.name} directly.`)}`}
-                      target="_blank" rel="noopener noreferrer"
-                      style={{ marginTop: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '11px', borderRadius: 12, background: '#25D366', color: 'white', fontSize: 12, fontWeight: 700, textDecoration: 'none', transition: 'all 0.3s', boxShadow: '0 4px 12px rgba(37,211,102,0.2)' }}
-                      onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(37,211,102,0.3)'; }}
-                      onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(37,211,102,0.2)'; }}
-                    >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-                      Direct Apply
-                    </a>
                   </div>
                 </div>
                 );
@@ -657,6 +770,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
 
 
       {/* ═══════════ BROWSE BY STATE ═══════════ */}

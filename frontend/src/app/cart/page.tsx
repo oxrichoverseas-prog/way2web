@@ -11,7 +11,7 @@ const defaultCart = [
   { id: '3', name: 'IIT Delhi', country: 'India', fee: 25, currency: 'USD', course: 'Data Science' },
 ];
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'https://way2vidyalaya.in/api';
+const API = process.env.NEXT_PUBLIC_API_URL || '/api';
 
 // Dynamically load Razorpay SDK
 function loadRazorpayScript(): Promise<boolean> {
@@ -583,71 +583,6 @@ export default function CartPage() {
                   </div>
                 </div>
 
-                {/* Payment Method */}
-                <div style={{ marginBottom: 24 }}>
-                  <label style={{ color: textMuted, fontSize: 13, fontWeight: 500, display: 'block', marginBottom: 12 }}>Payment Method</label>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    {[
-                      { id: 'razorpay', label: 'Razorpay', desc: 'UPI, Cards, NetBanking' },
-                      { id: 'stripe', label: 'Stripe', desc: 'International Cards' },
-                    ].map(pm => (
-                      <button key={pm.id} onClick={() => setPaymentMethod(pm.id)}
-                        style={{
-                          width: '100%',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 12,
-                          padding: '14px 16px',
-                          borderRadius: 14,
-                          border: `1px solid ${paymentMethod === pm.id ? activeGatewayBorder : inactiveGatewayBorder}`,
-                          background: paymentMethod === pm.id ? activeGatewayBg : inactiveGatewayBg,
-                          cursor: 'pointer',
-                          transition: 'all 0.2s',
-                          textAlign: 'left',
-                        }}
-                        onMouseEnter={e => { if (paymentMethod !== pm.id) e.currentTarget.style.borderColor = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(99,102,241,0.12)'; }}
-                        onMouseLeave={e => { if (paymentMethod !== pm.id) e.currentTarget.style.borderColor = inactiveGatewayBorder; }}
-                      >
-                        <div style={{
-                          width: 18, height: 18, borderRadius: '50%',
-                          border: `2px solid ${paymentMethod === pm.id ? '#818cf8' : (isDark ? '#535c99' : '#858bb8')}`,
-                          background: paymentMethod === pm.id ? '#6366f1' : 'transparent',
-                          transition: 'all 0.2s',
-                          flexShrink: 0,
-                        }} />
-                        <div>
-                          <div style={{ color: textPrimary, fontSize: 14, fontWeight: 600 }}>{pm.label}</div>
-                          <div style={{ color: textFaint, fontSize: 12, marginTop: 1 }}>{pm.desc}</div>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Message */}
-                {payMsg && (
-                  <div style={{
-                    padding: '12px 16px', borderRadius: 12, marginBottom: 16, fontSize: 13, fontWeight: 500, lineHeight: 1.5,
-                    background: payMsg.includes('successful') || payMsg.includes('🎉')
-                      ? (isDark ? 'rgba(52,211,153,0.12)' : 'rgba(5,150,105,0.08)')
-                      : payMsg.includes('cancelled')
-                        ? (isDark ? 'rgba(251,191,36,0.1)' : 'rgba(245,158,11,0.06)')
-                        : (isDark ? 'rgba(251,113,133,0.12)' : 'rgba(225,29,72,0.08)'),
-                    color: payMsg.includes('successful') || payMsg.includes('🎉')
-                      ? (isDark ? '#34d399' : '#059669')
-                      : payMsg.includes('cancelled')
-                        ? (isDark ? '#fbbf24' : '#d97706')
-                        : (isDark ? '#fb7185' : '#e11d48'),
-                    border: `1px solid ${payMsg.includes('successful') || payMsg.includes('🎉')
-                      ? 'rgba(52,211,153,0.15)'
-                      : payMsg.includes('cancelled')
-                        ? 'rgba(251,191,36,0.15)'
-                        : 'rgba(251,113,133,0.15)'}`,
-                  }}>
-                    {payMsg}
-                  </div>
-                )}
-
                 {/* Action Buttons */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   <Link href="/apply" style={{
@@ -668,33 +603,12 @@ export default function CartPage() {
                     boxShadow: '0 4px 16px rgba(29,93,155,0.3)',
                     transition: 'all 0.3s',
                   }}>
-                    📝 Fill Application & Pay →
+                    📝 Fill Application & Submit →
                   </Link>
-
-                  <button onClick={handlePay} disabled={paying || items.length === 0}
-                  style={{
-                    width: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: 10,
-                    padding: '14px 24px',
-                    fontSize: 14,
-                    fontWeight: 600,
-                    border: `1px solid ${cardBorder}`,
-                    borderRadius: 14,
-                    cursor: paying ? 'not-allowed' : 'pointer',
-                    background: 'transparent',
-                    color: textSecondary,
-                    transition: 'all 0.3s',
-                    opacity: paying ? 0.7 : 1,
-                  }}>
-                    {paying ? 'Processing...' : `Or Pay ${cs}${total} Directly`}
-                  </button>
                 </div>
 
                 <p style={{ color: textFaint, fontSize: 12, textAlign: 'center', marginTop: 12 }}>
-                  🔒 Secure payment powered by {paymentMethod === 'razorpay' ? 'Razorpay' : 'Stripe'}
+                  🔒 Your data is secure and encrypted
                 </p>
               </div>
             </div>

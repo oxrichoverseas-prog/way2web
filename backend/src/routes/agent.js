@@ -34,7 +34,12 @@ router.get('/profile', authenticate, isAgent, async (req, res) => {
           mobile_number: agent.mobile_number,
           city: agent.city,
           status: agent.status,
+          level: agent.level,
           wallet_balance: parseFloat(agent.wallet_balance || 0),
+          bank_name: agent.bank_name,
+          bank_account_number: agent.bank_account_number,
+          bank_ifsc: agent.bank_ifsc,
+          bank_full_name: agent.bank_full_name,
           createdAt: agent.createdAt,
         },
         stats: {
@@ -50,6 +55,32 @@ router.get('/profile', authenticate, isAgent, async (req, res) => {
   }
 });
 
+// ===== UPDATE PROFILE (including bank details) =====
+router.put('/profile', authenticate, isAgent, async (req, res) => {
+  try {
+    const agent = await Agent.findByPk(req.userId);
+    if (!agent) return res.status(404).json({ success: false, message: 'Agent not found.' });
+
+    const { full_name, city, experience, bank_name, bank_account_number, bank_ifsc, bank_full_name } = req.body;
+
+    if (full_name) agent.full_name = full_name;
+    if (city) agent.city = city;
+    if (experience !== undefined) agent.experience = experience;
+    
+    // Bank details
+    if (bank_name !== undefined) agent.bank_name = bank_name;
+    if (bank_account_number !== undefined) agent.bank_account_number = bank_account_number;
+    if (bank_ifsc !== undefined) agent.bank_ifsc = bank_ifsc;
+    if (bank_full_name !== undefined) agent.bank_full_name = bank_full_name;
+
+    await agent.save();
+    res.json({ success: true, message: 'Profile updated successfully!', data: agent });
+  } catch (error) {
+    console.error('Agent profile update error:', error);
+    res.status(500).json({ success: false, message: 'Server error updating profile.' });
+  }
+});
+
 // ===== UNIVERSITIES WITH COMMISSION =====
 router.get('/universities', authenticate, isAgent, async (req, res) => {
   try {
@@ -61,7 +92,7 @@ router.get('/universities', authenticate, isAgent, async (req, res) => {
     const { count, rows } = await University.findAndCountAll({
       where,
       include: [{ model: Course, as: 'courses', attributes: ['id', 'name', 'duration', 'tuition_fee', 'tuition_fee_currency'] }],
-      attributes: ['id', 'name', 'city', 'country', 'state', 'logo', 'commission_amount', 'tuition_fee_min', 'tuition_fee_max', 'tuition_fee_currency'],
+      attributes: ['id', 'name', 'city', 'country', 'state', 'logo', 'commission_amount', 'commission_level_1', 'commission_level_2', 'commission_level_3', 'tuition_fee_min', 'tuition_fee_max', 'tuition_fee_currency'],
       limit: parseInt(limit),
       offset: parseInt(offset),
       order: [['name', 'ASC']],

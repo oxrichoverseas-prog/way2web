@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'https://way2vidyalaya.in/api';
+const API = process.env.NEXT_PUBLIC_API_URL || '/api';
 
 export default function PredictorPage() {
   const [step, setStep] = useState(1); // 1=basic, 2=academic, 3=preferences, 4=otp, 5=results
@@ -18,7 +18,7 @@ export default function PredictorPage() {
   const [form, setForm] = useState({
     full_name: '', mobile_number: '', email: '', state: '', city: '',
     tenth_percentage: '', twelfth_percentage: '',
-    entrance_exam: '', entrance_rank: '', entrance_score: '',
+    entrance_exam: '', other_entrance_exam: '', entrance_rank: '', entrance_score: '',
     preferred_course: '', budget_min: '', budget_max: '',
     preferred_location: '', college_type: 'any',
   });
@@ -236,6 +236,14 @@ export default function PredictorPage() {
                   <option value="OTHER" style={{ background: '#fff', color: '#1e293b' }}>Other</option>
                 </select>
               </div>
+              {form.entrance_exam === 'OTHER' && (
+                <div>
+                  <label style={labelStyle}>Other Exam Name</label>
+                  <input value={form.other_entrance_exam} onChange={e => set('other_entrance_exam', e.target.value)} placeholder="Enter exam name" style={inputStyle}
+                    onFocus={e => e.currentTarget.style.borderColor = 'rgba(99,102,241,0.5)'}
+                    onBlur={e => e.currentTarget.style.borderColor = '#cbd5e1'} />
+                </div>
+              )}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                 <div>
                   <label style={labelStyle}>Rank</label>

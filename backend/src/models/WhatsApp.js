@@ -137,6 +137,12 @@ const WhatsAppLog = sequelize.define('whatsapp_logs', {
     allowNull: true,
     comment: 'Additional context data'
   }
+}, {
+  indexes: [
+    { fields: ['alert_key'] },
+    { fields: ['phone_number'] },
+    { fields: ['status'] }
+  ]
 });
 
 module.exports = { WhatsAppConfig, WhatsAppAlert, WhatsAppLog };

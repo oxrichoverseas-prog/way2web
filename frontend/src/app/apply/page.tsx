@@ -3,18 +3,9 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'https://way2vidyalaya.in/api';
+const API = process.env.NEXT_PUBLIC_API_URL || '/api';
 
-function loadRazorpayScript(): Promise<boolean> {
-  return new Promise((resolve) => {
-    if (typeof window !== 'undefined' && (window as any).Razorpay) { resolve(true); return; }
-    const script = document.createElement('script');
-    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-    script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
-    document.body.appendChild(script);
-  });
-}
+
 
 const courseOptions = ['B.Tech', 'BBA', 'BCA', 'B.TECH + M.TECH (INTEGRATED 5 YEARS COURSE)', 'BBA + MBA (Integrated)', 'Other'];
 
@@ -235,127 +226,22 @@ export default function ApplyPage() {
       const applicationId = data.data.id;
       const applicationNumber = data.data.application_number;
       const trackingId = data.data.tracking_id;
-      const amount = getApplicationFee();
 
-      // Step 2: Load Razorpay and open payment
-      setPaymentStep('paying');
-      const razorpayLoaded = await loadRazorpayScript();
-
-      if (!razorpayLoaded) {
-        setError('Failed to load payment gateway. Please refresh and try again.');
-        setSubmitting(false);
-        setPaymentStep('idle');
-        return;
-      }
-
-      // Try to get Razorpay key
-      let razorpayKeyId = '';
+      // Skip payment entirely, mark as confirmed directly
+      setPaymentStep('confirming');
       try {
-        const configRes = await fetch(`${API}/payments/config`);
-        const configData = await configRes.json();
-        if (configData.success && configData.data?.razorpay_key_id) {
-          razorpayKeyId = configData.data.razorpay_key_id;
-        }
-      } catch {}
-
-      // Try backend order creation if user is logged in
-      let orderId = '';
-      let paymentDbId = '';
-
-      if (token && razorpayKeyId) {
-        try {
-          const orderRes = await fetch(`${API}/payments/razorpay/order`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-            body: JSON.stringify({ amount, currency: 'INR', description: `Application fee - ${applicationNumber}` }),
-          });
-          const orderData = await orderRes.json();
-          if (orderData.success && orderData.data) {
-            orderId = orderData.data.order_id;
-            paymentDbId = orderData.data.payment_id;
-            if (orderData.data.key_id) razorpayKeyId = orderData.data.key_id;
-          }
-        } catch {}
+        await fetch(`${API}/master-applications/payment-confirm`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ application_id: applicationId, amount: 0, razorpay_payment_id: 'FREE', razorpay_order_id: '' }),
+        });
+      } catch (err) {
+        console.error('Failed to confirm free payment', err);
       }
-
-      if (!razorpayKeyId) {
-        // No Razorpay key configured — skip payment, show success directly
-        setPaymentStep('confirming');
-        try {
-          await fetch(`${API}/master-applications/payment-confirm`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ application_id: applicationId, amount: 0, razorpay_payment_id: 'FREE', razorpay_order_id: '' }),
-          });
-        } catch {}
-        setSuccess({ number: applicationNumber, trackingId });
-        setSubmitting(false);
-        setPaymentStep('idle');
-        return;
-      }
-
-      // Open Razorpay checkout
-      const options: any = {
-        key: razorpayKeyId,
-        amount: orderId ? undefined : amount * 100,
-        currency: 'INR',
-        name: 'Way2Vidyalaya',
-        description: `Application Fee - ${applicationNumber}`,
-        ...(orderId ? { order_id: orderId } : {}),
-        handler: async (response: any) => {
-          // Step 3: Confirm payment
-          setPaymentStep('confirming');
-          try {
-            // Verify with backend if we have order
-            if (orderId && token) {
-              await fetch(`${API}/payments/razorpay/verify`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-                body: JSON.stringify({
-                  razorpay_order_id: response.razorpay_order_id,
-                  razorpay_payment_id: response.razorpay_payment_id,
-                  razorpay_signature: response.razorpay_signature,
-                  payment_id: paymentDbId,
-                }),
-              });
-            }
-            // Confirm payment on master application
-            await fetch(`${API}/master-applications/payment-confirm`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                application_id: applicationId,
-                razorpay_payment_id: response.razorpay_payment_id || '',
-                razorpay_order_id: response.razorpay_order_id || '',
-                amount,
-              }),
-            });
-            setSuccess({ number: applicationNumber, trackingId });
-          } catch {
-            setSuccess({ number: applicationNumber, trackingId });
-          }
-          setSubmitting(false);
-          setPaymentStep('idle');
-        },
-        modal: {
-          ondismiss: () => {
-            setError('Payment was cancelled. Your application has been saved. You can complete payment later by contacting us.');
-            setSubmitting(false);
-            setPaymentStep('idle');
-          },
-        },
-        prefill: { name: form.full_name, email: form.email, contact: form.mobile_numbers.split(',')[0]?.trim() },
-        theme: { color: '#1D5D9B' },
-        notes: { application_number: applicationNumber, application_id: String(applicationId) },
-      };
-
-      const rzp = new (window as any).Razorpay(options);
-      rzp.on('payment.failed', (resp: any) => {
-        setError(`Payment failed: ${resp.error?.description || 'Unknown error'}. Your application is saved. Contact us to retry.`);
-        setSubmitting(false);
-        setPaymentStep('idle');
-      });
-      rzp.open();
+      
+      setSuccess({ number: applicationNumber, trackingId });
+      setSubmitting(false);
+      setPaymentStep('idle');
     } catch {
       setError('Network error. Please try again.');
       setSubmitting(false);
@@ -450,10 +336,10 @@ export default function ApplyPage() {
         <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '100px 20px 40px', background: 'var(--bg-primary, #f8fafc)' }}>
           <div style={{ ...cardStyle, maxWidth: 600, textAlign: 'center', padding: '48px 40px' }}>
             <div style={{ width: 80, height: 80, borderRadius: '50%', background: 'linear-gradient(135deg, #10b981, #34d399)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', fontSize: 36, boxShadow: '0 8px 24px rgba(16,185,129,0.3)' }}>✓</div>
-            <h1 style={{ fontSize: 28, fontWeight: 800, color: 'var(--text-primary, #111)', marginBottom: 8 }}>Application Submitted & Payment Done! 🎉</h1>
+            <h1 style={{ fontSize: 28, fontWeight: 800, color: 'var(--text-primary, #111)', marginBottom: 8 }}>Thanks for submitting your application to way2Vidyalaya 🎉</h1>
             <p style={{ fontSize: 15, color: 'var(--text-muted, #6b7280)', marginBottom: 24, lineHeight: 1.7 }}>
-              Your master application has been received and payment confirmed.<br />
-              Our team will process your applications and send receipts via WhatsApp.
+              Your master application has been received.<br />
+              Our team will process your applications and send updates via WhatsApp.
             </p>
 
             <div className="apply-success-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
@@ -785,9 +671,8 @@ export default function ApplyPage() {
                 boxShadow: submitting ? 'none' : '0 4px 16px rgba(16,185,129,0.3)',
               }}>
                 {paymentStep === 'submitting' ? '📝 Saving Application...' :
-                 paymentStep === 'paying' ? '💳 Opening Payment...' :
-                 paymentStep === 'confirming' ? '✅ Confirming Payment...' :
-                 `💳 Submit & Pay ₹${getApplicationFee()}`}
+                 paymentStep === 'confirming' ? '✅ Confirming...' :
+                 `📝 Submit Application`}
               </button>
             )}
           </div>

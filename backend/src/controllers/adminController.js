@@ -1,6 +1,7 @@
-const { Student, Admin, University, Application, Payment, Lead, Notification, Message } = require('../models');
+const { Student, Admin, University, Application, Payment, Lead, Notification, Message, Agent } = require('../models');
 const { Op } = require('sequelize');
 const { sequelize } = require('../config/database');
+const NotificationService = require('../services/notificationService');
 
 exports.getDashboardStats = async (req, res) => {
   try {
@@ -42,11 +43,11 @@ exports.getStudents = async (req, res) => {
 
 exports.createStudent = async (req, res) => {
   try {
-    const { first_name, last_name, email, password, phone, country } = req.body;
+    const { first_name, last_name, email, password, phone, country, bank_name, bank_account_number, bank_ifsc, bank_full_name } = req.body;
     if (!first_name || !last_name || !email || !password) return res.status(400).json({ success: false, message: 'Missing required fields.' });
     const existing = await Student.findOne({ where: { email } });
     if (existing) return res.status(409).json({ success: false, message: 'Email already exists.' });
-    const student = await Student.create({ first_name, last_name, email, password, phone, country });
+    const student = await Student.create({ first_name, last_name, email, password, phone, country, bank_name, bank_account_number, bank_ifsc, bank_full_name });
     res.status(201).json({ success: true, data: student });
   } catch (error) {
     res.status(500).json({ success: false, message: 'Server error.' });
@@ -58,7 +59,7 @@ exports.updateStudent = async (req, res) => {
     const student = await Student.findByPk(req.params.id);
     if (!student) return res.status(404).json({ success: false, message: 'Student not found.' });
     const updates = {};
-    ['first_name', 'last_name', 'email', 'phone', 'country'].forEach(f => {
+    ['first_name', 'last_name', 'email', 'phone', 'country', 'bank_name', 'bank_account_number', 'bank_ifsc', 'bank_full_name'].forEach(f => {
       if (req.body[f] !== undefined) updates[f] = req.body[f];
     });
     if (req.body.is_active !== undefined) updates.is_active = (req.body.is_active === true || req.body.is_active === 'true');
@@ -166,10 +167,20 @@ exports.resetAdminPassword = async (req, res) => {
 
 exports.sendNotification = async (req, res) => {
   try {
-    const { user_type, user_id, title, message, type } = req.body;
+    const { user_type, user_id, title, message, type, is_broadcast } = req.body;
+    
+    if (is_broadcast) {
+      const success = await NotificationService.broadcast(user_type, title, message, type || 'info');
+      if (success) return res.status(201).json({ success: true, message: 'Broadcast notifications sent successfully.' });
+      else return res.status(500).json({ success: false, message: 'Failed to send broadcast.' });
+    }
+
+    if (!user_id) return res.status(400).json({ success: false, message: 'User ID is required for individual notifications.' });
+
     const notification = await Notification.create({ user_type, user_id, title, message, type: type || 'info' });
-    res.status(201).json({ success: true, data: notification });
+    res.status(201).json({ success: true, data: notification, message: 'Notification sent successfully.' });
   } catch (error) {
+    console.error('Send notification error:', error);
     res.status(500).json({ success: false, message: 'Server error.' });
   }
 };

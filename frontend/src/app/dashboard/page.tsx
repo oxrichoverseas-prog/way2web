@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useState, useEffect, useCallback } from 'react';
 import { useCurrency } from '@/lib/useCurrency';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'https://way2vidyalaya.in/api';
+const API = process.env.NEXT_PUBLIC_API_URL || '/api';
 const getToken = () => typeof window !== 'undefined' ? localStorage.getItem('token') : null;
 const authHeaders = () => ({ 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` });
 
@@ -17,9 +17,11 @@ async function api(path: string, opts?: any) {
 
 const sidebarItems = [
   { id: 'overview', label: 'Overview', icon: '📊' },
+  { id: 'notifications', label: 'Notifications', icon: '🔔' },
   { id: 'applications', label: 'Applications', icon: '📋' },
   { id: 'universities', label: 'My Universities', icon: '🏛️' },
   { id: 'documents', label: 'Documents', icon: '📁' },
+  { id: 'receipts', label: 'Admission Confirmation Receipt', icon: '🧾' },
   { id: 'payments', label: 'Payments', icon: '💳' },
   { id: 'loans', label: 'Loan Requests', icon: '🏦' },
   { id: 'messages', label: 'Messages', icon: '💬' },
@@ -30,11 +32,26 @@ export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState('overview');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [user, setUser] = useState<any>(null);
+  const [siteSettings, setSiteSettings] = useState<any>({});
+  const [unreadCount, setUnreadCount] = useState(0);
 
   useEffect(() => {
     const stored = localStorage.getItem('user');
     if (stored) setUser(JSON.parse(stored));
     document.documentElement.setAttribute('data-theme', 'light');
+
+    // Fetch public settings for logo & notifications
+    (async () => {
+      try {
+        const res = await fetch(`${API}/settings/public`);
+        const data = await res.json();
+        if (data.success) setSiteSettings(data.data);
+
+        // Fetch unread count
+        const notifR = await api('/auth/notifications?limit=1');
+        if (notifR.success) setUnreadCount(notifR.data.unreadCount);
+      } catch {}
+    })();
   }, []);
 
   const handleLogout = () => { localStorage.removeItem('token'); localStorage.removeItem('user'); window.location.href = '/login'; };
@@ -93,12 +110,18 @@ export default function DashboardPage() {
         transition: 'all 0.3s',
         boxShadow: isDark ? '4px 0 24px rgba(0,0,0,0.3)' : '4px 0 24px rgba(99,102,241,0.04)',
       }}>
-        <div style={{ padding: '24px 20px', borderBottom: `1px solid ${sidebarBorder}` }}>
+        <div style={{ padding: '24px 20px', borderBottom: `1px solid ${sidebarBorder}`, background: isDark ? 'linear-gradient(135deg, #0c1036, #111640)' : 'linear-gradient(135deg, #1D5D9B, #2a6fad)' }}>
           <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' }}>
-            <div style={{ width: 40, height: 40, borderRadius: 12, background: 'linear-gradient(135deg, #6366f1, #a855f7, #06b6d4)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 16px rgba(99,102,241,0.35)' }}>
-              <span style={{ color: '#fff', fontWeight: 800, fontSize: 18 }}>W</span>
-            </div>
-            <span style={{ color: textPrimary, fontWeight: 700, fontSize: 17 }}>OXRICH</span>
+            {siteSettings.site_logo ? (
+              <img src={`${API.replace('/api', '')}${siteSettings.site_logo}`} alt="Logo" style={{ height: 44, width: 'auto', objectFit: 'contain' }} />
+            ) : (
+              <>
+                <div style={{ width: 40, height: 40, borderRadius: 12, background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 16px rgba(0,0,0,0.15)' }}>
+                  <span style={{ color: '#fff', fontWeight: 800, fontSize: 18 }}>W</span>
+                </div>
+                <span style={{ color: '#ffffff', fontWeight: 700, fontSize: 17 }}>OXRICH</span>
+              </>
+            )}
           </Link>
         </div>
 
@@ -118,7 +141,15 @@ export default function DashboardPage() {
               onMouseLeave={e => { if (activeTab !== item.id) e.currentTarget.style.background = 'transparent'; }}
             >
               <span style={{ fontSize: 18 }}>{item.icon}</span>
-              {item.label}
+              <span style={{ flex: 1 }}>{item.label}</span>
+              {item.id === 'notifications' && unreadCount > 0 && (
+                <span style={{ 
+                  background: '#ef4444', color: '#fff', fontSize: 10, fontWeight: 700, 
+                  padding: '2px 6px', borderRadius: 10, minWidth: 20, textAlign: 'center' 
+                }}>
+                  {unreadCount > 99 ? '99+' : unreadCount}
+                </span>
+              )}
             </button>
           ))}
         </nav>
@@ -189,9 +220,11 @@ export default function DashboardPage() {
         {/* Content */}
         <main className="dashboard-content" style={{ flex: 1, padding: 32 }}>
           {activeTab === 'overview' && <OverviewTab S={S} setActiveTab={setActiveTab} />}
+          {activeTab === 'notifications' && <NotificationsTab S={S} setUnreadCount={setUnreadCount} />}
           {activeTab === 'applications' && <ApplicationsTab S={S} />}
           {activeTab === 'universities' && <MyUniversitiesTab S={S} />}
           {activeTab === 'documents' && <DocumentsTab S={S} />}
+          {activeTab === 'receipts' && <ReceiptsTab S={S} />}
           {activeTab === 'payments' && <PaymentsTab S={S} />}
           {activeTab === 'loans' && <LoansTab S={S} />}
           {activeTab === 'messages' && <MessagesTab S={S} />}
@@ -690,7 +723,7 @@ function MyUniversitiesTab({ S }: { S: any }) {
   const [tab, setTab] = useState<'applied' | 'cart' | 'browse'>('applied');
   const cs = S.cs || '₹';
 
-  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'https://way2vidyalaya.in/api').replace('/api', '');
+  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || '/api').replace('/api', '');
 
   useEffect(() => {
     (async () => {
@@ -1245,12 +1278,26 @@ function PaymentsTab({ S }: { S: any }) {
 
 /* ===== PROFILE TAB ===== */
 function ProfileTab({ S, user, setUser }: { S: any; user: any; setUser: (u: any) => void }) {
-  const [form, setForm] = useState({ first_name: '', last_name: '', phone: '', country: '', city: '', nationality: '' });
+  const [form, setForm] = useState({ first_name: '', last_name: '', phone: '', country: '', city: '', nationality: '', bank_name: '', bank_account_number: '', bank_ifsc: '', bank_full_name: '' });
   const [msg, setMsg] = useState('');
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+
+  const API_BASE = process.env.NEXT_PUBLIC_API_URL || '/api';
 
   useEffect(() => {
-    if (user) setForm({ first_name: user.first_name || '', last_name: user.last_name || '', phone: user.phone || '', country: user.country || '', city: user.city || '', nationality: user.nationality || '' });
+    if (user) setForm({ 
+      first_name: user.first_name || '', 
+      last_name: user.last_name || '', 
+      phone: user.phone || '', 
+      country: user.country || '', 
+      city: user.city || '', 
+      nationality: user.nationality || '',
+      bank_name: user.bank_name || '',
+      bank_account_number: user.bank_account_number || '',
+      bank_ifsc: user.bank_ifsc || '',
+      bank_full_name: user.bank_full_name || ''
+    });
   }, [user]);
 
   const handleSave = async () => {
@@ -1266,6 +1313,43 @@ function ProfileTab({ S, user, setUser }: { S: any; user: any; setUser: (u: any)
     setTimeout(() => setMsg(''), 3000);
   };
 
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      setMsg('Photo must be less than 5MB.'); setTimeout(() => setMsg(''), 4000); return;
+    }
+    setUploading(true);
+    try {
+      const token = localStorage.getItem('token');
+      const fd = new FormData();
+      fd.append('photo', file);
+      const res = await fetch(`${API_BASE}/auth/profile/photo`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+        body: fd,
+      });
+      const data = await res.json();
+      if (data.success) {
+        setMsg('Profile photo updated!');
+        const updated = { ...user, profile_image: data.data.profile_image };
+        setUser(updated);
+        localStorage.setItem('user', JSON.stringify(updated));
+      } else {
+        setMsg(data.message || 'Photo upload failed.');
+      }
+    } catch {
+      setMsg('Failed to upload photo.');
+    }
+    setUploading(false);
+    setTimeout(() => setMsg(''), 3000);
+    e.target.value = '';
+  };
+
+  const photoUrl = user?.profile_image
+    ? `${API_BASE.replace('/api', '')}${user.profile_image}`
+    : null;
+
   const inputStyle: React.CSSProperties = {
     width: '100%', padding: '12px 16px', borderRadius: 12, border: `1px solid ${S.inputBorder}`,
     background: S.inputBg, color: S.textPrimary, fontSize: 14, outline: 'none', transition: 'all 0.2s',
@@ -1274,15 +1358,52 @@ function ProfileTab({ S, user, setUser }: { S: any; user: any; setUser: (u: any)
   return (
     <div style={{ maxWidth: 680, display: 'flex', flexDirection: 'column', gap: 20 }}>
       <h2 style={{ color: S.textPrimary, fontSize: 20, fontWeight: 800 }}>Profile Settings</h2>
-      {msg && <div style={{ padding: '12px 18px', borderRadius: 12, background: msg.includes('success') ? 'rgba(52,211,153,0.12)' : 'rgba(251,113,133,0.12)', color: msg.includes('success') ? '#34d399' : '#fb7185', fontSize: 13, fontWeight: 500, border: `1px solid ${msg.includes('success') ? 'rgba(52,211,153,0.15)' : 'rgba(251,113,133,0.15)'}` }}>{msg}</div>}
+      {msg && <div style={{ padding: '12px 18px', borderRadius: 12, background: msg.includes('success') || msg.includes('updated') ? 'rgba(52,211,153,0.12)' : 'rgba(251,113,133,0.12)', color: msg.includes('success') || msg.includes('updated') ? '#34d399' : '#fb7185', fontSize: 13, fontWeight: 500, border: `1px solid ${msg.includes('success') || msg.includes('updated') ? 'rgba(52,211,153,0.15)' : 'rgba(251,113,133,0.15)'}` }}>{msg}</div>}
       <div style={{ ...S.card, padding: 32 }}>
+        {/* Profile Photo + Info */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 20, marginBottom: 28 }}>
-          <div style={{ width: 72, height: 72, borderRadius: 20, background: 'linear-gradient(135deg, #6366f1, #a855f7, #06b6d4)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 24px rgba(99,102,241,0.3)' }}>
-            <span style={{ color: '#fff', fontSize: 28, fontWeight: 800 }}>{user?.first_name?.[0] || 'S'}</span>
+          <div style={{ position: 'relative' }}>
+            <label style={{ cursor: 'pointer', display: 'block' }}>
+              <input type="file" accept="image/jpeg,image/png,image/webp" style={{ display: 'none' }} onChange={handlePhotoUpload} />
+              {photoUrl ? (
+                <img src={photoUrl} alt="Profile" style={{
+                  width: 80, height: 80, borderRadius: 22, objectFit: 'cover',
+                  border: '3px solid rgba(99,102,241,0.2)',
+                  boxShadow: '0 8px 24px rgba(99,102,241,0.2)',
+                }} />
+              ) : (
+                <div style={{
+                  width: 80, height: 80, borderRadius: 22,
+                  background: 'linear-gradient(135deg, #6366f1, #a855f7, #06b6d4)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  boxShadow: '0 8px 24px rgba(99,102,241,0.3)',
+                }}>
+                  <span style={{ color: '#fff', fontSize: 30, fontWeight: 800 }}>{user?.first_name?.[0] || 'S'}</span>
+                </div>
+              )}
+              {/* Camera overlay */}
+              <div style={{
+                position: 'absolute', bottom: -2, right: -2,
+                width: 28, height: 28, borderRadius: '50%',
+                background: 'linear-gradient(135deg, #6366f1, #a855f7)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                border: '2px solid white', boxShadow: '0 2px 8px rgba(99,102,241,0.4)',
+                cursor: 'pointer',
+              }}>
+                {uploading ? (
+                  <div style={{ width: 12, height: 12, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: '#fff', borderRadius: '50%', animation: 'spin 0.6s linear infinite' }} />
+                ) : (
+                  <span style={{ color: '#fff', fontSize: 13 }}>📷</span>
+                )}
+              </div>
+            </label>
           </div>
           <div>
             <div style={{ color: S.textPrimary, fontSize: 18, fontWeight: 700 }}>{user?.first_name} {user?.last_name}</div>
             <div style={{ color: S.textMuted, fontSize: 13, marginTop: 2 }}>{user?.email}</div>
+            <div style={{ color: S.textMuted, fontSize: 11, marginTop: 6, display: 'flex', alignItems: 'center', gap: 4 }}>
+              <span style={{ fontSize: 12 }}>📷</span> Click photo to change
+            </div>
           </div>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
@@ -1305,6 +1426,25 @@ function ProfileTab({ S, user, setUser }: { S: any; user: any; setUser: (u: any)
             <input style={{ ...inputStyle, opacity: 0.6, cursor: 'not-allowed' }} value={user?.email || ''} disabled />
           </div>
         </div>
+
+        <div style={{ marginTop: 24, padding: '20px', background: S.hoverBg, borderRadius: 16, border: `1px solid ${S.cardBorder}` }}>
+          <div style={{ fontSize: 15, fontWeight: 700, color: S.textPrimary, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}><span>🏦</span> Banking Details</div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+            {[
+              { label: 'Bank Name', key: 'bank_name', placeholder: 'e.g. HDFC Bank' },
+              { label: 'Account Number', key: 'bank_account_number', placeholder: 'Your Account No.' },
+              { label: 'IFSC Code', key: 'bank_ifsc', placeholder: 'IFSC Code' },
+              { label: 'Full Name (As in Bank)', key: 'bank_full_name', placeholder: 'Full Name' },
+            ].map(f => (
+              <div key={f.key}>
+                <label style={{ color: S.textMuted, fontSize: 12, fontWeight: 500, display: 'block', marginBottom: 6 }}>{f.label}</label>
+                <input style={inputStyle} value={(form as any)[f.key]} onChange={e => setForm({ ...form, [f.key]: e.target.value })} placeholder={f.placeholder}
+                  onFocus={e => { e.currentTarget.style.borderColor = '#818cf8'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(99,102,241,0.1)'; }}
+                  onBlur={e => { e.currentTarget.style.borderColor = S.inputBorder; e.currentTarget.style.boxShadow = 'none'; }} />
+              </div>
+            ))}
+          </div>
+        </div>
         <button onClick={handleSave} disabled={saving} style={{
           marginTop: 24, padding: '12px 32px', borderRadius: 12, border: 'none', cursor: 'pointer',
           background: 'linear-gradient(135deg, #6366f1, #a855f7)', color: '#fff', fontWeight: 600, fontSize: 14,
@@ -1313,9 +1453,11 @@ function ProfileTab({ S, user, setUser }: { S: any; user: any; setUser: (u: any)
           {saving ? 'Saving...' : 'Save Changes'}
         </button>
       </div>
+      <style>{`@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
     </div>
   );
 }
+
 
 /* ===== MESSAGES TAB ===== */
 function MessagesTab({ S }: { S: any }) {
@@ -1607,6 +1749,143 @@ function LoansTab({ S }: { S: any }) {
             background: 'linear-gradient(135deg, #6366f1, #a855f7)', color: '#fff', fontWeight: 600, fontSize: 13,
             boxShadow: '0 4px 16px rgba(99,102,241,0.3)',
           }}>Request Your First Loan</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ===== RECEIPTS TAB ===== */
+function ReceiptsTab({ S }: { S: any }) {
+  const [receipts, setReceipts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || '/api').replace('/api', '');
+
+  useEffect(() => {
+    (async () => {
+      const r = await api('/receipts/my-receipts');
+      if (r.success) setReceipts(r.data);
+      setLoading(false);
+    })();
+  }, []);
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <h2 style={{ color: S.textPrimary, fontSize: 20, fontWeight: 800 }}>Admission Confirmation Receipts</h2>
+      
+      {loading ? <div style={{ padding: 40, textAlign: 'center', color: S.textMuted }}>Loading...</div> : receipts.length === 0 ? (
+        <div style={{ ...S.card, padding: 60, textAlign: 'center' }}>
+          <span style={{ fontSize: 52, display: 'block', marginBottom: 16 }}>🧾</span>
+          <div style={{ color: S.textPrimary, fontSize: 16, fontWeight: 600, marginBottom: 6 }}>No Receipts Found</div>
+          <p style={{ color: S.textMuted, fontSize: 13, maxWidth: 360, margin: '0 auto' }}>Your admission confirmation receipts will appear here once uploaded by the admin.</p>
+        </div>
+      ) : (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16 }}>
+          {receipts.map((r: any) => (
+            <div key={r.id} style={{ ...S.card, padding: 20, display: 'flex', alignItems: 'center', gap: 16, transition: 'all 0.2s', cursor: 'pointer' }}
+              onClick={() => window.open(`${API_BASE}${r.file_url}`, '_blank')}
+              onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(99,102,241,0.2)'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = S.cardBorder; e.currentTarget.style.transform = 'translateY(0)'; }}>
+              <div style={{ width: 48, height: 48, borderRadius: 12, background: 'rgba(99,102,241,0.1)', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}>
+                📄
+              </div>
+              <div style={{ flex: 1 }}>
+                <div style={{ color: S.textPrimary, fontSize: 14, fontWeight: 700, marginBottom: 4 }}>{r.title}</div>
+                <div style={{ color: S.textMuted, fontSize: 11 }}>Uploaded: {new Date(r.createdAt).toLocaleDateString()}</div>
+              </div>
+              <div style={{ color: '#6366f1', fontSize: 20 }}>⬇️</div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ===== NOTIFICATIONS TAB ===== */
+function NotificationsTab({ S, setUnreadCount }: { S: any; setUnreadCount: (c: number) => void }) {
+  const [notifications, setNotifications] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const fetchNotifications = useCallback(async () => {
+    const res = await api('/auth/notifications');
+    if (res.success) {
+      setNotifications(res.data.notifications);
+      setUnreadCount(res.data.unreadCount);
+    }
+    setLoading(false);
+  }, [setUnreadCount]);
+
+  useEffect(() => {
+    fetchNotifications();
+  }, [fetchNotifications]);
+
+  const markAsRead = async (id: string) => {
+    const res = await api(`/auth/notifications/${id}/read`, { method: 'PUT' });
+    if (res.success) fetchNotifications();
+  };
+
+  const markAllAsRead = async () => {
+    const res = await api('/auth/notifications/read-all', { method: 'PUT' });
+    if (res.success) fetchNotifications();
+  };
+
+  const getIcon = (type: string) => {
+    switch (type) {
+      case 'success': return '✅';
+      case 'warning': return '⚠️';
+      case 'error': return '❌';
+      case 'payment': return '💳';
+      case 'application': return '📋';
+      default: return 'ℹ️';
+    }
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <h2 style={{ color: S.textPrimary, fontSize: 20, fontWeight: 800 }}>Notifications</h2>
+        {notifications.some(n => !n.is_read) && (
+          <button onClick={markAllAsRead} style={{
+            background: 'none', border: 'none', color: '#6366f1', fontSize: 13, fontWeight: 600, cursor: 'pointer'
+          }}>Mark all as read</button>
+        )}
+      </div>
+
+      {loading ? (
+        <div style={{ padding: 40, textAlign: 'center', color: S.textMuted }}>Loading...</div>
+      ) : notifications.length === 0 ? (
+        <div style={{ ...S.card, padding: 60, textAlign: 'center' }}>
+          <span style={{ fontSize: 52, display: 'block', marginBottom: 16 }}>🔔</span>
+          <div style={{ color: S.textPrimary, fontSize: 16, fontWeight: 600, marginBottom: 6 }}>No Notifications</div>
+          <p style={{ color: S.textMuted, fontSize: 13 }}>We'll notify you here about your application updates and other important news.</p>
+        </div>
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {notifications.map((n) => (
+            <div key={n.id} onClick={() => !n.is_read && markAsRead(n.id)}
+              style={{
+                ...S.card, padding: 18, transition: 'all 0.2s', cursor: n.is_read ? 'default' : 'pointer',
+                borderLeft: n.is_read ? S.cardBorder : '4px solid #6366f1',
+                opacity: n.is_read ? 0.8 : 1,
+              }}>
+              <div style={{ display: 'flex', gap: 16 }}>
+                <div style={{
+                  width: 40, height: 40, borderRadius: 10, background: S.hoverBg,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20
+                }}>
+                  {getIcon(n.type)}
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+                    <div style={{ color: S.textPrimary, fontWeight: 700, fontSize: 15 }}>{n.title}</div>
+                    <div style={{ color: S.textMuted, fontSize: 11 }}>{new Date(n.createdAt).toLocaleString()}</div>
+                  </div>
+                  <div style={{ color: S.textSecondary, fontSize: 13, lineHeight: 1.5 }}>{n.message}</div>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       )}
     </div>
